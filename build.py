@@ -2369,17 +2369,6 @@ SPORTS_VIDEOS = {
     "(Nantucket Ice Community Rink), coming to you live both on the NSC YouTube channel as well as "
     "on NCTV HD Channel 1072."
     , True),
-   ("yjXjnjXBzE0", "Nantucket Whalers Girls Ice Hockey vs Dennis-Yarmouth Dolphins - December 12, 2026",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey squad "
-    "as they open their 2026-27 campaign with a home matchup against the Dolphins over from the "
-    "Lower Cape.<br><br>The Whalers&rsquo; most recent victory on the ice was against the "
-    "Dolphins, winning 6-5 on Feb. 22, 2023.<br><br>Dennis-Yarmouth had the better of Nantucket in "
-    "their last faceoff over at Tony Kent Arena, winning 9-0 on Dec. 20, 2025. The Dolphins went "
-    "on to score the #7 seed in the MIAA Division 2 tournament, edging past Norwood 1-0 in the "
-    "opening round before falling 2-0 to Scituate in the Sweet 16.<br><br>Our live coverage begins "
-    "at 1:45 with the puck drop set for 2pm from the BOG (Nantucket Ice Community Rink), coming to "
-    "you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
   ],
  },
  "Boys Hockey": {
@@ -4134,13 +4123,13 @@ AWARD_PRESS_RELEASE = (
 )
 
 NEWS = [
- dict(img="news-happy-thanksgiving.webp", date="11/26/26",
+ dict(img="news-happy-thanksgiving.webp", date="11/26/26", hide=True,
       alt="Three orange pumpkins and a green-striped gourd lie on weathered pale wood "
           "around the hand-lettered words Happy Thanksgiving. Caption: Happy Thanksgiving "
           "from the whole NCTV team!",
       body='NCTV wants to wish you and the whole island of Nantucket a Happy Thanksgiving!'),
 
- dict(img="news-charles-chris-receiving-awards.webp", date="11/17/26",
+ dict(img="news-charles-chris-receiving-awards.webp", date="11/17/26", pin=True,
       alt="Four men stand together at the front of a function room, one in a jacket with his arm "
           "around another, while people watch from tables in the foreground. Caption: Charles "
           "Douglas &amp; Chris Morris receive 3 awards for NCTV at the Nor&rsquo;Easters Awards "
@@ -4157,7 +4146,7 @@ NEWS = [
            'competition for our promo for the Nantucket Booster Club (to watch, <a '
            'href="https://youtu.be/3-_r6scBw9M" target="_blank" rel="noopener">click here</a>).'),
 
- dict(img="news-chris-receiving-award.webp", date="11/17/26",
+ dict(img="news-chris-receiving-award.webp", date="11/17/26", pin=True,
       alt="Chris Morris stands between two other men in a hotel function "
           "room, holding a small square glass award. Caption: Chris Morris "
           "receives his Community Impact Award at the 2026 Nor&rsquo;Easters "
@@ -4183,7 +4172,7 @@ NEWS = [
            '1072. To watch, <a href="https://youtube.com/live/AAsG_9-FLS0" '
            'target="_blank" rel="noopener">click here</a>.'),
 
- dict(img="news-rika-welsh-award.webp", date="11/12/26",
+ dict(img="news-rika-welsh-award.webp", date="11/12/26", pin=True,
       doc=(AWARD_DOC_ID, AWARD_PRESS_RELEASE),
       alt="Congratulations! in white script on navy, over gold and navy "
           "waves. Chris Morris in a Whalers cap and pullover, holding a pen "
@@ -4320,6 +4309,12 @@ NEWS_MAX_AGE_DAYS = 14
 def news_live(today=None):
     """NEWS with every card two weeks old or older removed, newest first.
 
+    Two hand overrides beat the age test, and both are Frank's to set:
+    hide=True takes a card off the carousel whatever its date, and pin=True
+    keeps one on past fourteen days. A PINNED CARD NEVER EXPIRES BY ITSELF --
+    it stays until the flag comes off, which is the first thing to check when
+    the carousel looks stale.
+
     A card dated in the FUTURE is kept. Frank writes one ahead of its day --
     the podcast-studio card was dated 11/7 and went in on 11/5 -- so the test
     is how OLD a card is and never whether its date has arrived yet.
@@ -4332,6 +4327,19 @@ def news_live(today=None):
     today = today or datetime.date.today()
     kept = []
     for item in NEWS:
+        # hide= beats pin=, so a card flagged both ways stays off. Both print,
+        # because a card that is on or off the carousel by hand rather than by
+        # age is exactly the thing a later index.html diff has to be
+        # attributable to.
+        if item.get("hide"):
+            print("  news: hiding %s (%s, hide=True)"
+                  % (item["img"], item["date"]))
+            continue
+        if item.get("pin"):
+            print("  news: pinning %s (%s, pin=True, no age test)"
+                  % (item["img"], item["date"]))
+            kept.append(item)
+            continue
         try:
             when = datetime.datetime.strptime(item["date"], "%m/%d/%y").date()
         except ValueError:
@@ -5606,6 +5614,7 @@ CIVIC_BOARDS = {
    ("dNyUHzwdMDU", "Oct. 29th, 2026 Nantucket Conservation Commission", 10),
    ("90lq9haY6CU", "Nov. 5th, 2026 Nantucket Conservation Commission", 11),
    ("LKwMi8nBWYk", "Nov. 19th, 2026 Nantucket Conservation Commission", 11),
+   ("4bmFvRcLFJk", "Dec. 3rd, 2026 Nantucket Conservation Commission", 12),
   ],
  },
  "Historic District Commission": {
@@ -6338,6 +6347,7 @@ CIVIC_BOARDS = {
    ("ZRsz4cxcoTQ", "Nov. 3rd, 2026 Nantucket Historic District Commission", 11),
    ("m3wQuYtQ0bw", "Nov. 10th, 2026 Nantucket Historic District Commission", 11),
    ("npcGOPN29m0", "Nov. 17th, 2026 Nantucket Historic District Commission", 11),
+   ("D3O_1tZLH5k", "Dec. 1st, 2026 Nantucket Historic District Commission", 12),
   ],
  },
  "Finance Committee": {
@@ -7683,7 +7693,7 @@ CIVIC_BOARDS = {
    ("8IIA8XXM5AE", "Sep. 23rd, 2026 Nantucket Select Board", 9),
    ("HRp8jpJpA70", "Sep. 28th, 2026 Nantucket Select Board (Licensing &amp; Petitions)", 9),
    ("_fXxWq8k53o", "Sep. 30th, 2026 Nantucket Select Board", 9),
-   ("Wvf78YK0HGc", "Oct. 6th, 2026 Nantucket Select Board (Annual Strategic Plan Retreat)", 10),
+   ("NjW0nxQgiZw", "Oct. 6th, 2026 Nantucket Select Board (Annual Strategic Plan Retreat)", 10),
    ("aael7N_tBhA", "Oct. 7th, 2026 Nantucket Select Board", 10),
    ("A1JOWEBGgLA", "Oct. 14th, 2026 Nantucket Select Board", 10),
    ("7F25QxA6Ngg", "Oct. 19th, 2026 Nantucket Select Board (Licensing &amp; Petitions)", 10),
@@ -7692,6 +7702,7 @@ CIVIC_BOARDS = {
     ("eh76nuJyXCY", "Nov. 4th, 2026 Nantucket Select Board", 11),
    ("AnKZrPDcUjs", "Nov. 16th, 2026 Nantucket Select Board (Licensing &amp; Petitions)", 11),
    ("g1yhWgCqeeU", "Nov. 18th, 2026 Nantucket Select Board", 11),
+   ("bRQzJmaWEOo", "Dec. 2nd, 2026 Nantucket Select Board", 12),
   ],
  },
  "Zoning Board of Appeals": {
@@ -9567,7 +9578,7 @@ CIVIC_AGENDAS = {
   "and, to Install 2-3&rdquo; Conduit Approximately 45&rsquo; Across Somerset Lane Between "
   "Property Lines of 35 and 40 Somerset Lane (Continued from March 16, 2026; April 27, 2026; May "
   "18, 2026)</li></ol></li><li>ADJOURNMENT</li></ol>",
- "Wvf78YK0HGc":
+ "NjW0nxQgiZw":
   "<p>Tuesday, October 6, 2026 at 8:30 AM.</p><ol><li>CALL TO ORDER</li><li>ANNUAL STRATEGIC "
   "PLAN RETREAT</li><li>ADJOURNMENT</li></ol>",
  "_fXxWq8k53o":
@@ -26191,6 +26202,209 @@ CIVIC_AGENDAS = {
   "deadlines.</li><li>Discussion on presentation of applications limited to prior approval or "
   "existing; prior submitted and currently proposed.</li><li>3D "
   "Renderings</li><li>Walkthroughs</li><li>Consents</li></ol></li></ol>",
+ "D3O_1tZLH5k":
+  "<p>Tuesday, December 1, 2026 at 4:00 P.M.</p><ol><li>COMMISSIONER "
+  "COMMENTS</li><li>CONSENTS<ol><li>TON 15672 1 Milestone Rd Rooftop Solar 54/46 ACK Smart "
+  "VO</li><li>Nant Golf Club 15675 3 Rusty Way Door replacement 67/139.1 Rob O&rsquo;Day "
+  "VO</li><li>Nant Golf Club 15674 36 Macy Ln Door/window replacement 68/104 Rob O&rsquo;Day "
+  "VO</li><li>Christopher Hall 15681 32 Old Tom Nevers Rd Roof Walk 92.4246 EMDA VO</li><li>Far East "
+  "Nantucket 15679 47 Warrens Landing Pergola 38/54 EMDA VO</li><li>Far East Nantucket 15680 47 "
+  "Warrens Landing Rev. 13101; pool house 38/54 EMDA VO</li><li>Muldowney 15683 144 Surfside "
+  "Shed/pavilion 80/99 Thornewill Design VO</li><li>Muldowney 15684 144 Surfside Shed demo 80/99 "
+  "Thornewill Design VO</li><li>Bartletts D &amp; S 15682 43 Bartlett Farm Garage move on 82/504 NAG "
+  "VO</li><li>Gonella Rock Dyer 15686 14 S Valley Rd Window replacement 43/133 Southern NE Windows "
+  "VO</li><li>Jim Kielawa 15659 9 Otokomi Rd Shed 67/195.8 Self VO</li><li>Capp Real Estate Hold "
+  "15660 50 Milestone Rd New Dwelling 54/113 EMDA VO</li><li>Wauwinet Inn LLC 15706 120 Wauwinet Rd "
+  "Window changes 11/17 Paul Beaulieu CT</li><li>Harper Kissel 15707 10 Evergreen Wy Move on "
+  "dwelling from 47 Morey Ln 68/704 Val Oliver Design CT</li><li>Conway, David &amp; Jean 15700 6 "
+  "Jonathan Way Rev. 14627; balusters 75/46 Brook Meerbergen CT</li><li>8 Heath Ln LLC 15701 8 Heath "
+  "Ln Hardscape 72/46 Paul Martin CT</li><li>Nelson Eldridge 15697 2 Eldridge Ln Window replacement "
+  "49/77 SNE Windows CT</li><li>Surfside Design LLC 15710 7 White St Rev. 14630; cabana 80/9 "
+  "Emeritus, LTD CT</li><li>95 HPR ACK LLC 15698 95 Hummock Pond Rd Pool house 56/309 JB Studio "
+  "CT</li><li>23 Morey LLC 15668 23 Morey Ln Rev. 15742; reduce shed size 73.3.2/2 Stephen &amp; Co "
+  "CP</li><li>C &amp; A Ruettgers 15654 108 Main St Fence 42.3.3/178 Botticelli &amp; Pohl "
+  "CP</li><li>Peter Campanella 15685 8 Cathcart Rd Window replacement 54/10.1 Southern NE Windows "
+  "CP</li><li>John Stanton 15692 20 Somerset Rd Rev 10543; win/door chgs 56/303 Val Oliver Design "
+  "CP</li><li>Paul Senecal 15661 9 Cherry St Roof/sidewall 55/373 Topham Design CP</li><li>Carolyn A "
+  "Gould 15656 6 Tomahawk Rd Temporary hoop tent 69/364 Self VO</li><li>Joan Bunting 15772 2- "
+  "Pinetree Rd Move on from 17 Nancy Ann 68/989 Structures Unlimited VO</li><li>Structures Unlimited "
+  "15771 17 Nancy Ann Ln Move off to 2- Pine Tree 68/140 Structures Unlimited VO</li><li>Helene "
+  "Cohen 15735 12 Appleton Rd Rev. 15155; hardscape 67/477 Michael Dudnick VO</li><li>Troxell 15727 "
+  "6 Eagle Ln Dormers 55.1.4/124 Thornewill Design RP</li><li>Warburton, Trust 15728 31 Walsh Extend "
+  "porch 29/111.3 Brook Meerbergen RP</li><li>Richardson, Susan Tr 15738 3 Marcus Way Shed 91/9.4 PQ "
+  "CP</li><li>Swain Bryan Tr 15739 20 Pippens Way Shed 43/94.9 PQ CP</li><li>15 Skyline LLC 15769 15 "
+  "Skyline Dr Rev.15516; fenestration 79/136 Emeritus, LTD CP</li><li>Cohen Steven Tr 15743 7 "
+  "Primrose Ln Stone and wood deck 40/65 CWA AM</li><li>Hatcher, Robert 15757 72 Baxter Rd Rev. "
+  "14632; gate style 49/44 Julie Jordin CP</li><li>Bell, Julie 15665 99 Hummock Pond Rd Rooftop "
+  "Solar 65/67.3 Sunwind JP</li><li>Dalgaard, Irina 15693 4 Miacomet Ave New Guest House 67/223.3 "
+  "DalGaard Hans JP</li><li>Surfside Ack LLC 15699 6 Surfside Dr 16sf addition 67/334 Reid Yenor "
+  "JP</li><li>Greco Qualif Per Tr 15694 7 Maxey Pond Rd Rev. 13594; alterations 40/104 CWA "
+  "JP</li><li>Wendy Swett 15763 8 Myles Standish GH Roof 87/28 LFW JP</li><li>Wendy Swett 15764 8 "
+  "Myles Standish MH Roof deck 87/28 LFW JP</li><li>Bart ACK LLC 15766 2 Bartlett Rd Rev. "
+  "windows/door 67/14.3 LFW JP</li><li>Pocomo Real Tr 15756 22 Pocomo Rd Hardscape 14/73.1 Miroslava "
+  "Land &amp; Design JP</li><li>Porter, Jennifer 15638 60 Squam Rd Demo Garage 13/34 MCA+ "
+  "AC</li><li>Shawn Duncan 15640 5 Wappossett Cir Rev. 15443; rotate shed 67/564 Self "
+  "AC</li><li>Kristen Williams 15645 10 Coffin St Rev. 15170; remove skylight 42.3.2/79 EMDA "
+  "AC</li><li>W &amp; M Stephens 15767 17 Field Ave 348 sf addition/fenestration 80/130 Emeritus, "
+  "LTD AC</li><li>Justion Schaeffer 15768 60 Sankaty New dwelling 49/80.2 Emeritus, LTD "
+  "AC</li><li>NHA Prop Inc 15745 7 Dooley Ct Rev. 15597; garage move off 68/153 Self "
+  "AC</li><li>Nantucket Land Bank 15733 125 Somerset Rd 5 bay maint bldg- chg to metal roof 66/69 E "
+  "Antonetti SW</li><li>Nantucket Land Bank 15732 125 Somerset Rd 3 bay maint bldg- chg to metal "
+  "roof 66/69 E Antonetti SW</li><li>Be Kind Devel 15719 128 Somerset Rd New Garage 66/534 EMDA "
+  "SW</li><li>Joseph Marchese 15716 6 Maple Ln New Dwelling 67/303.3 EMDA SW</li><li>Chris &amp; "
+  "Lisa Fall 15715 6 Deacons Way Window &amp; Door change 40/85 EMDA SW</li><li>Anthony Catalfano "
+  "15717 9 Priscilla Ln Alterations 41/352 EMDA SW</li></ol></li><li>CONSENT WITH "
+  "CONDITIONS<ol><li>R &amp; V Green 15642 5 Anns Ln Door window &amp; color change MH 49/68 EMDA "
+  "AM<ol><li>Date of construction, c. 1997, to be added to the COA.</li></ol></li><li>R &amp; V "
+  "Green 15643 5 Anns Ln Door window change GH 49/68 EMDA AM<ol><li>Date of construction, c. 1996, "
+  "to be added to the COA.</li></ol></li><li>Railey Cooley 15648 49A W Chester French doors 41/229 "
+  "Val Oliver Design AM<ol><li>Due to lack of visibility.</li></ol></li><li>B &amp; D Realty 15649 6 "
+  "Cannonbury Ln Shed 74/7 Rene Robert AM<ol><li>Remove any reference to the Main House from the "
+  "submission.</li></ol></li><li>16 Newtown Rd LLC 15708 16 Newtown Rd Fence 55/304 Val Oliver "
+  "Design CT<ol><li>Vegetation to be installed as shown.</li></ol></li><li>Charles Flanagan 15699 35 "
+  "Surfside Pool/hardscape 55/436 KMLD CT<ol><li>ODS elevations to be submitted for the file. Pool "
+  "must not be visible at time of inspection and in perpetuity. No grade changes from existing or as "
+  "noted on the application.</li></ol></li><li>Nowak Philip Trust 15687 30 New St. Sias Roof change "
+  "73.4.2/28 Lydon and Sons CP<ol><li>Add the HDC Survey NAN.2404 and date of construction, c1910, "
+  "to the COA.</li></ol></li><li>Andrew Grant 15652 17 Lyons Ln Open air cabana 76/21 K Megna "
+  "AM<ol><li>Cabana not visible at time of inspection and in perpetuity.</li></ol></li><li>Andrew "
+  "Grant 15653 17 Lyons Ln Shed 76/21 K Megna AM<ol><li>Lower eave approximately 8&rdquo; to door "
+  "head casing, unless not visible at time of inspection and in perpetuity.</li></ol></li><li>Jacs "
+  "Place LLC 15740 18 Masaquet Ave Pool/pergola/gate 80/189 Julie Jordin CP<ol><li>Pool must not be "
+  "visible at time of inspection and in perpetuity. No grade changes from existing or as noted on "
+  "the application and gate to be NTW and pushed inward 12-15 feet.</li></ol></li><li>ACK Property "
+  "Hold LLC 15734 67 Vestal St Spa 41/59 Atlantic Landscaping AM<ol><li>Pool must not be visible at "
+  "time of inspection and in perpetuity. No grade changes from existing or as noted on the "
+  "application.</li></ol></li><li>2SPLLC 15639 2 S Pasture Ln Rev. 14992; deck 80/297.2 Brook "
+  "Meerbergen AC<ol><li>Add vegetation to obscure view from South Shore "
+  "Road.</li></ol></li><li>Stella Realty Tr 15718 5 Rudder Ln Addition 66/362 EMDA "
+  "SW<ol><li>Maintain vegetative screening.</li></ol></li><li>Julia Connolly 15726 4 Plover Ln Spa "
+  "patio, gate &amp; Fence 12/59 Jardins Intl SW<ol><li>Deer fencing is limited to (2) sections "
+  "shown perpendicular to lot-lines; N.T.W. 5&rsquo; Solid Board Fence limited to enclosure area "
+  "labeled such.</li></ol></li><li>Richard K Lubin Trust 15725 6 Hinckley Ln Fence, deer grate 30/78 "
+  "Jardins Intl SW<ol><li>Cattle grate not visible at time of inspection or thereafter; no caps on "
+  "deer fence posts; screen deer fence such that no section is more than 5-7% visible along or from "
+  "publicly travelled or -accessible areas; along publicly travelled or -accessible areas fence "
+  "inset at minimum to the property setback(s); bring existing fence into conformance (if not "
+  "approved as exists).</li></ol></li><li>RH15 Deer Run LLC 15746 15 Deer Run Rd Deer Fence 57/22 "
+  "Atlantic Landscaping SW<ol><li>Relocate cattle grate &ldquo;into the property&rdquo; such that it "
+  "is not visible at time of inspection or thereafter; round, NTW posts, no caps; screen deer fence "
+  "such that no section is more than 5-7% visible along or from publicly travelled or -accessible "
+  "areas; along publicly-travelled or -accessible areas fence inset at minimum to the property "
+  "setback(s).</li></ol></li><li>Evan, Mark 15748 2 Hickory Meadow Deer fence 41/205.1 Atlantic "
+  "Landscaping SW<ol><li>Round, NTW posts, no caps; screen deer fence such that no section is more "
+  "than 5-7% visible along or from publicly travelled or - accessible areas; along publicly "
+  "travelled or -accessible areas fence inset at minimum to the property "
+  "setback(s).</li></ol></li><li>MacTaggart Ian 15751 1 Brooks Farm Rd Re-site spa 41/222.8 Craig "
+  "Taylor SW<ol><li>Spa not visible at time of inspection or thereafter.</li></ol></li><li>NACK LLC "
+  "15755 5 Cudweed Rd Rev. 14975; re-site pool 82/145 Botticelli &amp; Pohl SW<ol><li>Spa not "
+  "visible at time of inspection or thereafter.</li></ol></li></ol></li><li>SIGNS<ol><li>40 Old "
+  "South Rd LLC 15602 40 Old South Rd Hanging sign 68/10 LINK<ol><li>Sign Advisory Council "
+  "recommends holding for revisions.</li></ol></li><li>40 Old South Rd LLC 15603 40 Old South Rd "
+  "Wall sign 68/10 LINK<ol><li>Sign Advisory Council recommends holding for "
+  "revisions.</li></ol></li><li>FP 4 N Water LLC 15658 4 North Water St Projecting sign- Greydon "
+  "House 42.4.2/90 Garison Beale<ol><li>Sign Advisory Council recommends "
+  "approval.</li></ol></li><li>FP 4 N Water LLC 15657 4 North Water St Projecting sign- Green Room "
+  "42.4.2/90 Garison Beale<ol><li>Sign Advisory Council recommends holding for "
+  "revisions.</li></ol></li><li>NCH 15090 57 Prospect St OB- Rev. sign# 1- Laura&rsquo;s Law 55/3 "
+  "Paul Beaulieu<ol><li>Sign Advisory Council recommends approval with no reflective lettering or "
+  "lighting.</li></ol></li><li>NCH 15091 57 Prospect St OB- Rev. sign# 2- Laura&rsquo;s Law 55/3 "
+  "Paul Beaulieu<ol><li>Sign Advisory Council recommends approval with no reflective lettering or "
+  "lighting.</li></ol></li><li>NCH 15092 57 Prospect St OB- Rev. sign# 3- Laura&rsquo;s Law 55/3 "
+  "Paul Beaulieu<ol><li>Sign Advisory Council recommends approval with no reflective lettering or "
+  "lighting.</li></ol></li><li>NCH 15093 57 Prospect St OB- Rev. sign# 4- Laura&rsquo;s Law 55/3 "
+  "Paul Beaulieu<ol><li>Sign Advisory Council recommends holding for "
+  "revisions.</li></ol></li><li>NCH 15094 57 Prospect St OB- Rev. sign# 5- Laura&rsquo;s Law 55/3 "
+  "Paul Beaulieu<ol><li>Sign Advisory Council recommends approval with no reflective lettering or "
+  "lighting.</li></ol></li><li>Nourish Nant 15721 19 Boynton Ln Rock sign- Community Food Hub "
+  "67/14.6 Brooke Mohr<ol><li>Sign Advisory Council recommends approval.</li></ol></li><li>Nourish "
+  "Nant 15720 19 Boynton Ln Rock sign- exit 67/14.6 Brooke Mohr<ol><li>Sign Advisory Council "
+  "recommends approval.</li></ol></li><li>Nourish Nant 15779 19 Boynton Ln Fence sign 67/14.6 Brooke "
+  "Mohr<ol><li>Sign Advisory Council recommends approving 1B applied to the top rail with a white "
+  "beveled border.</li></ol></li><li>Nourish Nant 15722 19 Boynton Ln Wall sign (A) 67/14.6 Brooke "
+  "Mohr<ol><li>Sign Advisory Council recommends approval.</li></ol></li><li>Nourish Nant 14778 19 "
+  "Boynton Ln OB- wall sign (B) 67/14.6 Brooke Mohr<ol><li>Sign Advisory Council recommends "
+  "approval.</li></ol></li><li>Nourish Nant 14779 19 Boynton Ln OB- wall sign (C) 67/14.6 Brooke "
+  "Mohr<ol><li>Sign Advisory Council recommends approval.</li></ol></li><li>Nourish Nant 15723 19 "
+  "Boynton Ln Wall sign (D) 67/14.6 Brooke Mohr<ol><li>Sign Advisory Council recommends "
+  "approval.</li></ol></li><li>Nourish Nant 14780 19 Boynton Ln OB- Wall sign (E) 67/14.6 Brooke "
+  "Mohr<ol><li>Sign Advisory Council recommends approval.</li></ol></li></ol></li><li>COMMISSIONER Q "
+  "&amp; A WITH PRESERVATION PLANNER</li><li>COMMISSIONER DISCUSSION- VOTES MAY BE TAKEN<ol><li>HDC "
+  "Operational Assessment Report Feb 2024 discussion with the Select Board; January 13, 2027; "
+  "January 20, 2027, or January 27, 2027.</li><li>HDC Organizational Assessment Report NAPC- "
+  "February 2024 and Addendum</li></ol></li><li>NEW BUSINESS 10/27/2026<ol><li>Greco QPR Tr 15491 7 "
+  "Maxey Pond Rd Pool/hardscape 40/104 Miroslava L &amp; D AM</li></ol></li><li>NEW BUSINESS "
+  "11/10/2026<ol><li>Dave Reilly 15531 13 Primrose Ln Fence/cattle grate 40/65.3 Jake Svirsky "
+  "AC</li><li>Tim Pedrotty 15532 12 Washington Ave Trim change from cedar to aztec 60.2.1/24 Jake "
+  "Svirsky AC</li><li>Bistany, Chris 15537 20 Equator Dr Pool addition 66/225 Greyson Keller "
+  "AM</li><li>4 Gen Ack LLC 15560 10 York St Driveway change 55.4.1/142 Studio Viburnum "
+  "VO</li></ol></li><li>NEW BUSINESS 12/01/2026<ol><li>Michele Kolb 15637 8 Macy Rd Rev. 13661; "
+  "wind/door chg 60/146 Self AC</li><li>Rennee Ceely 15641 3 Kendrick St Rooftop solar 71.3.2/97 "
+  "Karen Alence AC</li><li>Patricia O Schoen 15647 49 Fair St Window &amp; door 42.3.2/101 Nate "
+  "Barber AC</li><li>Patricia O Schoen 15646 49 Fair St Hardscape 42.3.2/101 Nate Barber "
+  "AC</li><li>Bekind Dev LLC 15644 128 Somerset Rd New Dwelling 66/534 EMDA AM</li><li>B &amp; D "
+  "Realty 15651 6 Cannonbury Ln New Dwelling 74/7 Rene Robert AM</li><li>B &amp; D Realty 15650 6 "
+  "Cannonbury Ln Pool 74/7 Rene Robert AM</li><li>B &amp; D Realty 15729 6 Cannonbury Ln Driveway "
+  "curb cut apron 74/7 Rene Robert AM</li><li>A Pleasant Surprise LLC 15655 9 Pleasant St 180sf "
+  "addition/fenes chgs 42.3.3/120 Gryphon Arch CP</li><li>Greenleaf, W &amp; J 15662 139 Surfside Rd "
+  "Move on from 30 Dukes /alterations 80/143.1 Topham Design JP</li><li>Greenleaf, W &amp; J 15663 "
+  "139 Surfside Rd Driveway fence 80/143.1 Topham Design JP</li><li>West, Daniel 15666 9 Towaddy Ln "
+  "Rooftop Solar 49.3.2/14.4 Sunwind JP</li><li>TON 15673 53 Surfside Rd Rooftop Solar 67/218.1 ACK "
+  "Smart VO</li><li>ACK N Star Dev LLC 15669 2 Braeburn Wy Rooftop Solar 38/41 ACK Smart "
+  "VO</li><li>Chip Webster Arch 15670 11 S. Shore Rd Rooftop Solar 67/468.1 ACK Smart "
+  "VO</li><li>Sunshine Daydream 15714 11 Milk St Hardscape 42.3.3/84 Ridgevale Development "
+  "VO</li><li>One Daffodil LLC 15696 1 Daffodil Ln As built fence 68/725 Reid Yenor JP</li><li>Vasil "
+  "Marinov 15703 9 Mary Ann Dr Addition/alterations 68/219 Self CT</li><li>NIR LLC 15704 14 Swain St "
+  "Window replacement 42.4.1/82 Paul Beaulieu CT</li><li>Air Dukes LLC 15709 23 Dukes Rd New "
+  "dwelling 41/197 Jon Aprea CT</li><li>Air Dukes LLC 15750 23 Dukes Rd Pool/hardscape 41/197 "
+  "Atlantic Landscaping CT</li><li>73 Hulbert Nom Tr 15711 73 Hulbert Ave Move on site 29/5 "
+  "Botticelli &amp; Pohl CT</li><li>James Plack NT 15712 32 Pine St Color change 55.4.1/6 Tsvetenin "
+  "Savov CT</li><li>23 Orange St LLC 15730 23 Orange St Fence 42.3.2/9 NAG RP</li><li>Sarah Alger PC "
+  "15780 60, 62 &amp; 64 Old South Rd Club House 68/85 Workshop/ADP RP</li><li>Sarah Alger PC 15785 "
+  "60, 62 &amp; 64 Old South Rd Multi use Pavilion 68/85 Workshop/ADP RP</li><li>Sarah Alger PC15786 "
+  "60, 62 &amp; 64 Old South Rd Family Racquet Pavilion 68/85 Workshop/ADP RP</li><li>Sarah Alger PC "
+  "15782 60, 62 &amp; 64 Old South Rd Wellness Pavilion 68/85 Workshop/ADP RP</li><li>Sarah Alger PC "
+  "15781 60, 62 &amp; 64 Old South Rd Wellness spa 68/85 Workshop/ADP RP</li><li>Sarah Alger PC "
+  "15787 60, 62 &amp; 64 Old South Rd Wellness retail 68/85 Workshop/ADP RP</li><li>Sarah Alger PC "
+  "15784 60, 62 &amp; 64 Old South Rd Green house 68/85 Workshop/ADP RP</li><li>Sarah Alger PC 15783 "
+  "60, 62 &amp; 64 Old South Rd Maintenance shed 68/85 Workshop/ADP RP</li><li>Sarah Alger PC 15774 "
+  "60, 62 &amp; 64 Old South Rd Hardscape 68/85 Miroslava Land &amp; Design RP</li><li>Sarah Alger "
+  "PC 15775 60, 62 &amp; 64 Old South Rd Spa 68/85 Miroslava Land &amp; Design RP</li><li>Sarah "
+  "Alger PC 15776 60, 62 &amp; 64 Old South Rd Tennis court 68/85 Miroslava Land &amp; Design "
+  "RP</li><li>Sarah Alger PC 15778 60, 62 &amp; 64 Old South Rd A. pool enclosure 68/85 Miroslava "
+  "Land &amp; Design RP</li><li>Sarah Alger PC 15773 60, 62 &amp; 64 Old South Rd F. pool and "
+  "pergola 68/85 Miroslava Land &amp; Design RP<ol><li>Hold applications #25 - # 37 until 12/15/2026 "
+  "per the applicants&rsquo; request.</li></ol></li><li>Golden Pond LLC 15777 64 &amp; 66 Baxter Rd "
+  "Rev hardscape 49/51-188 Miroslava Land &amp; Design AM</li><li>4 Millbrook Rd LLC 15747 4 "
+  "Millbrook Rd Spa hardscape 56/63 Atlantic Landscaping AM</li><li>Seventy-Eight Cliff 15749 78A "
+  "Cliff Rd Pool/ hardscape 30/71.1 Atlantic Landscaping AM</li><li>Brayton 1795 LLC 15741 15 N "
+  "Water St Addition 42.4.2/50 Normand Residential AM</li><li>Brayton 1795 LLC 15742 15 N Water St "
+  "Hardscape 42.4.2/50 Normand Residential AM</li><li>Harrington/Hurley15744 24 Hooper Farm Rd Doors "
+  "alterations 55/88 Val Oliver Design AM</li><li>Nick Ulmer 15762 4 Burnell St Hardscape fence "
+  "73.4.2/127 LFW JP</li><li>98 Main St RT 15765 98 Main St Rev. 3394; fence 42.3.3/111 LFW "
+  "JP</li><li>23 Liberty St LLC 15759 23 Liberty St Demo/addition/alteration 42.3.4/140 LFW "
+  "JP</li><li>23 Liberty St LLC 15760 23 Liberty St Historic determination 42.3.4/140 LFW "
+  "JP</li><li>NIR LLC 15761 1 Harbor Sq ADA lift fenestration 42.2.4/411 Emeritus, LTD "
+  "AC</li><li>Stella Blue Waters LLC 15752 57 Hulbert Ave MH re-site 29/11 Botticelli &amp; Pohl "
+  "AC</li><li>Stella Blue Waters LLC 15737 57 Hulbert Ave MH Historic Determination 29/11 Botticelli "
+  "&amp; Pohl AC</li><li>Stella Blue Waters LLC 15753 57 Hulbert Ave Demo tennis Court 29/11 "
+  "Botticelli &amp; Pohl AC</li><li>Stella Blue Waters LLC 15754 57 Hulbert Ave New GH Garage 29/11 "
+  "Botticelli &amp; Pohl AC</li></ol></li><li>INCOMPLETE APPLICATIONS/PENDING REVIEW<ol><li>G &amp; "
+  "G Bloise 15564 42 Monohansett Rd Shed w/ attached chicken coop 79/55 Self</li><li>Doherty Ack LLC "
+  "15615 2 Mariner Wy Deck expansion/hardscape 55.1.4/72 Studio Viburnum</li><li>Cohen, Helen 15538 "
+  "12 Appleton Rd House color change 67/477 Aiden Bourke AC</li><li>Joan Bunting 15770 2- Pinetree "
+  "Rd Move on from 1 Toombs 68/989 Structures Unlimited</li><li>Helfrich 15695 52 Pleasant St "
+  "Addition 55.4.1/97 Sanne Payne</li><li>Ruck Island LLC 15758 5 Miacomet Av Demo/move off 67/214 "
+  "James Levin SW</li><li>Dorothy Hertz 15705 1 Friendship Ln Fence/gate 66/247 Self "
+  "CT</li></ol></li><li>OTHER BUSINESS<ol><li>Approve Minutes August 28, 2026 (HDC Organizational "
+  "Meeting); October 20, 2026; October 27, 2026; November 10, 2026</li><li>Next HDC Meeting December "
+  "08, 2026- Old Business.</li><li>Future Discussion Topics: Discussion on distinguishing between "
+  "solid and veneer brick on chimneys and foundations.</li><li>Classification of street trees &amp; "
+  "vegetation mapping.</li><li>Review policy of move/demo hearings in relation to new dwellings and "
+  "historic dwellings.</li><li>Hardscaping</li><li>Discussion of salvaging demos and options for "
+  "house moves.</li><li>Value of written submission and submission deadlines.</li><li>Discussion on "
+  "presentation of applications limited to prior approval or existing; prior submitted and currently "
+  "proposed.</li><li>3D Renderings</li><li>Walkthroughs</li><li>Consents</li></ol></li></ol>",
  "EDVCixMtteg":
   "<p>Monday, November 16, 2026 at 4:00 PM.</p><ol><li>Call to order:</li><li>Approval of the "
   "agenda:</li><li>Response to Written Public Comment from Nantucket Tipping Point, votes may be "
@@ -26333,6 +26547,34 @@ CIVIC_AGENDAS = {
   "Report.</li></ol></li><li>SELECT BOARD REPORTS/COMMENT<ol><li>Review and Approval of Proposed "
   "2027 Select Board Meeting Schedule.</li><li>Committee "
   "Reports.</li></ol></li><li>ADJOURNMENT</li></ol>",
+ "bRQzJmaWEOo":
+  "<p>Wednesday, December 2, 2026 at 5:30 PM.</p><ol><li>CALL TO ORDER</li><li>SELECT BOARD "
+  "ACCEPTANCE OF AGENDA</li><li>ANNOUNCEMENTS<ol><li>The Select Board Meeting is Being Audio and "
+  "Video Recorded.</li><li>Update Regarding Verizon&rsquo;s Proposed Discontinuation of Copper-Wire "
+  "Telephone Service On November 9, 2026, the Town Submitted Comments to the Federal Communications "
+  "Commission Opposing Verizon&rsquo;s Application to Discontinue Copper-Based Voice Service on "
+  "Nantucket (WC Docket No. 26-252). Senator Markey&rsquo;s Office has Informed the Town that it is "
+  "Advocating on this Matter. Go to https://www.fcc.gov/ecfs/search/docket-detail/26-252 to "
+  "Comment.</li><li>Public Restrooms at Visitor Services Building, 22 Federal Street Will be Closed "
+  "for Renovations as of Monday, December 7th. Alternatives Will be Posted at the "
+  "Building.</li><li>Select Board Announcements/Comments.</li></ol></li><li>UPDATE ON PUBLIC COMMENT "
+  "QUESTIONS FROM PRIOR SELECT BOARD MEETINGS (see "
+  "https://nantucket-ma.gov/3788/2026-Public-Comment-Questions-Responses)</li><li>PUBLIC "
+  "COMMENT*</li><li>NEW BUSINESS**</li><li>APPROVAL OF MINUTES, WARRANTS AND PENDING "
+  "CONTRACTS<ol><li>Approval of Minutes of November 16, 2026 at 11:00 AM; November 18, 2026 at 5:30 "
+  "PM.</li><li>Approval of Payroll Warrants for November 22, 2026.</li><li>Approval of Treasury "
+  "Warrants for November 25, 2026; December 2, 2026.</li><li>Approval of Pending Contracts for "
+  "December 2, 2026 - as Set Forth on the Spreadsheet Identified as Exhibit 1, Which Exhibit is "
+  "Incorporated Herein by Reference.</li></ol></li><li>CITIZEN/DEPARTMENTAL/COMMITTEE "
+  "REQUESTS/REPORTS<ol><li>Review of Good Landlord Tax Exemption (Implementation of Article 65 of "
+  "2026 Annual Town Meeting).</li></ol></li><li>PUBLIC HEARINGS<ol><li>Public Hearing to Determine "
+  "Tax Allocation by Classification (Chapter 369, Acts of 1982, as Amended); Percentage of "
+  "Residential Exemption to be Granted for Fiscal Year 2027.</li></ol></li><li>TOWN MANAGER&rsquo;S "
+  "REPORT<ol><li>Continued Review of Town-sponsored 2027 Annual Town Meeting Warrant Articles and "
+  "Citizen Warrant Article Submittals.</li></ol></li><li>SELECT BOARD "
+  "REPORTS/COMMENT<ol><li>Continued Review and Approval of Proposed 2027 Select Board Meeting "
+  "Schedule (Tabled from November 18, 2026).</li><li>Committee "
+  "Reports.</li></ol></li><li>ADJOURNMENT</li></ol>",
  "jlSpuMfxC2A":
   "<p>Thursday, November 19, 2026 at 1:00 PM.</p><ol><li>CALL TO ORDER:</li><li>APPROVAL OF THE "
   "AGENDA:</li><li>PUBLIC COMMENT for items not listed on the agenda:</li><li>APPROVAL OF "
@@ -26431,6 +26673,31 @@ CIVIC_AGENDAS = {
   "21R Madaket Road - 16 Meadow Lane - Discussion on potential avenue for the Baxter Road Geotube "
   "Repair and Maintenance (cont 01/28)</li><li>Commissioner Comments</li><li>Staff "
   "Reports</li></ol></li></ol></li></ol>",
+ "4bmFvRcLFJk":
+  "<p>Thursday, December 3, 2026 at 5:00 P.M.</p><ol><li>Call To Order</li><li>Acceptance of the "
+  "Agenda</li><li>Announcements<ol><li>The Nantucket Conservation Commission Meeting is being audio "
+  "and Video Recorded.</li></ol></li><li>Update on Public Comment Questions from Prior "
+  "Meetings</li><li>Public Comment</li><li>Public Hearing<ol><li>Notice of Intent- No Waiver "
+  "Required (none)</li><li>Notice of Intent- Waiver Required<ol><li>Nantucket Islands Land Bank- "
+  "Falmouth Avenue Relocation (82-30) NAN-144 (Phelps) (cont 02/04)</li><li>Ven Den Born- 145 "
+  "Wauwinet Road (11-7) SE48-3990 (Rits)</li><li>*15 Meadow Lane ACK LLC- 15 Meadow Lane (41-406.2) "
+  "SE48-4011 (Rits)</li></ol></li><li>Amended Orders of Conditions- No Waiver "
+  "Required<ol><li>*Porter- 60 Squam Road (13-34) SE48-3847 (Santos)</li></ol></li><li>Amended "
+  "Orders of Conditions- Waiver Required (none)</li></ol></li><li>Public Meeting<ol><li>Orders of "
+  "Conditions/ Amended Orders of Conditions- No Waiver Required<ol><li>Porter- 60 Squam Road (13-34) "
+  "SE48-3847 (Santos)</li></ol></li><li>Orders of Conditions/ Amended Orders of Conditions- Waiver "
+  "Required<ol><li>Ven Den Born- 145 Wauwinet Road (11-7) SE48-3990 (Rits)</li><li>15 Meadow Lane "
+  "ACK LLC- 15 Meadow Lane (41-406.2) SE48-4011 (Rits)</li></ol></li><li>Request for Determination "
+  "of Applicability- Delineation Only (none)</li><li>Request for Determination of Applicability- "
+  "Work Requested</li><li>Minor Modifications<ol><li>72 Pocomo Nominee Trust- 72 Pocomo Road (15-37) "
+  "SE48-3754 (Madden)</li><li>Mayflower Crescent LLC- 74 Monomoy Road (43-151) SE48-3967 "
+  "(Santos)</li></ol></li><li>Certificate of Compliance<ol><li>Highgarden Holdings LLC- 49 Hulbert "
+  "Avenue (29-14 &amp; 14.1) SE48-3684 (Madden)</li></ol></li><li>Extension Requests "
+  "(none)</li><li>Other Business<ol><li>Approval of Minutes 11/19/2026</li><li>Monitoring "
+  "Reports</li><li>Committee Reports- CRAC, CPC, NP &amp; EDC, Harbor Plan, etc.</li><li>Enforcement "
+  "Actions/Potential Enforcement Actions - 21R Madaket Road - 16 Meadow Lane - Discussion on "
+  "potential avenue for Baxter Road Geotube Repair and Maintenance (cont 01/28)</li><li>Commissioner "
+  "Comments</li><li>Staff Reports</li></ol></li></ol></li></ol>",
 }
 
 
@@ -28439,7 +28706,7 @@ CIVIC_DESCRIPTIONS = {
   "foundation with flood vents, with a third floor added. The two Massachusetts Avenue filings "
   "are split: 43A is approved with a seasonal restriction for nesting plovers, and 43B is "
   "continued for a state determination.",
- "Wvf78YK0HGc":
+ "NjW0nxQgiZw":
   "The board&rsquo;s annual strategic plan retreat, facilitated by Michelle Ferguson of Raftelis "
   "and running a little over four hours. Housing takes close to half of it: whether the town "
   "keeps building rental housing for its own employees or shifts toward ownership, whether the "
@@ -32822,6 +33089,36 @@ CIVIC_DESCRIPTIONS = {
   "and parking, and is told those are not the commission&rsquo;s purview. The eight-over-twelve "
   "is approved with the east and west dormers left off without prejudice, four in favor, one "
   "opposed.",
+ "D3O_1tZLH5k":
+  "This summary skips many topics because of the quantity discussed; some principal topics include: "
+  "a new dwelling and its landscape plan at 23 Dukes Road, the relocation of an 1881 house at 73 "
+  "Hulbert Avenue, and additions to the Benjamin Easton House at 9 Pleasant Street. This is a new "
+  "business meeting, and the fifty-five consents, the nineteen consents with conditions and "
+  "seventeen sign applications are disposed of inside the first twenty minutes; the chair announces "
+  "at a quarter past seven that the meeting will stop at eight and that reaching the end of the "
+  "agenda is impossible, and the thirteen applications for the club house and pavilions at 60, 62 "
+  "and 64 Old South Road are held to December 15th at the applicants&rsquo; own request. 23 Dukes "
+  "Road takes the longest, about twenty-four minutes across the house and then its landscape plan. "
+  "The dwelling is a shingle-style farmhouse set on a platform behind a thirty-inch stone retaining "
+  "wall, and it is approved three to two, the dissent turning on white trim where some members would "
+  "prefer grey on that stretch of road; the pool and hardscape follow, approved with the terrace "
+  "annotated at elevation 17.25 and the commission&rsquo;s usual proviso that it not be visible from "
+  "any publicly travelled way at the time of inspection and thereafter. 73 Hulbert Avenue is an "
+  "individually significant Queen Anne of 1881, among the first houses built on Brant Point, and it "
+  "has been moved once before &mdash; two hundred feet toward the water in 1975. The proposal moves "
+  "it southeast away from the wetland edge, takes out the basement that current FEMA rules will not "
+  "allow, fills the middle of the site three feet, and removes the small porch on the east "
+  "elevation. That porch is the whole argument: the chair holds the continuous porch roof to be the "
+  "character-defining element of the house, while a member who has walked the grounds calls the "
+  "section partly screened from the water and not character-defining in itself, and the motion to "
+  "approve as submitted carries. 9 Pleasant Street, an individually significant Greek Revival of "
+  "about 1830, asks for a fenestration change and an enclosed sun porch at the lower level, some "
+  "nine feet below the street. The preservation planner reports that the five proposed doors, one of "
+  "them twelve feet, do not meet the guideline recommending a single sliding door on a wall not "
+  "visible from a public way, and that the replacement window on the south elevation matches the "
+  "facade&rsquo;s header and sill heights and should be restored rather than replaced. Members ask "
+  "for the transoms dropped, the eaves brought down, and the raised lower level grounded with "
+  "lattice rather than left suspended; it is held for revisions.",
  "EDVCixMtteg":
   "The parking layout at 27 Fairgrounds Road takes more than an hour, over two-fifths of the "
   "meeting. Counsel for the restaurant argues that the fifteen spaces beside the building, "
@@ -32882,6 +33179,33 @@ CIVIC_DESCRIPTIONS = {
   "and Sherburne Commons, a closing now slipped to December 18th. Retiring sewer director David "
   "Gray is recognized, and the 2027 meeting schedule is held a week after a member objects to "
   "executive sessions set in the middle of the working day.",
+ "bRQzJmaWEOo":
+  "Two and a half hours, most of it spent on matters that will return. The review of the good "
+  "landlord tax exemption, accepted at the 2026 annual town meeting, is explicitly not a vote: staff "
+  "propose $1,000 for units of 500 square feet and under and $1,500 above, tenant income capped at "
+  "120% of area median income against a state ceiling of 200%, rent set at the federal 80% figure, "
+  "no domiciliary requirement, and a cap of sixty exemptions, for which $100,000 has been budgeted "
+  "in overlay. The board does not warm to it. The objections are that the administration would cost "
+  "more than the exemption is worth, that a landlord already renting below market would have to ask "
+  "tenants to certify their income to a third party, and that the measure reaches the people already "
+  "doing the thing rather than anyone new; several members would rather have a year-round rental "
+  "tool with no income test at all, which would take a home rule petition. It goes back to staff and "
+  "returns in January. The tax classification hearing ends where it began, five to nothing: the "
+  "residential exemption stays at 25% and the shift at 1.7. Behind that vote are a levy just under "
+  "$137 million, a residential rate of $3.09 and a commercial rate of $5.24, an average residential "
+  "bill up about $400, an average year-round bill up about $130, and an average commercial bill up "
+  "about $870. One member signals a motion to cut the shift to 1.5 and withholds it for want of an "
+  "analysis, with a commitment to see the scenarios next year. The town manager&rsquo;s fourth "
+  "warrant update adds an increase in the demand fee on delinquent tax accounts from $20 to $30, a "
+  "free cash article to clear tax title balances on town-owned property, and a possible repeal of "
+  "the non-combustible roofs chapter. Town counsel then triages ten citizen articles, approving most "
+  "as to form while advising that the African Meeting House investigation article is directory "
+  "rather than mandatory where it names a committee and authorizes it to hire and to take records, "
+  "and that diverting Somerset sewer funds to pond dredging would meet signed contracts, a "
+  "two-thirds threshold, and an executive branch that cannot be compelled to spend. Also: the 2027 "
+  "meeting schedule passes with executive sessions moved to Thursday evenings, and the Nantucket "
+  "Coastal Conservancy asks in public comment what review the town gives the filings made jointly "
+  "with SBPF to the state.",
  "jlSpuMfxC2A":
   "Eleven minutes, with both hearings continued before either is heard. A height variance at 7 "
   "Orange Street, seeking up to thirty-two feet in the Residential Old Historic district, and "
@@ -32936,6 +33260,29 @@ CIVIC_DESCRIPTIONS = {
   "addition at 2 Shore Road, four minor modifications and four certificates of compliance. The "
   "2027 meeting schedule is approved, and the Baxter Road geotube discussion stays continued to "
   "January 28th.",
+ "4bmFvRcLFJk":
+  "Twenty-three minutes, and most of that is issuance. Two hearings are continued before the agenda "
+  "is even accepted &mdash; the Land Bank&rsquo;s Falmouth Avenue relocation to February 4th, 2027, "
+  "and 145 Wauwinet Road to December 17th &mdash; which leaves a single notice of intent to be "
+  "heard. 15 Meadow Lane proposes two infill additions on the wetland side of an existing house: a "
+  "deck of about 350 square feet inside the seventy-five-foot buffer, and a screened porch of about "
+  "200 square feet just inside fifty feet. Against them the applicant offers roughly 2,550 square "
+  "feet of restoration on lawn that has been flagged as bordering vegetated wetland, and the removal "
+  "of a derelict 230-square-foot greenhouse standing in the wetland itself. A member objects that "
+  "the application requests the no-adverse-impact waiver without the written alternatives analysis "
+  "that waiver requires, and that a deck and porch could be built on the northwest side without "
+  "entering the fifty-foot zone at all; the applicant withdraws that request and proceeds on "
+  "long-term net benefit alone. The hearing closes, and the order drawn from it carries conditions "
+  "on lighting, a bar on fertilizer and agricultural chemicals, native species with no cultivars, "
+  "and a yearly photographic report on the survival of the mitigation plantings. An amended order "
+  "for 60 Squam Road adds 528 square feet of ground cover and a deck to a solar approval from "
+  "January 2025, with one commissioner recused. Two minor modifications and a certificate of "
+  "compliance for 49 Hulbert Avenue &mdash; issued under substantial compliance, the driveway built "
+  "slightly differently but smaller than permitted &mdash; close out the filings. In other business "
+  "the enforcement matters at 21R Madaket Road and 16 Meadow Lane are continued to December 17th, "
+  "the Baxter Road geotube discussion stays on January 28th, and a member presses the point that "
+  "conditions attached to a decision on Grove Lane have gone months without compliance or reply, "
+  "which the chair undertakes to escalate.",
 }
 
 
@@ -62582,6 +62929,46 @@ AGENDA_2026_11_17 = (
  "</ol>"
 )
 
+AGENDA_2026_12_01 = (
+ "<p>Tuesday, December 1, 2026 at 6:00 PM &mdash; held as a hybrid meeting in the Large Group "
+ "Instruction Room at Nantucket High School, 10 Surfside Road.</p>"
+ "<ol>"
+ "<li>Call to order</li>"
+ "<li>Welcome and approval of agenda</li>"
+ "<li>Announcement: this meeting is being audio and video recorded</li>"
+ "<li>Public Comment</li>"
+ "<li>Superintendent&rsquo;s Update"
+   "<ol><li>Student Enrollment</li><li>Future FY28 School Calendar &mdash; Preliminary "
+   "Draft</li><li>Additional Updates</li></ol></li>"
+ "<li>Presentations and discussions of issues to the Committee"
+   "<ol><li>Community School Update &mdash; Alicia Graziadei, Executive Director of Nantucket "
+   "Community School, and Isabelle Roberts, Aquatics Coordinator</li><li>Federal Grants Update "
+   "&mdash; Amanda Bardsley, Assistant Superintendent, Debra Gately, Executive Director of "
+   "Special Services, Barbara Cohen, Director of English Language Learners, Mellisa Devitt, "
+   "Assistant Superintendent</li><li>Preliminary Budget Forecast &mdash; Martin Anguelov, CFO of "
+   "Nantucket Public Schools</li><li>Policy Discussion &mdash; Superintendent "
+   "Hallett</li></ol></li>"
+ "<li>Committee discussions and votes to be taken"
+   "<ol><li>Vote to approve changes to Policy EEA, Student Transportation Services</li><li>Vote "
+   "to approve changes to Policy EEAA, Walkers and Riders</li><li>Vote to approve changes to "
+   "Policy IKF, Graduation Requirements</li><li>Vote to approve the fundraising check for "
+   "$1,600.19 from Hayward Photography to NHS Student Activity fund</li><li>Vote to approve the "
+   "donation from The Nantucket Wine &amp; Food Festival for $10,000 to the NHS Junior Top Chef "
+   "and Culinary Program</li><li>Vote to approve the fundraising check for $1,792.71 from Hayward "
+   "Photography to the NES Student Activity fund</li><li>Vote to approve the fundraising check "
+   "for $95.52 from Edukit to the NES Student Activity fund</li><li>Vote to approve the "
+   "fundraising check for $1,417.29 from Hayward Photography to the NIS Student Activity "
+   "fund</li><li>Vote to approve the November 17, 2026 Meeting Minutes</li><li>Vote to approve "
+   "Transfers &amp; Invoices</li></ol></li>"
+ "<li>Student Council Representative &mdash; Natalie Penkova</li>"
+ "<li>Sub-Committee / Work Group Report</li>"
+ "<li>Agenda for the next meeting, December 15, 2026: MASS/NSDC senior awards, vision clinic "
+ "updates, the annual report, a food services update, policy reviews and the FY28 school "
+ "calendar</li>"
+ "<li>Adjournment</li>"
+ "</ol>"
+)
+
 # Agendas for the 2025-26 School Committee meetings, pulled as plain text from the
 # town's CivicClerk portal (category 140) and converted to the same nested list the
 # hand-entered 2026-27 agendas use. Where a date had both an executive session and a
@@ -64837,6 +65224,35 @@ NPS_COMMITTEE = {
   "advisory block and on a homecoming dance held a week after homecoming week, and proposes the "
   "Congressional Award program and a website for student feedback.",
   None, None, AGENDA_2026_11_17),
+ ("RGzUG5NhJFs", "Dec. 1st, 2026 School Committee",
+  "The preliminary FY28 budget forecast takes the longest, about twenty minutes. Rolling salaries "
+  "forward under existing contracts with no personnel added comes to $39,627,000, a $2,130,000 "
+  "increase, against an FY27 budget of $45,574,000; backing out $277,000 of free cash leaves "
+  "about $7.8 million for operating expenses. The chief financial officer has a preliminary "
+  "figure of a little over $350,000 for the operating increase and says close to half a million "
+  "would have covered the transportation contract fully. Utilities, the new bus operator and a "
+  "vehicle lease signed with the Cape Cod Collaborative that day are the pressures named, the "
+  "athletics and preschool revolving accounts have been drawn down through two years of deficits, "
+  "payroll is 82 percent of spending against a preferred 80, and no positions have been added in "
+  "three years while enrollment has fallen about 80 students from last year. Athletic "
+  "participation fees will rise, for uniforms and equipment only. A community pool update runs "
+  "about fourteen minutes: Sunday hours returned on September 13th after more than ten years, "
+  "making it a seven-day facility, and drew 146 member visits and eleven children into swim "
+  "lessons in three months. New programs include Water Bugs for babies from six months, a "
+  "pre-swim team that put six children onto the team, synchronized swimming and springboard "
+  "diving, and free family swim, sponsored by the Nantucket Athletic Association, runs year round "
+  "for the first time. Custom starting blocks were installed on island; a 2015 scoreboard is "
+  "failing, with $38,000 quoted to replace it. The federal grants update covers Title I at "
+  "$212,621, Title II at $35,856, Title III at $54,840, Title IV at $10,000 flexed to Title I, "
+  "and IDEA at $456,461, most of it now carried as teacher salaries. Enrollment is 1,604, three "
+  "more than November, and a first draft of the FY28 calendar opens school on September 7th and "
+  "ends June 23rd. Votes follow on returning the student transportation and walkers-and-riders "
+  "policies to their earlier language, on a graduation-requirements policy rewritten to MassCore "
+  "for the class of 2031, which adds two years of a foreign language and one of the arts, on five "
+  "donations and fundraising checks, the November minutes and transfers and invoices. A student "
+  "representative raises content filtering that blocks New York Times articles and YouTube videos "
+  "set for assignments.",
+  None, None, AGENDA_2026_12_01),
  ],
 }
 
