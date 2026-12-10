@@ -475,11 +475,11 @@ of the replacements has them**, measured at five points through each run,
 which is what made it safe to raise both festival banners to the home hero's
 height:
 
-| page | video | id | master on Frank's Desktop |
+| page | video | id | master in Frank's Drive |
 |---|---|---|---|
-| Home | *Website Splash* | `1241589049:76cd5a88fc` | `~/Desktop/Website/Website Splash/Export/Website Splash.mp4` |
-| New Moon | *New Moon Fest Highlights_Final* | `1241568900:0350ef0ccc` | `~/Desktop/Website/NMF/New Moon Fest Highlights_Final.mp4` |
-| Shorts Fest | *Shorts Fest Hero_Final* | `1241561028:9873c01443` | `~/Desktop/Website/Shorts Fest/Shorts Fest Hero_Final.mp4` |
+| Home | *Website Splash* | `1241589049:76cd5a88fc` | `~/My Drive/Website/Website Splash/Export/Website Splash.mp4` |
+| New Moon | *New Moon Fest Highlights_Final* | `1241568900:0350ef0ccc` | `~/My Drive/Website/NMF/New Moon Fest Highlights_Final.mp4` |
+| Shorts Fest | *Shorts Fest Hero_Final* | `1241561028:9873c01443` | `~/My Drive/Website/Shorts Fest/Shorts Fest Hero_Final.mp4` |
 
 **Match the master to the upload before extracting from it.** The Website
 Splash folder held two plausible files; the one Frank uploaded was identified
@@ -612,8 +612,9 @@ page's `og:video:url` shows the real one.
 
 Self-hosted MP4 banners were built and measured first, then removed when
 Vimeo was chosen; `tools/hero-video.py` went with them. The source videos are
-on the owner's Desktop, outside the repo. If self-hosting is ever wanted
-again, the encode settings that worked are in Claude's project memory.
+in the owner's Drive, outside the repo. If self-hosting is ever wanted
+again, the encode settings that worked are in Claude's project memory
+(`handoff/memory/hero-video-sources-and-ffmpeg.md`).
 
 ## Sports: SPORTS_VIDEOS is not only games
 
@@ -626,16 +627,36 @@ playlist URL, `sport_buttons()` unpacks it as `url`, and it is never emitted
 anywhere. Cross Country and Golf carry `""` because no playlist exists for
 them. Don't go hunting for one, and don't assume a missing URL is a bug.
 
-**Every list is newest-first, by the date printed in the card title.** Frank
-asked for this on 2026-11-05; until then all 59 lists were oldest-first. The
-order lives in the data here, unlike the Civic page, so a new card goes at the
-**top** of its season. The date comes in five forms -- `September 14, 2026`,
-`Nov. 7 2024` with no comma, `12/28/2021`, `12/22/22`, and one Girls Soccer
-card reading `27 de septiembre de 2025` -- so read the title, not the shape
-you expect. Upcoming games sort on their dates like anything else, which puts
-the furthest-away game at the top of an all-upcoming season; Frank confirmed
-that reading the same day and asked to keep it. `verify.py` checks every
-list from the built page.
+**Each per-team season list is read in two parts: the game archive first,
+newest-first, then the games still to come, oldest-first.** Frank set this
+scheme on 2026-12-07. The archive leads with the game just played; the schedule
+leads with the next game up. His own worked example: once Dec. 21st has been
+played, Boys Basketball 26-27 reads
+
+    Dec 21 · Dec 18 · Dec 28 · Jan 6 · Jan 12 · Jan 22 · Jan 29 · Feb 7 · Feb 12
+
+**This scheme is these lists only** -- `SPORTS_VIDEOS[sport]["School Yr NN-NN"]`,
+one year panel per sport. The Civic and School pages stay newest-first
+throughout.
+
+The two ends of a season need no special case, which is why this is one rule
+and not two. A season **not yet started** is all schedule and reads purely
+forward; that is what he asked for the same day, reversing his 2026-11-05
+answer, which had deliberately put the furthest-away game at the top of an
+all-upcoming season. A **finished** season has an empty schedule and reads
+purely newest-first, like every other list on the site.
+
+**So a card moves when its game airs.** Flipping a card's `upcoming` flag is
+not enough on its own -- the card must also move to the top of the archive,
+above the game played before it. The order lives in the data here, unlike the
+Civic page.
+
+The date comes in five forms -- `September 14, 2026`, `Nov. 7 2024` with no
+comma, `12/28/2021`, `12/22/22`, and one Girls Soccer card reading
+`27 de septiembre de 2025` -- so read the title, not the shape you expect.
+`verify.py`'s `sports-dates-ordered` checks both parts and the split between
+them from the built page, keyed on `SPORT_UPCOMING` rather than on a list of
+season names, so next winter needs no edit.
 
 **A card whose title has no date is dated by `SPORT_CARD_DATES`.** 27 of them
 exist -- the 22-23 Basketball, Hockey and Lacrosse runs, where the title is
