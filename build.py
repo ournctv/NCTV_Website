@@ -15,7 +15,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "445"
+ASSET_VER = "449"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -4222,13 +4222,48 @@ AWARD_PRESS_RELEASE = (
 )
 
 NEWS = [
+ dict(img="news-annual-meeting.webp", date="12/10/26",
+      alt="The words How can Nantucket Community TV serve you? beside the green NCTV play "
+          "button, above a drawn row of nine people of different ages and backgrounds waving. "
+          "Caption: Open to the public: NCTV&rsquo;s Annual Meeting on 12/15 from 6pm &ndash; "
+          "7pm @ NCTV (9 Bayberry Court).",
+      body='Every year, NCTV hosts a public meeting to hear from Nantucketers about how NCTV can '
+           'better serve them. This year&rsquo;s Annual Meeting takes place on Tuesday, 12/15/26 '
+           'from 6pm &ndash; 7pm at NCTV (9 Bayberry Court). To participate via Zoom, please '
+           'email info@ournctv.org for a link. If you come in person, there will be snacks. '
+           'Please come!'),
+
+ dict(img="news-wpi-2026.webp", date="12/8/26",
+      alt="The Worcester Polytechnic Institute seal, a red and grey circle with an open-book "
+          "crest, a laurel wreath and the date 1865, above the red words 2026 Nantucket Project "
+          "Center Student Presentations. Caption: Watch &amp; learn about ways to improve "
+          "life on Nantucket.",
+      body='Every year, Worcester Polytechnic Institute&rsquo;s Nantucket Project Center brings '
+           'college students to Nantucket to develop engineering plans that aim to improve life '
+           'on Nantucket. To watch this year&rsquo;s presentations, <a '
+           'href="https://www.youtube.com/live/-rZ1oLl7m08" target="_blank" rel="noopener">click '
+           'here</a>. The topics are: 1) A Resiliency Hub to Protect Nantucket&rsquo;s Cultural '
+           'Heritage from Flooding; 2) Exploring Summer Facility Utilization at Our House '
+           'Nantucket; 3) Regulating Sidewalk Use in Downtown; 4) Improving Inspection and '
+           'Maintenance of Stormwater Infrastructure; &amp; 5) Photovoice Study of Challenges to '
+           'Food Access. Great work Nantucket Project Center!'),
+
+ dict(img="news-nctv-tree.webp", date="12/2/26",
+      alt="A Christmas tree decorated with green, grey, blue and orange baubles and small "
+          "round ornaments stands on a cobbled street at dusk, with shingled buildings, "
+          "bare trees and a street lamp behind it. Caption: The NCTV tree is in place &amp; "
+          "fully decorated on Broad Street.",
+      body='NCTV&rsquo;s Director of Finance and Film Festivals Lisa Getter made Christmas '
+           'tree decorations for NCTV and then hung them on NCTV&rsquo;s tree. It&rsquo;s '
+           'looking nice; check it out on Broad Street! Thanks Lisa!'),
+
  dict(img="news-happy-thanksgiving.webp", date="11/26/26", hide=True,
       alt="Three orange pumpkins and a green-striped gourd lie on weathered pale wood "
           "around the hand-lettered words Happy Thanksgiving. Caption: Happy Thanksgiving "
           "from the whole NCTV team!",
       body='NCTV wants to wish you and the whole island of Nantucket a Happy Thanksgiving!'),
 
- dict(img="news-charles-chris-receiving-awards.webp", date="11/17/26", pin=True,
+ dict(img="news-charles-chris-receiving-awards.webp", date="11/17/26",
       alt="Four men stand together at the front of a function room, one in a jacket with his arm "
           "around another, while people watch from tables in the foreground. Caption: Charles "
           "Douglas &amp; Chris Morris receive 3 awards for NCTV at the Nor&rsquo;Easters Awards "
@@ -4245,7 +4280,7 @@ NEWS = [
            'competition for our promo for the Nantucket Booster Club (to watch, <a '
            'href="https://youtu.be/3-_r6scBw9M" target="_blank" rel="noopener">click here</a>).'),
 
- dict(img="news-chris-receiving-award.webp", date="11/17/26", pin=True,
+ dict(img="news-chris-receiving-award.webp", date="11/17/26",
       alt="Chris Morris stands between two other men in a hotel function "
           "room, holding a small square glass award. Caption: Chris Morris "
           "receives his Community Impact Award at the 2026 Nor&rsquo;Easters "
@@ -4271,7 +4306,7 @@ NEWS = [
            '1072. To watch, <a href="https://youtube.com/live/AAsG_9-FLS0" '
            'target="_blank" rel="noopener">click here</a>.'),
 
- dict(img="news-rika-welsh-award.webp", date="11/12/26", pin=True,
+ dict(img="news-rika-welsh-award.webp", date="11/12/26",
       doc=(AWARD_DOC_ID, AWARD_PRESS_RELEASE),
       alt="Congratulations! in white script on navy, over gold and navy "
           "waves. Chris Morris in a Whalers cap and pullover, holding a pen "
@@ -4977,13 +5012,8 @@ CIVIC_BOARDS = {
    ("VavHyX94ktY", "Jun. 15th, 2020 Nantucket Airport Commission", 6),
    ("PDL0ixtmzEY", "Jul. 14th, 2020 Airport Commission Meeting", 7),
    ("y1JoLlwSlBU", "Jul. 14th, 2020 Nantucket Airport Commission", 7),
-   ("SZ9xjiIF7-Y",
-    "Aug. 4th, 2020 Nantucket Memorial Airport Commission, Energy and Environment "
-    "Subcommittee", 8),
    ("xynq-_xU-2Y", "Sep. 8th, 2020 Nantucket Airport Commission", 9),
    ("Ry_MlFWEcyM", "Oct. 13th, 2020 Nantucket Airport Commission", 10),
-   ("zI_Qun2W4dM",
-    "Oct. 29th, 2020 Airport Commission - Energy &amp; Environment Sub-Committee Meeting", 10),
    ("5EU8lAHLIqc", "Nov. 10th, 2020 Nantucket Airport Commission", 11),
    ("o4BVu6ffhiw", "Dec. 8th, 2020 Nantucket Airport Commission", 12),
   ],
@@ -4992,7 +5022,6 @@ CIVIC_BOARDS = {
    ("xa-WR39zCDk", "Feb. 9th, 2021 Nantucket Airport Commission", 2),
    ("cQugl_GYMBE", "Feb. 16th, 2021 Nantucket Airport Commission", 2),
    ("65dly06OpQQ", "Mar. 9th, 2021 Nantucket Airport Commission", 3),
-   ("QV-ixdQgZlE", "Jun. 14th, 2021 Nantucket Airport Commission- Environmental Subcommittee", 6),
    ("ZezKcuWGcdI", "Jul. 13th, 2021 Airport Commission Meeting", 7),
    ("WTFM_cxr04A", "Aug. 10th, 2021 Airport Commission", 8),
    ("ABAMK_Y4Kp0", "Aug. 11th, 2021 Nantucket Airport Commission", 8),
@@ -5082,12 +5111,9 @@ CIVIC_BOARDS = {
    ("GLu6tgD7Uvo", "Apr. 14th, 2026 Airport Commission", 4),
    ("BzUK_foRAe4", "May 12th, 2026 Nantucket Airport Commission", 5),
    ("OE92W06P88g", "Jun. 9th, 2026 Nantucket Airport Commission", 6),
-   ("o-5hRIFqtYA", "Jul. 10th, 2026 Nantucket Airport Aviation Fuel Subcommittee", 7),
    ("jjit3yjqolQ", "Jul. 14th, 2026 Nantucket Airport Commission", 7),
    ("5bf1sluyQeE", "Aug. 18th, 2026 Nantucket Airport Commission", 8),
-   ("Jii4LYbNkbQ", "Sep. 1st, 2026 Airport Fuel Subcommittee", 9),
    ("GKSxXmhuBC0", "Sep. 8th, 2026 Nantucket Airport Commission", 9),
-   ("jrNhcn_YyRI", "Oct. 9th, 2026 Airport Fuel Subcommittee", 10),
    ("UZwCMPfgenU", "Oct. 13th, 2026 Nantucket Airport Commission", 10),
    ("EUh0Ergt0e8", "Nov. 12th, 2026 Nantucket Airport Commission", 11),
    ("mlcHlcQwMEM", "Dec. 8th, 2026 Nantucket Airport Commission", 12),
@@ -6269,12 +6295,10 @@ CIVIC_BOARDS = {
    ("aHk28VpKtLc", "Apr. 25th, 2023 Nantucket Historic District Commission", 4),
    ("KWp8XRlT_lM", "Apr. 27th, 2023 Historic District Commission", 4),
    ("jTrDAJGUfQw", "May 2nd, 2023 Nantucket Historic District Commission", 5),
-   ("C4xzJANz7_4", "May 9th, 2023 HDC Sign Advisory Council", 5),
    ("meFus1C4h4o", "May 9th, 2023 Nantucket Historic District Commission", 5),
    ("oe24Dq2W0_U", "May 11th, 2023 Historic District Commission", 5),
    ("3AlaRASRYU0", "May 16th, 2023 Nantucket Historic District Commission", 5),
    ("pHhz1EPydX8", "May 23rd, 2023 Nantucket Historic District Commission", 5),
-   ("m2AEBIB9bm4", "May 23rd, 2023 Sign Advisory Council (HDC)", 5),
    ("wIcQrgw3xII", "May 25th, 2023 Historic District Commission", 5),
    ("sHdHhbqd-xs", "May 30th, 2023 Nantucket Historic District Commission", 5),
    ("YokQYFlR-Vc", "Jun. 6th, 2023 Nantucket Historic District Commission", 6),
@@ -6331,7 +6355,6 @@ CIVIC_BOARDS = {
    ("6JPbPHxRH-8", "Jul. 9th, 2024 Nantucket Historic District Commission", 7),
    ("lk5fN2qoIMg", "Jul. 12th, 2024 Nantucket Historic District Commission", 7),
    ("IKyu7aGIdE8", "Jul. 16th, 2024 Nantucket Historic District Commission", 7),
-   ("qT-RdvV0Qx4", "Jul. 23rd, 2024 Historic District Commission Sign Advisory Council", 7),
    ("UdakWnAkpg4", "Jul. 23rd, 2024 Nantucket Historic District Commission", 7),
    ("eCbnE0uhrvw", "Jul. 30th, 2024 Nantucket Historic District Commission", 7),
    ("iBm3_lCud7M", "Aug. 6th, 2024 Nantucket Historic District Commission", 8),
@@ -7631,17 +7654,10 @@ CIVIC_BOARDS = {
    ("OJbyzijROyE", "May 22nd, 2024 Nantucket Select Board (Regular Meeting)", 5),
    ("G5W2plPD01E",
     "May 22nd, 2024 Select Board (Swearing-In &amp; Election of officers after 5/21 election)", 5),
-   ("uQgwPVDuKPc", "Jun. 3rd, 2024 Select Board Short-Term Rental Subcommittee", 6),
-   ("4m6fWNc5kEE", "Jun. 4th, 2024 Select Board Short Term Rental Subcommittee", 6),
    ("lrAbJF3pdVw", "Jun. 4th, 2024 Select Board Governance Meeting", 6),
    ("yad-65-cO4w", "Jun. 5th, 2024 Nantucket Select Board &amp; County Commissioners", 6),
-   ("33ufRLK4GOQ", "Jun. 6th, 2024 Select Board Short-Term Rental Subcommittee", 6),
    ("Yyzb5vtN64Y", "Jun. 10th, 2024 Nantucket Select Board (Licensing &amp; Petitions)", 6),
-   ("YypS5u3vUJM", "Jun. 11th, 2024 Select Board Short Term Rental Subcommittee", 6),
    ("omPL9i-b7xw", "Jun. 12th, 2024 Nantucket Select Board", 6),
-   ("MifABj9Ozhk", "Jun. 13th, 2024 Select Board Short Term Rental Subcommittee", 6),
-   ("yCXcll8FLi8", "Jun. 18th, 2024 Select Board Short -Term Rental Subcommittee", 6),
-   ("sPLej1GFSLw", "Jun. 20th, 2024 Select Board Short Term Rental Subcommittee", 6),
    ("s1gFzH758zA", "Jun. 25th, 2024 Nantucket Select Board/Board of Health PFAS Summit", 6),
    ("347t6n24zPw", "Jun. 26th, 2024 Nantucket Select Board &amp; County Commissioners", 6),
    ("0ATTgADeVDE", "Jul. 8th, 2024 Nantucket Select Board (Licensing &amp; Petitions)", 7),
@@ -15124,14 +15140,6 @@ CIVIC_AGENDAS = {
   "the chair so declares &ndash; LIUNA</li><li>Clause 2: To Conduct Strategy Session in "
   "Preparation for Contract Negotiations with Non-Union Personnel &ndash; Airport "
   "Manager.</li></ol></li></ol>",
- "o-5hRIFqtYA":
-  "<p>Friday, July 10, 2026 at 9:00 A.M.</p><ol><li>Call to Order</li><li>Review and "
-  "Approve:<ol><li>Agenda</li><li>06/04/26 Draft Minutes</li></ol></li><li>071026-01 &ndash; "
-  "Discussions Regarding Aviation Fuel:<ol><li>Fuel Supply and Sales Update</li><li>Converting "
-  "Non-Fuel Purchasers Update</li><li>Customer Database Development</li><li>Fuel Farm Engineering "
-  "Task Order</li><li>MEPA Hardship Waiver</li><li>MEPA Public-Private "
-  "Requirements</li><li>Applicability of Chapter 30B(29) Procurement Exemptions</li><li>Fuel "
-  "Supply RFP Specifications Update</li></ol></li><li>Public Comment</li><li>Adjourn</li></ol>",
  "jjit3yjqolQ":
   "<p>Tuesday, July 14, 2026 at 5:00 P.M.</p><ol><li>Announcements:<ol><li>Vice Chair Reviews "
   "Virtual Meeting Statement</li><li>This Meeting is Being Both Audio &amp; Video "
@@ -15183,13 +15191,6 @@ CIVIC_AGENDAS = {
   "have a detrimental effect on the bargaining or litigating position of the public body and the "
   "chair so declares &ndash; LIUNA</li><li>Clause 2: To Conduct Strategy Session in Preparation "
   "for Contract Negotiations with Non-Union Personnel for Airport Manager.</li></ol></li></ol>",
- "Jii4LYbNkbQ":
-  "<p>Tuesday, September 01, 2026 at 8:30 A.M.</p><ol><li>Call to Order</li><li>Review and "
-  "Approve:<ol><li>Agenda</li><li>07/10/26 Draft Minutes</li></ol></li><li>071026-01 &ndash; "
-  "Discussions Regarding Aviation Fuel:<ol><li>Fuel Supply and Sales Update</li><li>Robert B. Our "
-  "options</li><li>Customer Database Development</li><li>X1 Issues</li><li>Fuel Farm Engineering "
-  "Task Order</li><li>MEPA Hardship Waiver</li><li>Fuel Supply RFP Specs "
-  "Update</li></ol></li><li>Public Comment</li><li>Adjourn</li></ol>",
  "GKSxXmhuBC0":
   "<p>Tuesday, September 8, 2026 at 5:00 P.M.</p><ol><li>Announcements:<ol><li>Chair Reviews "
   "Virtual Meeting Statement</li><li>This Meeting is Being Both Audio &amp; Video "
@@ -25781,13 +25782,6 @@ CIVIC_AGENDAS = {
   "submission deadlines. Discussion on presentation of applications limited to prior approval or "
   "existing; prior submitted and currently proposed. 3D Renderings. Walkthroughs. "
   "Consents.</li></ol></li></ol>",
- "jrNhcn_YyRI":
-  "<p>Friday, October 09, 2026 at 8:30 A.M.</p><ol><li>Call to Order</li><li>Review and "
-  "Approve:<ol><li>Agenda</li><li>07/10/26 and 09/01/26 Draft Minutes</li></ol></li><li>100926-01 "
-  "&ndash; Discussions Regarding Aviation Fuel:<ol><li>Fuel Supply EOI (Expression of Interest) "
-  "Specs Update</li><li>Fuel Supply and Sales Update</li><li>Fuel Farm Engineering Task "
-  "Order</li><li>MEPA Hardship Waiver</li><li>Seasonal Staffing</li></ol></li><li>Public "
-  "Comment</li><li>Adjourn</li></ol>",
  "dNyUHzwdMDU":
   "<p>Thursday, October 29, 2026 at 5:00 P.M.</p><ol><li>Call To Order</li><li>Acceptance of the "
   "Agenda</li><li>Announcements<ol><li>The Nantucket Conservation Commission Meeting is being "
@@ -28028,19 +28022,6 @@ CIVIC_DESCRIPTIONS = {
   "takes the middle course without needing a vote, on the shared view that a canvas tent put up "
   "every spring was never a terminal. Also adopted: minutes to be circulated within ten days, "
   "after a commissioner asked for seven.",
- "o-5hRIFqtYA":
-  "A subcommittee meeting held in the middle of a supply problem. The fuel terminal in East "
-  "Boston is down with a contamination issue, so trucks are running to Albany and back; one of "
-  "the temporary storage trucks is out of service, cutting capacity by 7,000 gallons; and the "
-  "inventory line came within about a hundred gallons of the level at which the airport starts "
-  "pulling alarms. Eight ferry reservations went unused in June, one of them lost to a broken "
-  "trailer axle, and a reservation that goes unused cannot be made up. No hazardous materials "
-  "boat ran on the Fourth of July at all. The other subject is what one commissioner calls the "
-  "freeloaders. Fifty letters went to operators who almost never buy fuel here, and the result is "
-  "reported plainly as disappointing: one recipient came back 21 times and bought nothing. A few "
-  "moved, one of them from 16 percent of visits to 66. The conclusion is that persuasion has now "
-  "been tried, and that the answer belongs in the rates and charges this winter, where fees can "
-  "be waived for those who do fuel up.",
  "jjit3yjqolQ":
   "A new chair, a new commissioner and, for the first time, penalties. The public hearing on the "
   "idling rules draws no comment from anyone, and the amendment passes: shut down within 15 "
@@ -28067,12 +28048,6 @@ CIVIC_DESCRIPTIONS = {
   "draws the sharpest response: the commission has already decided it will not build housing, and "
   "directs that no more be spent studying it. The year closes with fuel revenue up $4.9 million "
   "and operating spending up 2.1 percent.",
- "Jii4LYbNkbQ":
-  "The fuel subcommittee cannot meet. Acting airport manager Preston Harimon opens at the "
-  "appointed hour, asks everyone present to state their name for the record &mdash; one "
-  "commissioner, three staff, the airport&rsquo;s consulting engineer and a reporter &mdash; and "
-  "then says what the roll call has already made plain: there is no quorum, so the meeting has to "
-  "be rescheduled. It is adjourned inside of two minutes.",
  "GKSxXmhuBC0":
   "A resident of Squam Road opens the meeting by telling the commission this was the worst summer "
   "for aircraft noise in the 17 years he has lived there: flights from half past five in the "
@@ -33104,22 +33079,6 @@ CIVIC_DESCRIPTIONS = {
   "confer a use at one town meeting and withdraw it at the next. Toward the end the committee "
   "debates whether its job is simply to move a motion on each article or to attach a comment "
   "explaining itself.",
- "jrNhcn_YyRI":
-  "The subcommittee settles on an expression of interest rather than a formal request for "
-  "proposals, so that suppliers can put forward their own way of getting fuel to the island "
-  "instead of being told to use the Steamship Authority reservations the airport already holds. "
-  "Jet A runs at about 3 million gallons a year, and members expect existing demand alone to "
-  "carry it past that over the next three years; four million is the figure discussed if more "
-  "storage is built and the transportation problem eases, and a minimum fuel purchase that waived "
-  "fees would push it higher still. Three leased trucks are to be kept through the winter, empty "
-  "but operational, for $21,000 against the $42,000 of sending them away and bringing them back, "
-  "and members ask that the agreement preserve the right to return them if the airport changes "
-  "suppliers before next summer. The base fleet of one 7,000-gallon and two 5,000-gallon trucks "
-  "is reviewed separately and a year-round addition is floated. Through September 7 the airport "
-  "had requested 288 Steamship reservations, been granted 275 and used 253, and for next July and "
-  "August it weighs asking 19 or 20 where it held 17. The fuel farm engineering task order is "
-  "already signed and approved and is not what is holding the work up, and the MEPA hardship "
-  "waiver goes in with sign-off expected in January.",
  "dNyUHzwdMDU":
   "A special meeting given over entirely to revising the town wetlands protection regulations, "
   "Chapter 390. Two new definitions are approved unanimously and sent to town counsel for review. "
@@ -33587,9 +33546,53 @@ CIVIC_DESCRIPTIONS = {
   "their $12 million replacement moved up to FY29. Rates and charges slip to January, which moves "
   "the public hearing to February.",
  "eqWGPcMC_vg":
-  "Video description coming soon.",
+  "Fifty-one minutes of Select Board business, after which the Nantucket Regional Transit Authority "
+  "advisory board convenes in the same room and the recording runs on through it. Most of the "
+  "evening is a cost update on the proposed Department of Public Works facility. Two firms "
+  "estimated the revised sixty percent design plans blind and came in 1.7 percent apart, and the "
+  "reconciled total is $53 million &mdash; $33.3 million for the primary building, $13.1 million "
+  "for site work and utilities, $3.3 million for Industry Road and Shadbush Road improvements, $1.3 "
+  "million for the salt shed &mdash; with $3.6 million more for design, owner&rsquo;s project "
+  "management and closeout, and a contingency of 5.67 percent. Rooftop solar is dropped now that "
+  "incentives have fallen away, which makes all-electric systems the better life cycle choice, and "
+  "geothermal was set aside over the risk of pipes reaching groundwater. No add alternates are "
+  "carried. The building has been cut by fifty-seven percent but the site only by twenty, because "
+  "the vehicles still have to be stored. The Historic District Commission approved the primary "
+  "building, salt shed and hardscaping without revisions; a public information meeting follows in "
+  "January, then the environmental filing. Much of the discussion is about whether bidding will be "
+  "competitive, and whether housing for a contractor&rsquo;s crew can be mentioned in a bid without "
+  "the state objecting.<br><br>Earlier the board hears that the state has added seventeen "
+  "affordable units to the island&rsquo;s subsidized housing inventory, approves an alternate seat "
+  "on the Sign Advisory Council after a meeting was lost for want of a quorum, and refunds a sewer "
+  "connection permit fee paid for the covenant lot at 11A Equator Drive. One member asks that the "
+  "board&rsquo;s financial policies be reaffirmed, including a general fund debt service target of "
+  "no more than twelve percent, and that departmental budget reviews be run on the model of the "
+  "capital program, warning that debt obligations and shrinking excess levy capacity are narrowing "
+  "the town&rsquo;s choices. Work at Our Island Home began eight days earlier, with "
+  "pre-construction surveys of two neighboring Sherburne Commons cottages recorded against any "
+  "later dispute about vibration.<br><br>The transit authority then ends the second airport-route "
+  "bus it had been deviating for students since September, the schools now running their own "
+  "service; hears that the Greenhound building renovation needs Historic District Commission "
+  "approval for a roof, a door and windows before work can start, its funding already in place; and "
+  "is told ridership is up ten percent, at 344,000 rides from July through November against an "
+  "estimate of 550,000 for the year. The maintenance facility design contract is expected to be "
+  "awarded the following week.",
  "9IJPb8_kuZE":
-  "Video description coming soon.",
+  "Twenty-two minutes, and one of the two hearings carried over from November is actually heard. "
+  "The height variance at 7 Orange Street is continued again, to January 14th, with staff expecting "
+  "to ask the applicant for a longer extension of the action deadline. The setback case at 12 "
+  "Madequecham Valley Road is then taken up and granted. The application has changed since the "
+  "board last saw it: the secondary dwelling that drew most of the objection, which would have "
+  "stood about four feet from the front lot line, has been dropped, leaving only the relocation of "
+  "the existing house away from the eroding coastal bank and toward the layout of Madequecham "
+  "Valley Road, which is unconstructed at that point and, the board is told, never going to be "
+  "built &mdash; a distinction members test against the road people actually drive. Nobody speaks "
+  "against it, the public hearing is closed, and the relief is granted on the practical difficulty "
+  "standard, the motion resting on the soil conditions, shape and topography of the land and on the "
+  "continuing erosion, and conditioned on the plans attached as exhibit A and on a certificate of "
+  "appropriateness from the Historic District Commission before work begins. The November 19th "
+  "minutes are approved, nobody speaks in public comment, and the next regular meeting is set for "
+  "January 14th.",
 }
 
 
@@ -67390,6 +67393,33 @@ CPS_PULSE = {
   "episode closes on a car into the Lemon Press on Tuesday, the Woods Hole ferry running aground "
   "over the break and going to Fairhaven for hull repairs, and a two-month-old pig loose in "
   "Polpis."),
+
+ ("3z0u4OxbFhM", "Episode 10, Dec. 11th, 2026",
+  "The top story is Nantucket-branded toilet paper, sold at the Christmas Stroll market the "
+  "previous weekend in wrapped and decorated rolls at $5 each, an estimated 5,000 of them in a few "
+  "hours, with the company expected back for the 2027 Daffodil Festival. The island&rsquo;s drought "
+  "is reported to be worsening and water levels declining, which will mean tighter irrigation "
+  "restrictions on automatic systems over the summer, aimed at saving an estimated 100 million "
+  "gallons. The sports desk congratulates everyone who turned out for Cyrus Peirce boys and girls "
+  "basketball tryouts, and covers the Patriots&rsquo; upset of the Bills, 26&ndash;24 behind their "
+  "backup quarterback, which puts them back in the wild card conversation. In the college "
+  "conference championships Georgia beat Texas 34&ndash;7, Utah took the Big 12 and Miami beat Wake "
+  "Forest 34&ndash;21 for the ACC title, with the college football playoff beginning December 18th. "
+  "A special report explains why major league clubs let their players appear in the Dominican "
+  "Republic&rsquo;s winter league. The entertainment report marks the end of Christmas Stroll, "
+  "thanks the casts of <cite>Elf Jr.</cite> and <cite>The Nutcracker</cite>, and runs through the "
+  "Festival of Trees continuing at the Whaling Museum, its trees decorated by local artists, "
+  "businesses and community members, and a holiday fundraiser for the high school class of 2027 "
+  "with raffles, auctions, local vendors, baked goods, photos with Santa and children&rsquo;s "
+  "activities. The politics segment returns to a possible government shutdown: Senate Democrats "
+  "blocked a Republican funding plan on Wednesday ahead of Friday&rsquo;s deadline, objecting that "
+  "they had not seen all the details, while the House passed a temporary bill 344&ndash;77 that "
+  "would keep the government open through March 19th. The movie reviewer gives <cite>A Boy Called "
+  "Christmas</cite> 3.7 out of five. The forecast is light rain and the upper 40s today, then "
+  "sunshine and winds to 21 miles per hour on Saturday. The episode closes on the plans discussed "
+  "for the Milestone Rotary &mdash; a second lane, Ticcoma Way extended to Lovers Lane and a "
+  "connection to Old South Road &mdash; and on the question of how much more of the island there "
+  "would then be to maintain, and then on a reel of bloopers."),
  ],
 }
 

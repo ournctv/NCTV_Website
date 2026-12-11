@@ -15,7 +15,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "445"
+ASSET_VER = "449"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -4222,13 +4222,48 @@ AWARD_PRESS_RELEASE = (
 )
 
 NEWS = [
+ dict(img="news-annual-meeting.webp", date="12/10/26",
+      alt="The words How can Nantucket Community TV serve you? beside the green NCTV play "
+          "button, above a drawn row of nine people of different ages and backgrounds waving. "
+          "Caption: Open to the public: NCTV&rsquo;s Annual Meeting on 12/15 from 6pm &ndash; "
+          "7pm @ NCTV (9 Bayberry Court).",
+      body='Every year, NCTV hosts a public meeting to hear from Nantucketers about how NCTV can '
+           'better serve them. This year&rsquo;s Annual Meeting takes place on Tuesday, 12/15/26 '
+           'from 6pm &ndash; 7pm at NCTV (9 Bayberry Court). To participate via Zoom, please '
+           'email info@ournctv.org for a link. If you come in person, there will be snacks. '
+           'Please come!'),
+
+ dict(img="news-wpi-2026.webp", date="12/8/26",
+      alt="The Worcester Polytechnic Institute seal, a red and grey circle with an open-book "
+          "crest, a laurel wreath and the date 1865, above the red words 2026 Nantucket Project "
+          "Center Student Presentations. Caption: Watch &amp; learn about ways to improve "
+          "life on Nantucket.",
+      body='Every year, Worcester Polytechnic Institute&rsquo;s Nantucket Project Center brings '
+           'college students to Nantucket to develop engineering plans that aim to improve life '
+           'on Nantucket. To watch this year&rsquo;s presentations, <a '
+           'href="https://www.youtube.com/live/-rZ1oLl7m08" target="_blank" rel="noopener">click '
+           'here</a>. The topics are: 1) A Resiliency Hub to Protect Nantucket&rsquo;s Cultural '
+           'Heritage from Flooding; 2) Exploring Summer Facility Utilization at Our House '
+           'Nantucket; 3) Regulating Sidewalk Use in Downtown; 4) Improving Inspection and '
+           'Maintenance of Stormwater Infrastructure; &amp; 5) Photovoice Study of Challenges to '
+           'Food Access. Great work Nantucket Project Center!'),
+
+ dict(img="news-nctv-tree.webp", date="12/2/26",
+      alt="A Christmas tree decorated with green, grey, blue and orange baubles and small "
+          "round ornaments stands on a cobbled street at dusk, with shingled buildings, "
+          "bare trees and a street lamp behind it. Caption: The NCTV tree is in place &amp; "
+          "fully decorated on Broad Street.",
+      body='NCTV&rsquo;s Director of Finance and Film Festivals Lisa Getter made Christmas '
+           'tree decorations for NCTV and then hung them on NCTV&rsquo;s tree. It&rsquo;s '
+           'looking nice; check it out on Broad Street! Thanks Lisa!'),
+
  dict(img="news-happy-thanksgiving.webp", date="11/26/26", hide=True,
       alt="Three orange pumpkins and a green-striped gourd lie on weathered pale wood "
           "around the hand-lettered words Happy Thanksgiving. Caption: Happy Thanksgiving "
           "from the whole NCTV team!",
       body='NCTV wants to wish you and the whole island of Nantucket a Happy Thanksgiving!'),
 
- dict(img="news-charles-chris-receiving-awards.webp", date="11/17/26", pin=True,
+ dict(img="news-charles-chris-receiving-awards.webp", date="11/17/26",
       alt="Four men stand together at the front of a function room, one in a jacket with his arm "
           "around another, while people watch from tables in the foreground. Caption: Charles "
           "Douglas &amp; Chris Morris receive 3 awards for NCTV at the Nor&rsquo;Easters Awards "
@@ -4245,7 +4280,7 @@ NEWS = [
            'competition for our promo for the Nantucket Booster Club (to watch, <a '
            'href="https://youtu.be/3-_r6scBw9M" target="_blank" rel="noopener">click here</a>).'),
 
- dict(img="news-chris-receiving-award.webp", date="11/17/26", pin=True,
+ dict(img="news-chris-receiving-award.webp", date="11/17/26",
       alt="Chris Morris stands between two other men in a hotel function "
           "room, holding a small square glass award. Caption: Chris Morris "
           "receives his Community Impact Award at the 2026 Nor&rsquo;Easters "
@@ -4271,7 +4306,7 @@ NEWS = [
            '1072. To watch, <a href="https://youtube.com/live/AAsG_9-FLS0" '
            'target="_blank" rel="noopener">click here</a>.'),
 
- dict(img="news-rika-welsh-award.webp", date="11/12/26", pin=True,
+ dict(img="news-rika-welsh-award.webp", date="11/12/26",
       doc=(AWARD_DOC_ID, AWARD_PRESS_RELEASE),
       alt="Congratulations! in white script on navy, over gold and navy "
           "waves. Chris Morris in a Whalers cap and pullover, holding a pen "
@@ -33587,9 +33622,53 @@ CIVIC_DESCRIPTIONS = {
   "their $12 million replacement moved up to FY29. Rates and charges slip to January, which moves "
   "the public hearing to February.",
  "eqWGPcMC_vg":
-  "Video description coming soon.",
+  "Fifty-one minutes of Select Board business, after which the Nantucket Regional Transit Authority "
+  "advisory board convenes in the same room and the recording runs on through it. Most of the "
+  "evening is a cost update on the proposed Department of Public Works facility. Two firms "
+  "estimated the revised sixty percent design plans blind and came in 1.7 percent apart, and the "
+  "reconciled total is $53 million &mdash; $33.3 million for the primary building, $13.1 million "
+  "for site work and utilities, $3.3 million for Industry Road and Shadbush Road improvements, $1.3 "
+  "million for the salt shed &mdash; with $3.6 million more for design, owner&rsquo;s project "
+  "management and closeout, and a contingency of 5.67 percent. Rooftop solar is dropped now that "
+  "incentives have fallen away, which makes all-electric systems the better life cycle choice, and "
+  "geothermal was set aside over the risk of pipes reaching groundwater. No add alternates are "
+  "carried. The building has been cut by fifty-seven percent but the site only by twenty, because "
+  "the vehicles still have to be stored. The Historic District Commission approved the primary "
+  "building, salt shed and hardscaping without revisions; a public information meeting follows in "
+  "January, then the environmental filing. Much of the discussion is about whether bidding will be "
+  "competitive, and whether housing for a contractor&rsquo;s crew can be mentioned in a bid without "
+  "the state objecting.<br><br>Earlier the board hears that the state has added seventeen "
+  "affordable units to the island&rsquo;s subsidized housing inventory, approves an alternate seat "
+  "on the Sign Advisory Council after a meeting was lost for want of a quorum, and refunds a sewer "
+  "connection permit fee paid for the covenant lot at 11A Equator Drive. One member asks that the "
+  "board&rsquo;s financial policies be reaffirmed, including a general fund debt service target of "
+  "no more than twelve percent, and that departmental budget reviews be run on the model of the "
+  "capital program, warning that debt obligations and shrinking excess levy capacity are narrowing "
+  "the town&rsquo;s choices. Work at Our Island Home began eight days earlier, with "
+  "pre-construction surveys of two neighboring Sherburne Commons cottages recorded against any "
+  "later dispute about vibration.<br><br>The transit authority then ends the second airport-route "
+  "bus it had been deviating for students since September, the schools now running their own "
+  "service; hears that the Greenhound building renovation needs Historic District Commission "
+  "approval for a roof, a door and windows before work can start, its funding already in place; and "
+  "is told ridership is up ten percent, at 344,000 rides from July through November against an "
+  "estimate of 550,000 for the year. The maintenance facility design contract is expected to be "
+  "awarded the following week.",
  "9IJPb8_kuZE":
-  "Video description coming soon.",
+  "Twenty-two minutes, and one of the two hearings carried over from November is actually heard. "
+  "The height variance at 7 Orange Street is continued again, to January 14th, with staff expecting "
+  "to ask the applicant for a longer extension of the action deadline. The setback case at 12 "
+  "Madequecham Valley Road is then taken up and granted. The application has changed since the "
+  "board last saw it: the secondary dwelling that drew most of the objection, which would have "
+  "stood about four feet from the front lot line, has been dropped, leaving only the relocation of "
+  "the existing house away from the eroding coastal bank and toward the layout of Madequecham "
+  "Valley Road, which is unconstructed at that point and, the board is told, never going to be "
+  "built &mdash; a distinction members test against the road people actually drive. Nobody speaks "
+  "against it, the public hearing is closed, and the relief is granted on the practical difficulty "
+  "standard, the motion resting on the soil conditions, shape and topography of the land and on the "
+  "continuing erosion, and conditioned on the plans attached as exhibit A and on a certificate of "
+  "appropriateness from the Historic District Commission before work begins. The November 19th "
+  "minutes are approved, nobody speaks in public comment, and the next regular meeting is set for "
+  "January 14th.",
 }
 
 
@@ -66031,6 +66110,31 @@ WHALER_WORD = {
   "entertainment listings, a community service update on a food pantry mural and the Stroll "
   "Holiday House Tour, a Wampanoag and Thanksgiving trivia question and a word-on-the-street "
   "segment close the episode."),
+ ("CICqTswGbm4", "Episode 4, Dec. 10th, 2026",
+  "The Thursday after Stroll weekend opens with a recap of it: students taking SATs, working in "
+  "restaurants and retail, performing in concerts and the Nutcracker, volunteering downtown and "
+  "competing all over the island. Announcements cover December Delight this coming weekend, "
+  "where senior attendance and shifts are mandatory and the sale runs from 9:00 to 3:00; a "
+  "dessert cabaret by the Accidentals and Naturals next Wednesday, with tickets at the front "
+  "office; the Festival of Trees at the Whaling Museum through December; a trivia club meeting; "
+  "the Poetry Out Loud competition, open to every high school student, with memorized poems "
+  "performed on December 16th; the return of Teens on Ice from December 11th with free skating "
+  "and pizza; registration for the winter program, open to students at least fifteen years and "
+  "nine months old by the first day of class; a call for Veritas writers and photographers; the "
+  "Smart Pass rule and the requirement that phones stay in an advisory room or a locked pouch; "
+  "yearbook superlative forms and photographs due by Monday, with books on sale at $65; and "
+  "birthday shoutouts. The sports roundup opens the winter season. Boys basketball won all three "
+  "of its twenty-minute scrimmages and plays its first regular season game away on December "
+  "10th. Girls basketball won its road scrimmage and travels for its opener on December 11th, "
+  "its captains aiming to cut turnovers, build chemistry and make use of more depth than the "
+  "team has had. Girls hockey begins under a new head coach with a home opener at the island "
+  "rink on December 12th, and boys hockey travels to the mainland on December 10th. The swim "
+  "team also has a new head coach and competes in a relay carnival on December 12th after a meet "
+  "on December 10th. Indoor track opens with a meet on December 10th and a match against "
+  "Martha&rsquo;s Vineyard on December 15th. Sideline interviews ask winter athletes how the "
+  "first practices have gone and which opponent they most want to beat. A candy-catching game, "
+  "the answer to a trivia question about Santa&rsquo;s reindeer and a note that Friday is the "
+  "halfway point of the second quarter close the episode."),
  ],
 }
 
@@ -67339,7 +67443,32 @@ CPS_PULSE = {
   "and several struck by ships among the known causes. There is no episode next week for the "
   "Thanksgiving holiday."),
  ("YlKRI7i9CTA", "Episode 9, Dec. 4th, 2026",
-  "Video description coming soon."),
+  "The top story is a hunting accident near Almanac Pond Road the previous afternoon. A hunter "
+  "was shot in the shoulder on a group hunting trip and taken by ambulance to Nantucket Cottage "
+  "Hospital at about 3 p.m. in serious condition. The police have released no name, and the "
+  "state&rsquo;s shotgun deer season had opened two days earlier. Former President Joe Biden "
+  "returned to the island over Thanksgiving break on November 22nd, having dinner at the "
+  "Brotherhood of Thieves, signing copies of a memoir published days earlier at Nantucket "
+  "Bookworks and attending the Main Street tree lighting. The 25th Cold Turkey Plunge drew a "
+  "crowd in festive costume into the water at Children&rsquo;s Beach, followed by food and a "
+  "live turkey. A student council meeting on Monday will plan the January snowball dance. The "
+  "sports desk reports that Cyrus Peirce boys and girls basketball begins Monday. It also covers "
+  "the Patriots beating the Chargers 35&ndash;10 before facing the first-place Bills, the "
+  "Celtics fifth in the NBA, the Bruins third and at home to Detroit, and Alabama&rsquo;s loss "
+  "to Auburn, which may keep it out of a college football playoff beginning December 18th. A "
+  "special report gives the standings in the Dominican Republic&rsquo;s winter baseball league "
+  "and an unconfirmed signing rumor. The politics segment covers President Trump&rsquo;s trip to "
+  "China, a summit with Putin and Xi Jinping on nuclear weapons and the war in Ukraine, "
+  "President Zelenskyy&rsquo;s objection that the proposed cease-fire terms penalize Ukraine "
+  "unfairly, and Jensen Huang&rsquo;s reinstatement as chief executive of Nvidia. The movie "
+  "reviewer gives <cite>Home Alone</cite> 4.5 out of five. The entertainment report runs through "
+  "the Christmas Stroll opening today, <cite>Elf Jr.</cite> at the Dreamland, the "
+  "weekend&rsquo;s films, the last day of the Historical Association&rsquo;s Festival of Wreaths "
+  "at the Macy Warehouse and Nantucket Dance Theater&rsquo;s <cite>The Nutcracker</cite> at the "
+  "high school on Sunday. The forecast is for rain tonight and a breezy, cooler weekend. The "
+  "episode closes on a car into the Lemon Press on Tuesday, the Woods Hole ferry running aground "
+  "over the break and going to Fairhaven for hull repairs, and a two-month-old pig loose in "
+  "Polpis."),
  ],
 }
 
@@ -69648,6 +69777,15 @@ WPI_PRESENTATIONS = {
    "into housing, for the Housing Department; a camp alumni database and outreach plan for "
    "the Maria Mitchell Association; and verifying the Fire Department&rsquo;s hydrant "
    "records so crews can find water in an emergency.")],
+ 2026: [("-rZ1oLl7m08", "Nantucket Project Center Presentations &ndash; 2026",
+   "Under the center&rsquo;s new director, five teams present the term&rsquo;s projects: a "
+   "resiliency hub to protect the island&rsquo;s heritage buildings and collections from "
+   "flooding, for the Nantucket Historical Association; ways to raise summer revenue from "
+   "the Our House teen center&rsquo;s building while its term-time programs pause, with a "
+   "youth employment element; compliance with and enforcement of the downtown sidewalk "
+   "regulations, for the town; an updated GIS layer mapping 219 catch basins and other "
+   "stormwater assets, for the town&rsquo;s stormwater division; and a photovoice study of "
+   "residents living with food insecurity, for Nourish Nantucket.")],
 }
 
 WPI_NAME = "Worcester Polytechnic Institute: Nantucket Project"
