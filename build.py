@@ -1843,103 +1843,6 @@ SPORTS_VIDEOS = {
     "O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
     "NCTV HD Channel 1072."
     , True),
-   ("BdmztE88dCQ", "Nantucket Whalers Girls Basketball vs. Sturgis East Storm - January 5, 2027",
-    "Nantucket Sports Connection brings you the Whalers Varsity Girls Basketball squad as they "
-    "welcome the Storm from across the sound for an important League matchup.<br><br>Nantucket "
-    "bested Sturgis East by nearly identical scores of 51-29 in Hyannis and 52-27 on island, "
-    "continuing a winning streak that&rsquo;s lasted throughout the 2020s.<br><br>Our live "
-    "coverage begins at 4:45pm with tipoff set for 5 from from John J. O&rsquo;Neill Gymnasium, "
-    "coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("emfmJW9S_e8", "Nantucket Whalers Girls Basketball vs. Vineyard - January 9, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball squad as "
-    "they play an important league matchup against their cross-water rivals, the "
-    "Vineyarders.<br><br>These teams split their series based on home court advantage last season, "
-    "with the Whalers pulling off a 46-28 rampage just 371 days ago. The grapes hold a 9-4 "
-    "advantage in head-to-head play in the recent history of the two programs.<br><br>It&rsquo;s "
-    "always a big game when it&rsquo;s Nantucket against Martha&rsquo;s Vineyard!<br><br>Our live "
-    "coverage begins at 11:15am with tipoff set for 11:30 from from John J. O&rsquo;Neill "
-    "Gymnasium, coming to you live both on the NSC YouTube channel as well as on NCTV Channel "
-    "1072."
-    , True),
-   ("fwwVEFTAu8o", "Nantucket Whalers Girls Basketball vs. St. John Paul II Lions - January 15, 2027",
-    "The Nantucket Sports Connection presents the Whalers Varsity Girls Basketball team as they "
-    "take on the St. John Paul II Lions as they make their trip across the Sound this Martin "
-    "Luther King Jr. holiday weekend.<br><br>Nantucket has lost 13 straight to the Lions, as "
-    "Nantucket got swept last season, falling 49-32 on-island and 56-34 in Hyannis.<br><br>The "
-    "last Whalers&rsquo; victory in the series came on January 17, 2019 in a 42-21 "
-    "win.<br><br>This is the first time this year that the Whalers will play back-to-back home "
-    "games, as their next game will also be on Nantucket on Thursday, Jan. 21 at 5:00 p.m. against "
-    "Dennis-Yarmouth. Nantucket will head to St. John Paul on Feb. 8 for their rematch with the "
-    "Lions.<br><br>Live coverage begins at 4:45 pm with the tipoff scheduled for 5:00 from John J. "
-    "O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
-   ("-K5csCClxWg", "Nantucket Whalers Girls Basketball vs. Dennis-Yarmouth Dolphins - January 21, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball squad as "
-    "they welcome the Dolphins from over on the Lower Cape back to the island for their first "
-    "visit in over five years.<br><br>While the Whalers hold a slim 7-6 advantage in head-to-head "
-    "matchups over the last decade, they&rsquo;ve lost their last five to the Dolphins, with their "
-    "last meeting a 74-22 thrashing over in Yarmouth on Jan. 3, 2023. The last Nantucket home win "
-    "was by a 42-33 score on Jan. 24, 2020.<br><br>Our live coverage begins at 4:45 with tipoff "
-    "set for 5pm from from John J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC "
-    "YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("S8m0B_vnJnE", "Nantucket Whalers Girls Basketball vs. Sturgis West Navigators - January 26, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball squad as "
-    "play an important league matchup against Sturgis West from across the sound.<br><br>The "
-    "Navigators were on a lifetime losing streak against the Whalers throughout the history of the "
-    "two programs. This all came crashing down 362 days ago when Sturgis West, in a game delayed "
-    "twice in two months due to last year&rsquo;s nasty winter weather, stunned Nantucket on their "
-    "own home court, winning 37-32.<br><br>Nantucket came roaring back on the road, in their final "
-    "regular season game that all their playoff hopes were riding on; in a literal buzzer-beater "
-    "shot, Nantucket won 37-36 at the Hyannis Youth &amp; Community Complex on Feb. 16.<br><br>Our "
-    "live coverage begins at 4:45pm with tipoff set for 5 from from John J. O&rsquo;Neill "
-    "Gymnasium, coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel "
-    "1072."
-    , True),
-   ("fbY7ewIZvkw", "Nantucket Whalers Girls Basketball vs. Rising Tide Herons - February 2, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball squad as "
-    "they face the Herons traveling down from Rising Tide in Plymouth.<br><br>Nantucket has been "
-    "riding high against Rising Tide in recent years, winning 47-17 on island on Jan. 9 &amp; "
-    "40-16 over at Mass Maritime on Feb. 4 as part of their ongoing eight-game winning "
-    "streak.<br><br>Our live coverage begins at 4:45pm with tipoff set for 5 from from John J. "
-    "O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
-   ("ZuaJyzF5kIo", "Nantucket Whalers Girls Basketball vs. Cape Cod Academy Seahawks - February 5, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball squad as "
-    "play an important league game against Cape Cod Academy from over in Barnstable.<br><br>The "
-    "Whalers swept the series against the Seahawks last season, netting 58 points in both "
-    "contests, with CCA scoring 23 in response on their home court, and a measly 13 points here on "
-    "island on Jan. 13. This broke the deadlock in head-to-head play, giving Nantucket a 9-7 "
-    "advantage over the modern history of the two programs.<br><br>Our live coverage begins at "
-    "4:45 with tipoff set for 5pm from from John J. O&rsquo;Neill Gymnasium, coming to you live "
-    "both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("H8ONQAM6VOM", "Nantucket Whalers Girls Basketball vs. Nauset Warriors - February 11, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball team as "
-    "they are set for a second match this season with the Nauset Warriors.<br><br>Nantucket played "
-    "at Nauset in early December, before their home opener with Falmouth Academy. The Whalers "
-    "haven&rsquo;t lost to the Warriors at home since December of 2022, with the home team winning "
-    "their lone match-up at John J. O&rsquo;Neill Gymnasium since then, by a 40-25 score on Feb. "
-    "13, 2026.<br><br>Our live coverage begins at 4:45 pm with tipoff set for 5:00 from John J. "
-    "O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
-   ("7NS-1M3_plM", "Nantucket Whalers Girls Basketball vs. Mashpee Falcons - February 18, 2027",
-    "The season finale is here. The Nantucket Sports Connection proudly presents the Whalers "
-    "Varsity Girls Basketball team in their final game of the 2026-27 campaign, against the "
-    "Mashpee Falcons.<br><br>Nantucket rang in the new year, and then went to the Upper Cape on "
-    "Jan. 4 to battle Mashpee. This is the second time in the last three seasons that the Whalers "
-    "have concluded the season with a clash with the Falcons. The last time this happened was the "
-    "last time these two teams faced off on-island, where the Whalers nearly ended an eight game "
-    "losing streak to Mashpee, but fell in a heartbreaker 42-41.<br><br>Nantucket will try to "
-    "break the losing streak again this afternoon on their home court, with playoff implications "
-    "on the line.<br><br>Our live coverage begins at 4:45 pm with tipoff set for 5:00 from John J. "
-    "O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
   ],
  },
  "Boys Basketball": {
@@ -2197,92 +2100,6 @@ SPORTS_VIDEOS = {
     "J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
     "NCTV HD Channel 1072."
     , True),
-   ("dn2KRkGhbaI", "Nantucket Whalers Boys Basketball vs. Cape Cod Academy Seahawks - December 21, 2026",
-    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball team as they play "
-    "some winter vacation hoops against the Seahawks from across the sound.<br><br>Nantucket "
-    "easily handled Cape Cod Academy 70-50 on Jan. 8, continuing a seven-game win streak. CCA last "
-    "won on island 67-65 on Feb. 8, 2022, while the Whalers enjoy a 12-4 advantage over the last "
-    "decade.<br><br>The Seahawks entered the Div. 5 tournament as the #31 seed last year, edging "
-    "out Calvary Chapel in the preliminary round before falling to Hopedale 59-50 in the Round of "
-    "32.<br><br>Live coverage begins at 3:45 pm with the tipoff scheduled for 4:00 from John J. "
-    "O&rsquo;Neill Gymnasium."
-    , True),
-   ("kAQueAJz7eE", "Nantucket Whalers Boys Basketball vs. Westport Wildcats - December 28, 2026",
-    "If you wished for more boys basketball on the Nantucket Sports Connection for Christmas, "
-    "you&rsquo;re in luck. The NSC presents the Whalers Varsity Boys Basketball team as they take "
-    "on the Westport Wildcats during Nantucket&rsquo;s holiday break.<br><br>Nantucket has not "
-    "faced Westport since Jan. 20, 2020, when the Whalers fell 66-64 to the Wildcats. They got "
-    "swept that season by Westport Middle High School, losing the other match on the mainland by "
-    "two points (56-54).<br><br>Their last meeting before that came in the 2007 MIAA Division 4 "
-    "South Playoffs, where No. 3 Nantucket was upset by No. 11 Westport 64-37 in the "
-    "Quarterfinals.<br><br>The Wildcats will try to improve on their disappointing season last "
-    "year, as they finished 3-17 in 2025-26 while they averaged 49.3 points per "
-    "game.<br><br>Nantucket will head to Westport for their final game of the regular season on "
-    "Feb. 18.<br><br>Live coverage begins at 2:15 pm with the tipoff scheduled for 2:30 from John "
-    "J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
-   ("pDC6r8Ypn0Q", "Nantucket Whalers Boys Basketball vs. Mashpee Falcons - January 6, 2027",
-    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball squad as they "
-    "welcome the Falcons from Mashpee.<br><br>The Whalers have won all six games this decade "
-    "against the Falcons, and hold a 10-4 head-to-head advantage over the last decade; the Falcons "
-    "last managed a win on island by a narrow 70-65 score back on Feb. 17, 2018.<br><br>Our live "
-    "coverage begins at 4:45 with tipoff set for 5pm from from John J. O&rsquo;Neill Gymnasium, "
-    "coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("FhdCDpJBpyk", "Nantucket Whalers Boys Basketball vs. Nauset Warriors - January 12, 2027",
-    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball squad as they "
-    "welcome the Warriors over from Nauset on the Lower Cape in a crucial Cape &amp; Islands "
-    "League matchup.<br><br>These two teams split their series based on home court advantage for "
-    "the last three consecutive years, with the Whalers winning 78-65 on island back on Feb. 6, "
-    "2026, as seen on the NSC: https://www.youtube.com/watch?v=MQYZkzW05VY<br><br>Nauset holds the "
-    "over all lead at 8-7 in the modern history of contests between the two programs.<br><br>Our "
-    "live coverage begins at 4:45pm with tipoff set for 5 from from John J. O&rsquo;Neill "
-    "Gymnasium, coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel "
-    "1072."
-    , True),
-   ("bEjXQipdEPo", "Nantucket Whalers Boys Basketball vs. Falmouth Clippers - January 22, 2027",
-    "Nantucket Sports Connection proudly presents the Nantucket Whalers Varsity Boys Basketball "
-    "squad as they welcome the Clippers from across the sound in Falmouth as the playoff hunt in "
-    "the Cape &amp; Islands League intensifies.<br><br>Prior to last season, these two teams have "
-    "split their series at three a piece this decade; Falmouth managed a season sweep in 2026, "
-    "including a narrow 61-55 victory on Feb. 11, the first on the Whalers home court in five "
-    "years.<br><br>Despite that sweep, both teams finished 14-6 last season, both teams advanced "
-    "from the Div. 3 preliminary round, and both teams were knocked out in Round of 32 road trips, "
-    "with Falmouth getting clipped 46-39 by Norwell, while Nantucket pushed Swampscott into an "
-    "overtime thriller before falling 67-61.<br><br>Our live coverage begins at 4:45pm with tipoff "
-    "set for 5 from from John J. O&rsquo;Neill Gymnasium, coming to you live on the NSC YouTube "
-    "channel."
-    , True),
-   ("syAcPNxBD_Q", "Nantucket Whalers Boys Basketball vs. Monomoy Sharks - January 29, 2027",
-    "Nantucket Sports Connection brings you the Whalers Varsity Boys Basketball squad as they "
-    "welcome the Sharks from Monomoy in an important Cape &amp; Islands League "
-    "matchup.<br><br>These two teams split their series based on home court last season, with the "
-    "Whalers winning 66-55 at home on Jan. 3 before falling 50-46 over on the Lower "
-    "Cape.<br><br>Most memorably in recent history, the Whalers &amp; Sharks were ranked #34 &amp; "
-    "#32 in Division 4, and played for the Lighthouse Division championship on Feb. 19, 2024. In "
-    "an incredible buzzerbeater, Monomoy scored the game-winning 3-pointer, as we brought to you "
-    "on the NSC: https://www.youtube.com/watch?v=CkiJsgRfB4w<br><br>Live coverage begins at 4:45 "
-    "with the tipoff scheduled for 5pm from John J. O&rsquo;Neill Gymnasium."
-    , True),
-   ("6nu38WOjJx4", "Nantucket Whalers Boys Basketball vs. Vineyard - February 7, 2027",
-    "The Nantucket Sports Connection presents our coverage of the second meeting this season "
-    "between the Nantucket Whalers Varsity Boys Basketball team and the archivals, the Vineyarders "
-    "from Martha&rsquo;s Vineyard.<br><br>These two last met across the Muskeget Channel on Jan. "
-    "9. The Whalers have won back-to-back games on Nantucket in this rivalry, and look to make it "
-    "three straight against MV.<br><br>Our live coverage begins at 11:15am with tipoff set for "
-    "11:30 from John J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube "
-    "channel as well as on NCTV HD Channel 8."
-    , True),
-   ("S8UKx5rdtcU", "Nantucket Whalers Boys Basketball vs. Sandwich Blue Knights - February 12, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Basketball team in "
-    "their rematch against the Blue Knights from across the Sound in Sandwich.<br><br>Sandwich and "
-    "Nantucket did battle on the Upper Cape on Jan. 19. The Whalers have won five straight versus "
-    "the Blue Knights, with Sandwich last vanquishing Nantucket 74-61 on Jan. 19, 2021. Nantucket "
-    "hasn&rsquo;t lost at home to this squad since a 60-41 drubbing on Jan. 21, 2020.<br><br>Our "
-    "live coverage begins at 4:45 with tipoff set for 5pm from John J. O&rsquo;Neill Gymnasium, "
-    "coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
   ],
  },
  "Girls Hockey": {
@@ -2383,61 +2200,6 @@ SPORTS_VIDEOS = {
     , False),
   ],
   "School Yr 26-27": [
-   ("rlb0lAXOLZc", "Nantucket Whalers Girls Ice Hockey vs Martha&rsquo;s Vineyard - January 9, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey squad "
-    "as they kick off the new year hosting their cross-island rival Vineyarders.<br><br>Nantucket "
-    "last bested the grapes at the Martha&rsquo;s Vineyard Ice Arena on Feb. 24, 2022, scoring a "
-    "4-0 shutout; they&rsquo;ve since dropped four straight, including two here on "
-    "island.<br><br>Our live coverage begins at 1:45 with the puck drop set for 2pm from the BOG "
-    "(Nantucket Ice Community Rink), coming to you live both on the NSC YouTube channel as well as "
-    "on NCTV HD Channel 1072."
-    , True),
-   ("YpypUFNf5UA", "Nantucket Whalers Girls Ice Hockey vs Barnstable Red Hawks - January 13, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey squad "
-    "as they take on the co-op team from Barnstable, Cape Cod Tech &amp; Upper Cape "
-    "Tech.<br><br>The Red Hawks swept the series last year, winning 10-2 at Kennedy Rink in "
-    "Hyannis and 7-0 here on island 371 days ago.<br><br>In the history of their young program, "
-    "the Whalers are still looking for their first win over this higher division Barnstable team "
-    "&mdash; coming closest here at home in 2023 when Barnstable escaped with a 4-3 "
-    "win.<br><br>Our live coverage begins at 5pm with the puck drop set for 5:15 from the BOG "
-    "(Nantucket Ice Community Rink), coming to you live both on the NSC YouTube channel as well as "
-    "on NCTV HD Channel 1072."
-    , True),
-   ("bqJcQdvq9VI", "Nantucket Whalers Girls Ice Hockey vs Whitman-Hanson Panthers - January 20, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey team "
-    "taking on the visiting Panthers from Whitman-Hanson in their first visit to the "
-    "island!<br><br>The Whalers faced off against the Panthers for the first time at Hobomock Ice "
-    "Arena in Pembroke last season, where Whitman-Hanson skated to an 11-1 win.<br><br>Our live "
-    "coverage begins at 5pm with the puck drop set for 5:15 from the BOG (Nantucket Ice Community "
-    "Rink), coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("soQ7DxLyqXc", "Nantucket Whalers Girls Ice Hockey vs Plymouth South Panthers - January 27, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey team "
-    "taking on the visiting Panthers from Plymouth South in their second-ever visit to the "
-    "island!<br><br>The Panthers got the best of the Whalers in the first-ever series between the "
-    "two teams, most recently 6-2 on island &mdash; though this was the closest result o the "
-    "season for Nantucket.<br><br>Our live coverage begins at 5pm with the puck drop set for 5:15 "
-    "from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC YouTube "
-    "channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("4OMM0V_J6fo", "Nantucket Whalers Girls Ice Hockey vs Boston Latin Academy Dragons - January 30, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey squad "
-    "as they take on the Dragons from Boston Latin Academy.<br><br>Boston Latin swept the series "
-    "between these teams last season, though Nantucket managed their largest goal total, netting "
-    "three in their game here on island on Feb. 14.<br><br>Our live coverage begins at 1:45 with "
-    "the puck drop set for 2pm from the BOG (Nantucket Ice Community Rink), coming to you live "
-    "both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("aGOqHYxYcXw", "Nantucket Whalers Girls Ice Hockey vs Marblehead Magicians - February 6, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey squad "
-    "as they welcome the Magicians from Marblehead in their first-ever trip to the "
-    "island!<br><br>The Magicians finished 5-13-2 last season, mostly due to their tough "
-    "neighborhood up on the North Shore. Thanks to their strength of schedule, they made the MIAA "
-    "Division 2 tournament as the #30 seed, where they quickly fell 5-0 to Duxbury, who made it to "
-    "the state semifinals.<br><br>Our live coverage begins at 1:45 with the puck drop set for 2pm "
-    "from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC YouTube "
-    "channel as well as on NCTV HD Channel 1072."
-    , True),
   ],
  },
  "Boys Hockey": {
@@ -2671,102 +2433,30 @@ SPORTS_VIDEOS = {
     , False),
   ],
   "School Yr 26-27": [
-   ("iLzBk7X_WjU", "Nantucket Whalers Boys Ice Hockey vs. North Quincy Raiders - December 12, 2026",
+   ("BFlEB3iXZfE", "Nantucket Whalers Varsity Boys Ice Hockey Spotlight",
+    "NSC host Patrick Scanlon speaks with Bryan Larivee, the new head coach of the Nantucket "
+    "Whalers Varsity Ice Hockey squad, about the opportunities and challenges facing the team as "
+    "they get their 2026-27 season underway."
+    , False),
+   ("KOzcu1XNaJk", "Nantucket Whalers Boys Ice Hockey vs. North Quincy Raiders - December 12, 2026",
     "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
     "taking on the Raiders from North Quincy in their second visit to the island in the modern "
     "history of the two programs.<br><br>The Whalers have fallen fall since their banner days of "
-    "the 2022-24 seasons, when they penetrated deep into the playoff brackets in three consecutive "
-    "seasons, including a Final Four match against Sandwich and two Elite Eight appearances "
-    "against Stoneham. Nantucket went 1-14 in 2025 and 4-14 last year, though their strength of "
-    "schedule put them in the Division 4 tournament as the #31 seed, where a shorthanded squad "
-    "fell 10-0 to eventual state champion Littleton.<br><br>The final game of the regular season "
-    "for both these teams took place at Nantucket Ice on Feb. 19, where the Raiders won 5-2 with a "
-    "brawl in front of their bench wrapping up the contest. Despite their 6-12-2 record, North "
-    "Quincy limped into the MIAA Div. 3 tournament, falling 4-3 to Essex North Shore in the Round "
-    "of 32.<br><br>The Whalers and the Raiders do have a track record going back years, though "
-    "typically through mainland games at the holiday tournament held at North Quincy, where the "
-    "home team won 9-3 on Dec. 26, 2024.<br><br>Our live coverage begins at 5pm with the puck drop "
-    "set for 5:15 from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC "
-    "YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("yB2ALlvworI", "Nantucket Whalers Boys Ice Hockey vs. Plymouth North Eagles - January 2, 2027",
-    "Nantucket Sports Connection kicks off 2027 with the Whalers Varsity Boys Ice Hockey squad "
-    "hosting the Eagles from Plymouth North on their second trip to the island!<br><br>In the "
-    "first series between these two teams last year, the Eagles easily won 7-4 on island, though "
-    "they had a tougher time back at Armstrong Arena, narrowly edging out the Whalers "
-    "3-2.<br><br>Despite going 5-15 in the regular season, Plymouth North limped into the Division "
-    "2 playoffs at #29 based on strength of schedule, and gave #3 Falmouth a good scare, falling "
-    "by a 5-4 margin on the road.<br><br>Our live coverage begins at 1:45 with the puck drop set "
-    "for 2pm from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC "
-    "YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("x9yPeXxKzZs", "Nantucket Whalers Boys Ice Hockey vs. St. John Paul II Lions - January 6, 2027",
-    "The Whalers Varsity Boys Ice Hockey take on the Lions from across the sound in Hyannis in "
-    "their first league matchup of the season.<br><br>Nantucket dropped 3-2 to St. John Paul II in "
-    "their last visit to the island on Jan. 28, a duplicate of the score at Nantucket Ice on Feb. "
-    "5, 2025. Overall the Whalers still hold an 8-4 advantage in head-to-head play even after "
-    "dropping four straight in two tough seasons.<br><br>Puck drops at 5:15pm with the livestream "
-    "starting at 5 from the BOG (Nantucket Ice Community Rink)."
-    , True),
-   ("wT_ORFMFucE", "Nantucket Whalers Boys Ice Hockey vs. Foxborough Warriors - January 23, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey squad as "
-    "they host the Foxborough Warriors in a non-league matchup.<br><br>Traveling to the home of "
-    "the Patriots 364 days ago was a rare bright spot in a 4-14 season for the Whalers, as they "
-    "out-skated the Warriors 7-5 at the Foxboro Sports Center.<br><br>Foxborough had the better of "
-    "Nantucket here at the BOG, where they won 8-3 back on Feb. 15, 2025.<br><br>Our live coverage "
-    "begins at 1:45 with the puck drop set for 2pm from the BOG (Nantucket Ice Community Rink), "
-    "coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("sBzupvwZfgA", "Nantucket Whalers Boys Ice Hockey vs. Bourne Canalmen - January 30, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey squad as "
-    "they host the Bourne Canalmen.<br><br>Facing off against the Canalmen was a bright spot in a "
-    "tough season for the Whalers last year, winning 3-2 on home ice and 4-3 over at Gallo "
-    "Arena.<br><br>Prior to the last couple of seasons, these two teams seldom faced each other, "
-    "save for the Round of 16 on March 3, 2024, where the Whalers managed a hard-fought 3-2 win "
-    "&mdash; this was also the last time Nantucket hosted a tournament game.<br><br>Our live "
-    "coverage begins at 5pm with the puck drop set for 5:15 from the BOG (Nantucket Ice Community "
-    "Rink), coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("0-Y6rK3sw30", "Nantucket Whalers Boys Ice Hockey vs Dennis-Yarmouth Dolphins - February 3, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey squad as "
-    "they host an important league matchup against the Dolphins from Dennis-Yarmouth over on the "
-    "Cape.<br><br>These teams split their series last season, with Nantucket carrying the day 4-1 "
-    "on home ice on Jan. 14, while Dennis-Yarmouth has the most recent win over at Tony Kent "
-    "Arena, winning 8-3 just 364 days ago; however, the Dolphins have lost all seven matches at "
-    "the BOG so far this decade.<br><br>Our live coverage begins at 5pm with the puck drop set for "
-    "5:15 from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC YouTube "
-    "channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("h0OY7TrgxRI", "Nantucket Whalers Boys Ice Hockey vs. Martha&rsquo;s Vineyard - February 7, 2027",
-    "The Nantucket Sports Connection is happy to bring you coverage of the grudge frozen over as "
-    "those dastardly Vineyarders venture over to the better island to face the Whalers.<br><br>The "
-    "boys hockey Whalers went to the Vineyard on Jan. 9 for their first road test of 2027. "
-    "Nantucket hasn&rsquo;t fared well against the Vineyarders as of late, losing the last four "
-    "games to MV, surrendering 28 goals in those disastrous games.<br><br>In the first home "
-    "rivalry game of head coach Bryan Larivee&rsquo;s Nantucket tenure, the Whalers will look to "
-    "flip the script and get their first win against the Vineyarders since 2024.<br><br>Our live "
-    "coverage begins at 11:15am with puck drop set for 11:30 from the BOG (Nantucket Ice Community "
-    "Rink), coming to you live both on the NSC YouTube channel and on NCTV HD Channel 1072."
-    , True),
-   ("PXEN4oxwdHU", "Nantucket Whalers Boys Ice Hockey vs. Monomoy Sharks - February 10, 2027",
-    "The Nantucket Sports Connection proudly presents Nantucket Varsity Boys Hockey in their "
-    "second meeting with the Monomoy Sharks this season.<br><br>The Whalers took on the Sharks on "
-    "the Cape on Jan. 20. NHS has lost four straight to Monomoy, and look to break a streak of "
-    "losses that has seen them lose by an average of nearly four goals a game (3.75).<br><br>Our "
-    "live coverage begins at 5:00 pm with the puck drop set for 5:15 from the BOG (Nantucket Ice "
-    "Community Rink), coming to you live both on the NSC YouTube channel and on NCTV HD Channel "
-    "1072."
-    , True),
-   ("hIaGmDPc-9c", "Nantucket Whalers Boys Ice Hockey vs. Old Rochester Bulldogs - February 15, 2027",
-    "The Nantucket Sports Connection proudly presents Nantucket Varsity Boys Hockey in their "
-    "second meeting with the Old Rochester Bulldogs this season.<br><br>The Whalers opened the "
-    "season on the road at Old Rochester on Dec. 10. Now, over two months later, Nantucket is due "
-    "for another dog fight with the Bulldogs.<br><br>This is the first season Nantucket has played "
-    "Old Rochester since the 2023-24 campaign, where the Whalers swept them in back-to-back games "
-    "8-2 and 4-1 in January 2024.<br><br>Our live coverage begins at 5pm with the puck drop set "
-    "for 5:15 from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC "
-    "YouTube channel and on NCTV HD Channel 1072."
-    , True),
+    "the 2022-24 seasons, when they penetrated deep into the playoff brackets in three "
+    "consecutive seasons, including a Final Four match against Sandwich and two Elite Eight "
+    "appearances against Stoneham. Nantucket went 1-14 in 2025 and 4-14 last year, though their "
+    "strength of schedule put them in the Division 4 tournament as the #31 seed, where a "
+    "shorthanded squad fell 10-0 to eventual state champion Littleton.<br><br>The final game of "
+    "the regular season for both these teams took place at Nantucket Ice on Feb. 19, where the "
+    "Raiders won 5-2 with a brawl in front of their bench wrapping up the contest. Despite their "
+    "6-12-2 record, North Quincy limped into the MIAA Div. 3 tournament, falling 4-3 to Essex "
+    "North Shore in the Round of 32.<br><br>The Whalers and the Raiders do have a track record "
+    "going back years, though typically via mainland games at the holiday tournament held at "
+    "North Quincy, where the home team won 9-3 on Dec. 26, 2024.<br><br>Our live coverage begins "
+    "at 12:45 with the puck drop set for 1pm from the BOG (Nantucket Ice Community Rink), coming "
+    "to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072.<br><br>[This "
+    "is a fixed copy of the original livestream, which had 826 views.]"
+    , False),
   ],
  },
  "Girls Lacrosse": {
@@ -3439,6 +3129,8 @@ SPORT_HIGHLIGHTS = {
  # Boys Hockey
  "kLrnDxsXf6k": "CobLX4At3iX",    # Dennis Yarmouth Dolphins, School Yr 22-23
  "9DAa0KY-Oi8": "CpfnR7UPCSg",    # Abington Green Wave, Mar. 6, 2023
+ "KOzcu1XNaJk": "Dg3cQS3o969",    # North Quincy Raiders, Dec. 12, 2026 -- a "Player to
+                                 # Watch" feature, not a game reel; Frank 2026-12-12
  # Girls Lacrosse
  "MouZYCesPl8": "DKfQp0CuXpX",    # Wahconah Warriors, Jun. 2, 2025
  "9SL_8jd7ozw": "DWr0x0JCGre",    # Monomoy Sharks, Apr. 1, 2026
@@ -5792,7 +5484,7 @@ CIVIC_BOARDS = {
    ("BansXP6TX8U", "Apr. 14th, 2015 Nantucket Historic District Commission", 4),
    ("vFlvhJiZnAE", "Apr. 28th, 2015 Nantucket Historic District Commission", 4),
    ("D8TQNsqsQu8", "Aug. 4th, 2015 Nantucket Historic District Commission", 8),
-   ("tJq24AScye0", "Aug. 11th, 2015 Nantucket Historic District Commission", 8),
+   ("Rs-zyUtuxhw", "Aug. 11th, 2015 Nantucket Historic District Commission", 8),
    ("Hr35S233eyo", "Aug. 13th, 2015 Nantucket Historic District Commission", 8),
    ("UcDP0y0Vgos", "Aug. 18th, 2015 Nantucket Historic District Commission", 8),
    ("DQPan9m20Ck", "Aug. 20th, 2015 Nantucket Historic District Commission", 8),
@@ -7080,7 +6772,7 @@ CIVIC_BOARDS = {
    ("ljL29NwhTZg", "Sep. 14th, 2017 Nantucket Planning Board", 9),
    ("CWDkY6DHIq8", "Oct. 12th, 2017 Nantucket Planning Board", 10),
    ("H2VsmJSfnfc", "Oct. 19th, 2017 Nantucket Planning Board", 10),
-   ("dJtWtKhqBH4", "Nov. 13th, 2017 Nantucket Planning Board", 11),
+   ("SfCIL3s2dIY", "Nov. 13th, 2017 Nantucket Planning Board", 11),
    ("C7NnoEMoe_Y", "Nov. 27th, 2017 Nantucket Planning Board", 11),
    ("y2dWQ2QpBqY", "Dec. 11th, 2017 Nantucket Planning Board", 12),
   ],
@@ -7266,6 +6958,7 @@ CIVIC_BOARDS = {
    ("yOk7KrY-3nw", "Sep. 30th, 2026 Zoning Board of Appeals and Planning Board Joint Meeting", 9),
    ("UWKCbpltIDk", "Oct. 19th, 2026 Nantucket Planning Board", 10),
    ("EDVCixMtteg", "Nov. 16th, 2026 Nantucket Planning Board", 11),
+   ("hOCx4h4BVxU", "Dec. 14th, 2026 Nantucket Planning Board", 12),
   ],
  },
  "Select Board": {
@@ -7823,6 +7516,7 @@ CIVIC_BOARDS = {
    ("bRQzJmaWEOo", "Dec. 2nd, 2026 Nantucket Select Board", 12),
    ("MM5bXver-p0", "Dec. 7th, 2026 Joint NP&amp;EDC &amp; Nantucket Select Board", 12),
    ("eqWGPcMC_vg", "Dec. 9th, 2026 Nantucket Select Board", 12),
+   ("wCiOCugdu4A", "Dec. 14th, 2026 Nantucket Select Board (Licensing &amp; Petitions)", 12),
   ],
  },
  "Zoning Board of Appeals": {
@@ -26925,6 +26619,87 @@ CIVIC_AGENDAS = {
   "Use General-3 (LUG-3).</li></ol></li><li>OTHER (VOTES MAY BE TAKEN)<ol><li>ZBA regular "
   "meeting, Thursday, January 14, 2027, at 1 PM in person and via "
   "Zoom</li></ol></li><li>ADJOURNMENT (VOTES WILL BE TAKEN)</li></ol>",
+   "wCiOCugdu4A":
+      "<p>Monday, December 14, 2026 at 11:00 AM.</p><ol><li>CALL TO ORDER</li><li>ANNOUNCEMENTS<ol><li>The "
+      "Select Board Meeting is Being Audio and Video Recorded.</li></ol></li><li>LICENSING &ndash; "
+      "DEPARTMENTAL REQUESTS<ol><li>Request for Renewal of Annual Licensing Categories Including Common "
+      "Victualler; Local Entertainment; Rental Car Agencies; Motor Vehicle Sales Class I, II and III; "
+      "Mobile Food Units; Automatic Amusement Devices; Local Flower/Produce Vendors.</li><li>Request for "
+      "Renewal of Annual Liquor Licenses.</li><li>Request for Determination of Seasonal Population Increase "
+      "under Authority Contained in M.G.L. Ch. 138, s.17, as Amended; Review of Current Off-Premise License "
+      "Quota.</li></ol></li><li>LICENSING AND PETITIONS - PUBLIC HEARINGS<ol><li>Public Hearing to Consider "
+      "Application for Change of Class from Annual to Seasonal All-Alcoholic Beverages Restaurant License "
+      "for One Main Street, LLC dba The Club Car, Matthew Sullivan, Manager, for Premises Located at 1 Main "
+      "Street; Request for Determination that the Premises Licensed to Sell Alcoholic Beverages is Not "
+      "Detrimental to the Spiritual Activities of a Church Pursuant to Section 16C of MGL Chapter "
+      "138.</li><li>Public Hearing to Consider Application for Change of Class from Annual to Seasonal "
+      "All-Alcoholic Beverages Restaurant License for 38 Main, LLC dba Or, The Whale, Emily Berger, "
+      "Manager, for Premises Located at 38 Main Street; Request for Determination that the Premises "
+      "Licensed to Sell Alcoholic Beverages is Not Detrimental to the Spiritual Activities of a Church "
+      "Pursuant to Section 16C of MGL Chapter 138.</li><li>Public Hearing to Consider Application for "
+      "Change of Class from Annual to Seasonal All-Alcoholic Beverages Restaurant License for Broad Street "
+      "ACK Opco LLC dba Billie&rsquo;s on Broad, Anna Worgess-Smith, Manager, for Premises Located at 20 "
+      "Broad Street; Request for Determination that the Premises Licensed to Sell Alcoholic Beverages is "
+      "Not Detrimental to the Spiritual Activities of a Church Pursuant to Section 16C of MGL Chapter "
+      "138.</li><li>Public Hearing to Consider Application for Change of Class from Seasonal to Annual "
+      "All-Alcoholic Beverages Restaurant License for Nice Party, LLC dba Bloom Bar &amp; Cafe, Dylan "
+      "Cavaliere, Manager, for Premises Located at 9 South Water Street; Request for Determination that the "
+      "Premises Licensed to Sell Alcoholic Beverages is Not Detrimental to the Spiritual Activities of a "
+      "Church Pursuant to Section 16C of MGL Chapter 138.</li><li>Public Hearing to Consider Application "
+      "for Alteration of Premises to Add Counter Service for Sale of Baked Goods and Coffee for Annual "
+      "All-Alcoholic Beverages Restaurant License for Overlook Restaurant Nantucket, LLC dba Nantucket "
+      "Fairgrounds, Ryan Murray, Manager, for Premises Located at 27 Fairgrounds Road.</li><li>Public "
+      "Hearing to Consider Utility Petition from Nantucket Electric Company/ National Grid, Plan #30352439 "
+      "to Install Approximately 1,056&rsquo; of 2-3&rdquo; Conduit Starting at Existing Vault Located Near "
+      "the Base of Pole 45 on Hummock Pond Road, Down Somerset Lane and Ending at Existing Junction MT1 on "
+      "Somerset Lane (Continued from March 16, 2026; April 27, 2026; May 18, 2026; September 28, 2026; "
+      "November 16, 2026).</li><li>Public Hearing to Consider Utility Petition from Nantucket Electric "
+      "Company/ National Grid, Plan #31106075 to Install 2-3&rdquo; Conduit from Existing Junction MT1 on "
+      "Somerset Lane for Approximately 475&rsquo; and Ends at the Property Line of 31 Somerset Lane; and, "
+      "to Install 2-3&rdquo; Conduit Approximately 45&rsquo; Across Somerset Lane Between Property Lines of "
+      "35 and 40 Somerset Lane (Continued from March 16, 2026; April 27, 2026; May 18, 2026; September 28, "
+      "2026; November 16, 2026).</li></ol></li><li>ADJOURNMENT</li></ol>",
+   "hOCx4h4BVxU":
+      "<p>Monday, December 14, 2026 at 4:00 PM.</p><ol><li>Call to order:</li><li>Approval of the "
+      "agenda:</li><li>Public Comment: for items not listed on the agenda</li><li>Minutes:<ol><li>November "
+      "16, 2026</li><li>April 30, 2026</li><li>January 5, 2026</li></ol></li><li>Approval Not Required "
+      "(ANRs) - Plans:<ol><li>Charles J. &amp; Anderson Winstead Gardner &ndash; 21 Fairgrounds Road SEE "
+      "PUBLIC HEARING</li><li>Jessica L. Lambert, Trustee of the CALLMOMNDAD-ONEMORETIME Realty Trust &amp; "
+      "CALLMOMNDADAGAIN Realty Trust &ndash; 37 &amp; 41A Cliff Road</li><li>Verizon New England Inc. "
+      "&ndash; 37 Main Street, Siasconset</li><li>Donald W. Holdgate, Jr. &amp; Veron Annmarie Holdgate "
+      "&ndash; 42 Old South Road</li><li>Nantucket Woodland Limited Partnership &ndash; 13 &amp; 13A "
+      "Woodland Drive</li></ol></li><li>Secondary Dwellings:<ol><li>Warren, Michael James Etal &ndash; 12 "
+      "Madequecham Valley Road, REQUEST TO WITHDRAW WITHOUT PREJUDICE</li><li>Christopher H. Wofford "
+      "&ndash; 20 Madequecham Valley Road SEE PUBLIC HEARING</li><li>Warren and Mary Kay Peacock &ndash; 6 "
+      "Fargo Way</li><li>Jessica L. Lambert, Trustee of the CALLMOMNDAD-ONEMORETIME Realty Trust &amp; "
+      "CALLMOMNDADAGAIN Realty Trust &ndash; 37 &amp; 41A Cliff Road</li><li>HFR 19R ACK, LLC &ndash; 19R "
+      "Hooper Farm Road</li></ol></li><li>Previous Plans:<ol><li>17 North Water Street &ndash; Follow up "
+      "per condition #5</li><li>Marylin Lane Subdivision &ndash; Endorse Plans</li><li>60, 62 &amp; 64 "
+      "Sankaty Road &ndash; Review and Approval of Performance Surety for Required "
+      "Improvements</li></ol></li><li>Public Hearings:<ol><li>Diane Archer &ndash; 1 Weetamo Road, action "
+      "deadline 03-14-2027, REQUEST TO WITHDRAW WITHOUT PREJUDICE</li><li>Callen Miller, Inc. &ndash; 1 "
+      "Cherry Street, action deadline, 03-14-2027, CONTINUED TO JANUARY 11, 2027</li><li>9 Gingy Lane LLC, "
+      "Ladybird Realty LLC &amp; 15 Gingy Lane LLC &ndash; 9, 13, and 15 Gingy Lane, action deadline "
+      "03-04-2027 CONTINUED TO JANUARY 11, 2027</li><li>Forrest Avenue LLC &ndash; 6 Forrest Avenue, action "
+      "deadline 03-14-2027, CONTINUED TO JANUARY 11, 2027</li><li>NIR Retail LLC &ndash; 34 Main Street, "
+      "action deadline 03-14-2027, CONTINUED TO JANUARY 11, 2027</li><li>Charles J. Gardner, Jr., &amp; "
+      "Anderson Winstead Gardner &ndash; 21 Fairgrounds Road, action deadline 03-14-2027</li><li>Dorothy "
+      "Hertz &ndash; 1 Friendship Lane, action deadline 03-14-2027</li><li>Scout Island Club, LLC &ndash; "
+      "&ldquo;Hensdale Club&rdquo; &ndash; 60, 62 &amp; 64 Old South Road, action deadline "
+      "01-17-2027</li><li>Matt G. &amp; Ruby Fee &ndash; 2 &amp; 6 Rugged Road and a portion of 56 "
+      "Fairgrounds Road, action deadline 01-17-2027</li><li>Matt G. &amp; Ruby Fee &ndash; 2 Rugged Road "
+      "&amp; 58 Fairgrounds Road, action deadline 01-17-2027</li><li>Jeanne M. McClure &amp; Timothy F. "
+      "McClure, Trustees &ndash; 3 Toombs Court, action deadline 03-14-2027</li><li>Christopher H. Wofford "
+      "&ndash; 20 Madequecham Valley Road, action deadline 01-31-2026</li><li>Three Sea Street LLC &amp; "
+      "Matthew S. Parker, Trustee of Sea Street Realty Trust &ndash; 3, 5 &amp; 7 Sea Street, action "
+      "deadline 03-14-2027</li></ol></li><li>Other Business:<ol><li>Planning Board Special Meeting &ndash; "
+      "Thursday, December 17, 2026, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; "
+      "Thursday, January 7, 2027, at 4:00PM Hybrid</li><li>Planning Board Regular Meeting &ndash; Monday, "
+      "January 11, 2027, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; Thursday, January "
+      "21, 2027, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; Thursday, January 28, "
+      "2027, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; Thursday, February 4, 2027, at "
+      "4:00PM Hybrid</li><li>Planning Board Regular Meeting &ndash; Monday, February 8, 2027, at 4:00PM "
+      "Hybrid</li></ol></li><li>Adjournment:</li></ol>",
 }
 
 
@@ -33593,6 +33368,10 @@ CIVIC_DESCRIPTIONS = {
   "appropriateness from the Historic District Commission before work begins. The November 19th "
   "minutes are approved, nobody speaks in public comment, and the next regular meeting is set for "
   "January 14th.",
+   "wCiOCugdu4A":
+      "Video description coming soon.",
+   "hOCx4h4BVxU":
+      "Video description coming soon.",
 }
 
 

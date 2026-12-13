@@ -690,8 +690,8 @@ card.** Frank asked for this on 2026-11-10. `SPORT_UPCOMING` -- "This game is
 upcoming." -- sits at the top of the description, then `<br><br>`, then the
 preview NSC posted with the scheduled stream: records, the last meeting
 between the two teams, the venue and the start time. Those previews are
-substantial, 500 to 1,400 characters, and they are the reason to put a card up
-weeks early at all. Until that date the renderer showed the sentence *instead
+substantial, 500 to 1,400 characters, and they **used to be** the reason to put
+a card up weeks early. Until that date the renderer showed the sentence *instead
 of* the description and the entry stored `""`, so the preview never reached the
 page.
 
@@ -717,6 +717,30 @@ of cards showing the sentence equals the number of `upcoming=True` flags in
 other page. It reads the sentence out of `build.py` rather than hardcoding it,
 so rewording `SPORT_UPCOMING` cannot quietly mute the check.
 
+**An upcoming card lives on the page for at most a week.** Frank's rule of
+2026-12-11: the page shows an upcoming game only while it falls within **7
+calendar days** of an Update_SC run -- the run's own date through the end of the
+seventh day, so a game late on the seventh day is in. Calendar days rather than
+a strict 168 hours was his choice, so that a game does not drop off because a
+run happened at 12:20 rather than at 17:00.
+
+This **reversed the "weeks early" practice above**, and reversed it knowingly:
+31 of the 34 upcoming cards came off the page that day, taking their previews
+with them until each game is a week out. Their tuples are archived verbatim in
+`handoff/REMOVED-2026-12-11-sports-beyond-7-days.md`, so a card returns in one
+paste rather than by re-fetching a description that has not changed.
+
+`verify.py`'s **`sports-upcoming-window`** enforces it, and two things about it
+are worth knowing before touching it. **It is the only time-dependent check in
+the file** -- its verdict can change with the date while the repository stands
+still. And **it tests the forward edge only**: a scheduled card can only move
+*toward* the window as days pass, so the forward edge never fires just because
+nobody has run Update_SC, whereas a past-dated card still flagged upcoming is
+the ordinary state of an un-refreshed site between a game and the next sweep.
+Failing on that would block builds that have nothing to do with Sports. It dates
+a card from the **title**, the only date the repo holds, which is why its failure
+message says to read the stream's `release_date` before acting.
+
 **Not every card is a game.** Cross Country and Golf (added 2026-10-30) hold
 *Spotlight* features — NSC's profiles of the teams it cannot carry on a live
 broadcast. They have no opponent in the title, no `vs.`, and no Instagram
@@ -737,22 +761,35 @@ Three things follow, and `sports-spotlight-undated` enforces all three:
 
 - **It is a rule about a kind of video, not about two ids.** The test is the
   word *Spotlight* in the title, so a third one needs no edit to `verify.py`.
-  **These two are the only Spotlight videos on the site** (Frank confirmed it
-  the same day). The three `Nantucket by Design: Spotlight on ...` talks on
+  **There are three now** -- Cross Country, Varsity Golf and, since
+  2026-12-12, Varsity Boys Ice Hockey. Frank confirmed on 2026-11-21 that the
+  first two were the only ones, so that line held for three weeks; the third
+  needed no edit to `verify.py`, which is the predicate working as designed.
+  The three `Nantucket by Design: Spotlight on ...` talks on
   `partner-nha.html` are an unrelated NHA series and are not on this page,
   which is why the bare word is specific enough -- but it is also why the
   predicate is only ever applied to the Sports page.
 - **NSC's own retitle is not followed.** The channel renamed both to
   `NSC Whalers Spotlight: <sport> - Fall 2026`, and a season is finer than a
-  school year, so that form breaks this rule. The site keeps its own
-  `Nantucket Whalers <sport> Spotlight` wording. Expect these two to show up
-  as title mismatches in every Update_SC title sweep from now on; that is the
-  rule working, not a drift to repair.
-- **Skipping them is only safe while each sits alone in its panel.** Cross
-  Country and Golf hold one card each, and a single card cannot be out of
-  order. The check fails the moment a second card joins either panel, which
-  is the signal to decide how an undated feature sorts against dated games
-  before the page quietly decides for you.
+  school year, so that form breaks this rule. The hockey one arrived as
+  `NSC Whalers Spotlight: Varsity Boys Ice Hockey - Winter 2026-27`, the same
+  shape with a different season. The site keeps its own
+  `Nantucket Whalers <sport> Spotlight` wording. Expect every one of them to
+  show up as a title mismatch in each Update_SC title sweep from now on; that
+  is the rule working, not a drift to repair.
+- **An undated Spotlight goes at the TOP of its panel, above the fixtures.**
+  Frank, 2026-12-12: *"Since it doesn't have a specific game date, please make
+  it the top hockey video for the 2026-2027 school year."* That is what makes
+  it safe for `sports-dates-ordered` to skip a Spotlight -- a card that is
+  first cannot be out of order, however the dated cards beneath it run.
+
+  This **replaced** "skipping is only safe while each sits alone in its
+  panel", which was a placeholder for a decision nobody had needed to make:
+  Cross Country and Golf hold one card each, so the question never arose until
+  a Spotlight landed in Boys Hockey 26-27 beside a dated game. The check now
+  enforces the position instead of forbidding the company, and fails with
+  *"sits below a dated card"* -- proved by moving the card down and watching it
+  fail, then restoring it.
 
 **Still carrying dates, deliberately: the two premiere `NEWS` cards.** Both
 say which competition was filmed -- "its 10/5/26 competition against Nauset
@@ -2322,6 +2359,24 @@ table with different columns stops and asks.
 as both `Stephen Maury et al` and `Stephen Maury, et al` across agendas, and one
 description carries literal asterisks (`*aka Van Gilder Avenue*`). House rule is
 the posting's own capitalization and punctuation, so all of it stays.
+
+**And do not put a genuine one to Frank either.** He has no way to amend a
+CivicClerk document, so a real Town typo is reproduced verbatim, noted here if it
+could mislead a later reader, and not raised with him. Flagging is for things he
+can decide.
+
+**But first make sure it IS an oddity.** On 2026-12-12 the 14 December Planning
+Board posting was flagged for listing minutes from *January 5, 2026* -- eleven
+months earlier -- and it turned out to be nothing at all. All three dates on that
+Minutes list are real Planning Board meetings: Nov. 16 2026 (`EDVCixMtteg`),
+Apr. 30 2026 (in CivicClerk, never filmed, so no card) and Jan. 5 2026
+(`6j0nNUWiXBA`, a Special Meeting, and one of the parked items). A board
+approving old minutes is an ordinary **backlog**.
+
+Two lookups would have settled it before it was ever reported -- the board's own
+list in `CIVIC_BOARDS`, then CivicClerk for meetings that were never filmed.
+**Do both before calling anything in a posting anomalous.** A date you have not
+researched is not an anomaly; it is a date you have not researched.
 
 ## Staff & Board page
 

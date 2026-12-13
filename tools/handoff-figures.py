@@ -47,6 +47,17 @@ ROOT = os.path.dirname(HERE)                      # the site folder
 HANDOFF = os.path.join(os.path.dirname(ROOT), "handoff", "HANDOFF.md")
 
 
+def _spotlights(g):
+    """How many Sports cards are Spotlight features, counted from the data.
+
+    `verify.py`'s predicate is the word in the title, so this matches it rather
+    than keeping a second list of ids. Three as of 2026-12-12.
+    """
+    return sum(1 for year_lists in g["SPORTS_VIDEOS"].values()
+               for lst in year_lists.values()
+               for c in lst if "Spotlight" in c[1])
+
+
 def thousands(n):
     return f"{n:,}"
 
@@ -155,8 +166,13 @@ def measure():
                          f"{thousands(len(set(rec_ids)))} distinct ids / "
                          f"{len(data['pages'])} pages"),
         ("`SPORT_HIGHLIGHTS`", f"{len(g['SPORT_HIGHLIGHTS'])} pairs, 0 dangling"),
+        # The Spotlight count is COUNTED, not hardcoded. It was a literal 2 until
+        # 2026-12-12, when a third Spotlight was carded and this row went on
+        # reporting the old figure as "measured" -- a measurement that cannot
+        # move is a claim wearing a measurement's clothes.
         ("`SPORT_CARD_DATES`", f"{len(g['SPORT_CARD_DATES'])} rows "
-                               f"(+2 Spotlights exempt = {len(g['SPORT_CARD_DATES']) + 2} undated cards)"),
+                               f"(+{_spotlights(g)} Spotlights exempt = "
+                               f"{len(g['SPORT_CARD_DATES']) + _spotlights(g)} undated cards)"),
         ("`CIVIC_CARD_DATES`", f"{len(g['CIVIC_CARD_DATES'])} rows"),
         ("`CIVIC_AGENDAS`", f"{len(g['CIVIC_AGENDAS'])} keys, every one a Civic TV card, "
                             f"**no School Committee id**"),

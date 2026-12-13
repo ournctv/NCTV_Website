@@ -21,6 +21,7 @@ script rather than a look.
 
 import ast
 import collections
+import datetime
 import math
 import os
 import re
@@ -985,11 +986,19 @@ def _():
     #     but a date put there to satisfy a checker is still a date the site
     #     associates with the video, and the next reader would take it for a
     #     fact. This is the check that would have caught the easy wrong fix.
-    #  3. Each Spotlight sits ALONE in its panel. That is what makes it safe
-    #     for sports-dates-ordered to skip them: a single card cannot be
-    #     out of order. Add a second card to Cross Country or Golf and this
-    #     fails, which is the signal to decide how an undated feature sorts
-    #     against dated games BEFORE the page quietly picks for you.
+    #  3. Every Spotlight sits at the HEAD of its panel, above every dated
+    #     card. That is what makes it safe for sports-dates-ordered to skip
+    #     them: a card that is first cannot be out of order, however the
+    #     cards under it are dated.
+    #
+    #     This was "sits ALONE in its panel" until 2026-12-12, which was a
+    #     placeholder for a decision nobody had had to make yet. Then a third
+    #     Spotlight arrived -- Varsity Boys Ice Hockey -- for a panel that
+    #     already held a dated game, and Frank settled it: "Since it doesn't
+    #     have a specific game date, please make it the top hockey video for
+    #     the 2026-2027 school year." So an undated feature sorts above the
+    #     fixtures, and the check now enforces the position rather than
+    #     forbidding the company.
     out = []
     h = pages()["videos-sports-connection.html"]
     spans = panel_spans(h, ("year-panel", "quarter-panel"))
@@ -1019,15 +1028,20 @@ def _():
                 out.append("panel %s: %r is in SPORT_CARD_DATES -- a Spotlight "
                            "is undated on purpose, so it needs no sort date "
                            "and must not be given one" % (label, title[:60]))
-        if spots and len(cards) > 1:
-            out.append("panel %s: %d Spotlight card(s) share the panel with %d "
-                       "other card(s) -- sports-dates-ordered skips an "
-                       "undated Spotlight, which is only safe while it sits "
-                       "alone" % (label, len(spots), len(cards) - len(spots)))
+        if spots and len(cards) > len(spots):
+            lead = [t for t, _v in cards[:len(spots)]]
+            trailing = [t for t in (t for t, _v in cards) if is_spotlight(t)
+                        and t not in lead]
+            if trailing:
+                out.append("panel %s: Spotlight %r sits below a dated card -- an "
+                           "undated Spotlight goes at the TOP of its panel "
+                           "(Frank, 2026-12-12), which is what lets "
+                           "sports-dates-ordered skip it"
+                           % (label, trailing[0][:60]))
     if not seen:
         out.append("no Spotlight cards found on the Sports page -- there are "
-                   "two (Cross Country and Varsity Golf); has a title been "
-                   "reworded?")
+                   "three (Cross Country, Varsity Golf and Varsity Boys Ice "
+                   "Hockey); has a title been reworded?")
     return out
 
 
@@ -1124,6 +1138,74 @@ def _():
         if name != page and sentence in html:
             bad.append("%s says %r, and only the Sports Connection page should"
                        % (name, sentence))
+    return bad
+
+
+@check("sports-upcoming-window",
+       "no upcoming game is carded more than 7 calendar days ahead of today")
+def _():
+    # Frank's rule, 2026-12-11: "only displays upcoming videos that will take
+    # place within 7 days from an execution of Update_SC." Step 1(c) cards every
+    # scheduled stream inside that window and step 4 removes one that has fallen
+    # outside it; this is the check that the page reflects both.
+    #
+    # SEVEN CALENDAR DAYS, not 168 hours. Frank chose calendar days so that a
+    # game does not drop out because a run happened at 12:20 rather than at
+    # 17:00, so the comparison is on dates and a game late on the seventh day
+    # passes. On 2026-12-11 that kept Boys Basketball at 16:45 on the 18th,
+    # which a strict 7x24 window would have thrown out.
+    #
+    # ONLY THE FORWARD EDGE IS CHECKED, and that is a decision, not an
+    # omission. A scheduled card can only ever move TOWARD the window as time
+    # passes, so the forward edge cannot fail merely because nobody has run
+    # Update_SC lately -- it fails when a run carded something it should not
+    # have, or when NSC rescheduled a game later. The backward edge behaves the
+    # opposite way: a game that aired yesterday leaves a card dated in the past
+    # and still flagged upcoming until the next sweep heals it, so checking it
+    # would fail the build on an ordinary un-refreshed site and block work with
+    # nothing to do with Sports. Healing is step 4's, and sports-upcoming-lead
+    # already proves the flags and the page agree.
+    #
+    # The date comes from the TITLE, because that is the only date the repo
+    # holds -- release_timestamp lives on YouTube and is not stored here. Step 4
+    # re-syncs a scheduled card's title to release_date on every run, so in a
+    # maintained state the two agree. They can disagree between runs, which is
+    # exactly what txPt6UGEmeY did (titled October 20 for a stream scheduled
+    # November 2), so the message says to read release_date before acting and
+    # never to delete on the title alone.
+    today = datetime.date.today()
+    edge = today + datetime.timedelta(days=7)
+    bad = []
+    for sport, years in sports_videos().items():
+        for year, cards in years.items():
+            for vid, title, _desc, up in cards:
+                if not up:
+                    continue
+                ymd = title_date(title)
+                if ymd is None:
+                    bad.append("%s (%s, %s) is flagged upcoming but its title "
+                               "carries no date, so the 7-day window cannot be "
+                               "tested on it -- an upcoming card is a scheduled "
+                               "game and should print the date NSC scheduled"
+                               % (vid, sport, year))
+                    continue
+                try:
+                    when = datetime.date(*ymd)
+                except ValueError:
+                    bad.append("%s (%s, %s) is flagged upcoming and its title "
+                               "parses to the impossible date %r"
+                               % (vid, sport, year, ymd))
+                    continue
+                if when > edge:
+                    bad.append("%s (%s, %s) is flagged upcoming and dated %s, "
+                               "%d day(s) past the window edge %s (today %s "
+                               "plus 7 calendar days) -- read the stream's "
+                               "release_date first, then remove the card and "
+                               "archive its tuple the way Update_SC step 4 "
+                               "says; it goes back when the game is a week out"
+                               % (vid, sport, year, when.isoformat(),
+                                  (when - edge).days, edge.isoformat(),
+                                  today.isoformat()))
     return bad
 
 
