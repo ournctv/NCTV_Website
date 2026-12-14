@@ -15,7 +15,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "449"
+ASSET_VER = "461"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -2100,6 +2100,16 @@ SPORTS_VIDEOS = {
     "J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
     "NCTV HD Channel 1072."
     , True),
+   ("dn2KRkGhbaI", "Nantucket Whalers Boys Basketball vs. Cape Cod Academy Seahawks - December 21, 2026",
+    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball team as they play "
+    "some winter vacation hoops against the Seahawks from across the sound.<br><br>Nantucket "
+    "easily handled Cape Cod Academy 70-50 on Jan. 8, continuing a seven-game win streak. CCA last "
+    "won on island 67-65 on Feb. 8, 2022, while the Whalers enjoy a 12-4 advantage over the last "
+    "decade.<br><br>The Seahawks entered the Div. 5 tournament as the #31 seed last year, edging "
+    "out Calvary Chapel in the preliminary round before falling to Hopedale 59-50 in the Round of "
+    "32.<br><br>Live coverage begins at 3:45 pm with the tipoff scheduled for 4:00 from John J. "
+    "O&rsquo;Neill Gymnasium."
+    , True),
   ],
  },
  "Girls Hockey": {
@@ -2455,7 +2465,7 @@ SPORTS_VIDEOS = {
     "North Quincy, where the home team won 9-3 on Dec. 26, 2024.<br><br>Our live coverage begins "
     "at 12:45 with the puck drop set for 1pm from the BOG (Nantucket Ice Community Rink), coming "
     "to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072.<br><br>[This "
-    "is a fixed copy of the original livestream, which had 826 views.]"
+    "is a fixed copy of the original livestream, which had 831 views.]"
     , False),
   ],
  },
@@ -3770,7 +3780,63 @@ NEWS_INTERVAL_MS = 15000
 
 # The mailing-list sign-up the sentence above the reel points at. Frank's own
 # Constant Contact landing page (Frank, 2026-10-30).
-NEWS_SIGNUP_URL = "https://lp.constantcontactpages.com/su/J1R7rh8/NCTV"
+NEWS_SIGNUP_URL = "https://lp.constantcontactpages.com/sl/l4e6hud/ournctvnewsletter"
+
+# ----------------------------------------------------------------------
+# The member-equipment fundraiser, under the sign-up sentence on the home
+# page (Frank, 2026-12-14). The copy is his, word for word -- including the
+# capitalised FREE, which is his emphasis. It read "Insta 360 Luna" until he
+# changed it to "Insta360", the manufacturer's own spelling, the same day; the
+# model name went with it, so do not put "Luna" back. Raised and goal are plain
+# integers: the bar's width, the two end labels and the progressbar ARIA
+# are all derived from them, so updating the total is ONE number here.
+FUNDRAISER_TITLE = "Member Equipment Fundraising Campaign"
+FUNDRAISER_SUMMARY = (
+ "NCTV plans to update our member equipment with cutting-edge, Insta360 gimbal cameras. "
+ "They will be available for FREE to rent and will make filmmaking more accessible. Please "
+ "help NCTV cover this expense."
+)
+FUNDRAISER_IMG = "fundraiser-equipment.webp"
+FUNDRAISER_IMG_W, FUNDRAISER_IMG_H = 1120, 756
+FUNDRAISER_ALT = ("A large Canon XA11 camcorder labelled OLD beside a much smaller handheld gimbal "
+                  "camera labelled NEW, both on a table against a green screen.")
+# The credit-card link is NCTV's own Stripe Checkout page -- its title reads
+# "Nantucket Community Television, Inc." and it is in live mode, checked
+# 2026-12-14 before it went in.
+#
+# It is READ OUT OF `NAV`, not written down a second time: the Donate item in
+# the nav bar is the same address, and NAV is defined far above this line, so
+# unlike NMF_SUBMIT_URL_LITERAL there is no ordering reason to keep a copy.
+# One address, one literal -- change the nav item and this follows it. The
+# lookup is by label and raises if the item ever goes, which is the right
+# failure: a fundraiser whose Donate button has silently become a dead string
+# is worse than a build that stops.
+FUNDRAISER_DONATE_URL = next(
+    i["href"] for i in NAV if i.get("label") == "Donate" and i.get("ext"))
+# The postal address went in as "9A Bayberry Court", which disagreed with the
+# footer, the OG alt text and the classes listing. Raised with Frank on
+# 2026-12-14 and he corrected it to 9, so all four now agree -- the site had it
+# right. Do not reintroduce the A.
+FUNDRAISER_PAYEE = ["Nantucket Community Television", "9 Bayberry Court", "Nantucket, MA 02554"]
+FUNDRAISER_RAISED = 2935
+FUNDRAISER_GOAL = 3900
+FUNDRAISER_DONORS_HEAD = "Thank you to those that have contributed!"
+# Frank's order, which is not alphabetical -- left as supplied.
+FUNDRAISER_DONORS = [
+ "Mary &amp; Al Movissimo",
+ "Sara Williams",
+ "Nino Kutubidze",
+ "Brooke Mohr",
+ "John Perras",
+ "Dan Driscoll",
+ "Heather Ring",
+ "Jonathan Burkhart",
+ "MJ &amp; Tom Dickson",
+ "Joanne Johnsen",
+ "Patrick Kenny",
+ "Lisa Getter",
+ "Marsha Egan",
+]
 
 # The festival's FilmFreeway page. NMF_SUBMIT_URL further down the file holds
 # the same address; NEWS is built far above that line and cannot read it, so
@@ -4182,6 +4248,65 @@ def news_live(today=None):
     return kept
 
 
+def fundraiser_section():
+    """The equipment fundraiser: photo left, title and summary right, a
+    progress bar under both, then the donor roll.
+
+    The bar is ONE number wide. `pct` is computed from RAISED and GOAL and
+    written as an inline width, the same way the sponsor hotspots carry
+    theirs -- so the fill, the `aria-valuenow` and the figure printed in
+    the sentence can never drift apart. It is clamped at 100% so a campaign
+    that overshoots its goal draws a full bar rather than running off the
+    end of its track.
+    """
+    raised, goal = FUNDRAISER_RAISED, FUNDRAISER_GOAL
+    pct = min(100.0, round(100 * raised / goal, 2)) if goal else 0.0
+    # Five colours, cycling, so no two chips side by side ever share one.
+    # (It was a grid until 2026-12-14, where the cycle length also had to be
+    # coprime with the column count or the colours locked into vertical
+    # stripes. The roll wraps as a flow of stickers now, so that constraint is
+    # gone -- five is simply the size of the palette.)
+    # The class carries only the index; the colours, the emoji and the tilt all
+    # live in CSS, so restyling the roll never means rebuilding the page.
+    names = "\n".join(
+        f'          <li class="fundraiser__donor fundraiser__donor--c{i % 5 + 1}">{n}</li>'
+        for i, n in enumerate(FUNDRAISER_DONORS))
+    return f"""      <div class="fundraiser" data-reveal>
+        <h2 class="fundraiser__title">{FUNDRAISER_TITLE}</h2>
+        <div class="fundraiser__top">
+          <img class="fundraiser__img" src="assets/{FUNDRAISER_IMG}?v={ASSET_VER}"
+               width="{FUNDRAISER_IMG_W}" height="{FUNDRAISER_IMG_H}" loading="lazy"
+               decoding="async" alt="{FUNDRAISER_ALT}">
+          <div class="fundraiser__intro">
+            <p class="fundraiser__summary">{FUNDRAISER_SUMMARY}</p>
+            <p class="fundraiser__give">To donate with a credit card,
+              <a href="{FUNDRAISER_DONATE_URL}" target="_blank" rel="noopener">click
+              here</a>. To donate via check or a Donor Advised Fund, please address
+              the donation to:</p>
+            <p class="fundraiser__address">{("<br>" + chr(10) + "              ").join(FUNDRAISER_PAYEE)}</p>
+          </div>
+        </div>
+        <div class="fundraiser__progress">
+          <span class="fundraiser__end">$0</span>
+          <div class="fundraiser__track" role="progressbar" aria-valuemin="0"
+               aria-valuemax="{goal}" aria-valuenow="{raised}"
+               aria-label="Fundraising progress"
+               aria-valuetext="${raised:,} raised of a ${goal:,} goal">
+            <div class="fundraiser__fill" style="width:{pct}%"></div>
+          </div>
+          <span class="fundraiser__end">${goal:,}</span>
+        </div>
+        <p class="fundraiser__raised">${raised:,} raised of a ${goal:,} goal</p>
+        <div class="fundraiser__donors">
+          <h3 class="fundraiser__donors-head">{FUNDRAISER_DONORS_HEAD}</h3>
+          <ul class="fundraiser__donor-list">
+{names}
+          </ul>
+        </div>
+      </div>
+"""
+
+
 def news_section():
     # The expired cards are gone before any of the counting below happens, so
     # the dots, the labels and the peeks all describe what is really there.
@@ -4276,7 +4401,7 @@ def news_section():
   <section class="section home-news home-news--bare">
     <div class="wrap">
 {signup}
-    </div>
+{fundraiser_section()}    </div>
   </section>
 """
 
@@ -4304,7 +4429,7 @@ def news_section():
   <section class="section home-news">
     <div class="wrap">
 {signup}
-      <div class="section__head section__head--tight" data-reveal>
+{fundraiser_section()}      <div class="section__head section__head--tight" data-reveal>
         <span class="eyebrow"><span class="dot"></span>Latest NCTV News</span>
       </div>
       <div class="newsreel" data-newsreel data-newsreel-ms="{NEWS_INTERVAL_MS}" data-reveal
@@ -6164,6 +6289,7 @@ CIVIC_BOARDS = {
    ("npcGOPN29m0", "Nov. 17th, 2026 Nantucket Historic District Commission", 11),
    ("D3O_1tZLH5k", "Dec. 1st, 2026 Nantucket Historic District Commission", 12),
    ("0mbkyLmetBk", "Dec. 8th, 2026 Nantucket Historic District Commission", 12),
+   ("GHAYPksUyH4", "Dec. 15th, 2026 Nantucket Historic District Commission", 12),
   ],
  },
  "Finance Committee": {
@@ -26554,6 +26680,152 @@ CIVIC_AGENDAS = {
   "presentation of applications limited to prior approval or existing; prior submitted and "
   "currently proposed.</li><li>3D "
   "Renderings</li><li>Walkthroughs</li><li>Consents</li></ol></li></ol></li></ol>",
+ "GHAYPksUyH4":
+  "<p>Tuesday, December 15, 2026 at 4:00 P.M.</p><ol><li>COMMISSIONER "
+  "COMMENTS</li><li>CONSENTS<ol><li>Splendid, LLC 15791 7 Howard St Roof change 42.3.3/53 T&amp;T "
+  "Roofing CP</li><li>Christopher Fall 15792 6 Deacons Way Window/door replacement 40/85 EMDA "
+  "CP</li><li>NRTA 15813 10 Washington St New windows/roof 42.3.1/142 Gary Roberts "
+  "CP</li><li>Leslie Lloyd 15852 12 Berkley St Roof change 76.1.3/33 T &amp; T Roofing "
+  "CP</li><li>Mentobea, LLC 15800 15 Longwood Dr Pool/hardscape 71/42 Atlantic Landscaping "
+  "VO</li><li>108 Clif Family Tr 108 Cliff Rd Garage revisions 41/89 BPC VO</li><li>Tucker "
+  "McGrath 15814 4 Weatherly Place Add egress window 67/951.1 Self VO</li><li>NIR 15794 1 Madison "
+  "Ct Window replacement 55/621 Paul Beaulieu VO</li><li>Eric Baumeister 15815 4 Plainfield Rd "
+  "Roof walk/relocate skylights 74.3.1/1 Topham Design CT</li><li>Linda Saligman Tr 117 Eel Point "
+  "Rd Rev.12514;add prch/omit chim 32/1 BPC VO</li></ol></li><li>CONSENT WITH "
+  "CONDITIONS<ol><li>Martin Lanigan 15828 41 Pleasant St Fence 55.4.1/153 Self CP<ol><li>Type-II "
+  "picket fence not to have posts in the middle, like existing, and follow "
+  "BWNIM.</li></ol></li><li>Robert Merrill Tr 15837 70 Hooper Farm Rd Rev.59421; "
+  "door/win/HVAC/ODS 67/908 Tim Klink VO<ol><li>HVAC needs to be screened with "
+  "vegetation.</li></ol></li><li>Robert Merrill Tr 15838 70 Hooper Farm Rd Rev. 62578; Conv to "
+  "2nd dwelling 67/908 Tim Klink VO<ol><li>Pool equipment needs to be screened with "
+  "vegetation.</li></ol></li><li>Robert Merrill Tr 15836 70 Hooper Farm Rd Pool/hardscape 67/908 "
+  "Tim Klink VO<ol><li>Pool must not be seen at time of inspection and in perpetuity. No grade "
+  "change from existing or as noted on the application.</li></ol></li><li>John Bonistalli 15799 "
+  "128 Somerset Rd Pool/hardscape 66/534 Atlantic Landscaping VO<ol><li>Pool must not be seen at "
+  "time of inspection and in perpetuity. No grade change from existing or as noted on the "
+  "application.</li></ol></li><li>Roman, Neil 15797 6 Berkeley Av Rev. 15038; garage 54/150 S. "
+  "Metz AM<ol><li>Garage must not be seen at time of inspection and in "
+  "perpetuity.</li></ol></li><li>James Calhoun 15821 16 Blackfish Ln Enlarge pool; add spa 73/116 "
+  "Atlantic Landscaping AM<ol><li>Pool must not be seen at time of inspection and in perpetuity. "
+  "No grade change from existing or as noted on the application.</li></ol></li><li>7 White, LLC "
+  "15822 7 White St Ground solar array 80/8 ACK Smart CT<ol><li>Plant screening between ground "
+  "solar array and the neighbor.</li></ol></li></ol></li><li>SIGNS<ol><li>Nourish Nantucket 14777 "
+  "19 Boynton Ln Master Sign Plan 67/14.6 Brooke Mohr</li><li>Zero India Street, LLC 15832 1 "
+  "Cambridge St Sign A 42.3.1/3 Emeritus, LTD</li><li>Zero India Street, LLC 15833 1 Cambridge St "
+  "Sign B 42.3.1/3 Emeritus, LTD</li><li>Zero India Street, LLC 15831 1 Cambridge St Master Sign "
+  "Plan 42.3.1/3 Emeritus, LTD</li></ol></li><li>CORRECTION OF AN ADMINSTRATIVE ERROR WITH SCOPE "
+  "OF WORK AND REAFFIRMATION OF PREVIOUS VOTE: COA# 15524- 95 HUMMOCK POND RD - LISTED UNDER OLD "
+  "BUSINESS 12/08/2026 FROM &ldquo;REV. 15122; GARAGE DEMO/MOVE OFF&rdquo; TO &ldquo;NEW "
+  "GARAGE&rdquo;.<ol><li>Ward Gail, ETAL 15524 95 Hummock Pond Rd New garage 56/309 JB "
+  "Studio</li><li>Ward Gail, ETAL 15524 95 Hummock Pond Rd Rev. 15122; garage demo/move off "
+  "56/309 JB Studio Motion to hold for revisions made by Welch. Carries "
+  "unanimously.<ol><li>Commissioners: MacLeod (Acting Chair), Camp, Welch, Paul and Patten; "
+  "Alternates: none</li></ol></li></ol></li><li>COMMISSIONER Q &amp; A WITH PRESERVATION "
+  "PLANNER</li><li>COMMISSIONER DISCUSSION- VOTES MAY BE TAKEN<ol><li>Rolling over New Business "
+  "applications onto Old Business agendas and vice versa.<ol><li>Update to Chapter 124: Signs; "
+  "Satellite Dishes; Rooflines</li></ol></li></ol></li><li>NEW BUSINESS 12/01/2026<ol><li>Rennee "
+  "Ceely 15641 3 Kendrick St Rooftop solar 71.3.2/97 Karen Alence AC</li><li>Sarah Alger PC 15780 "
+  "60, 62 &amp; 64 Old South Rd Club House 68/85 Workshop/ADP RP</li><li>Sarah Alger PC 15785 60, "
+  "62 &amp; 64 Old South Rd Multi use Pavilion 68/85 Workshop/ADP RP</li><li>Sarah Alger PC15786 "
+  "60, 62 &amp; 64 Old South Rd Family Racquet Pavilion 68/85 Workshop/ADP RP</li><li>Sarah Alger "
+  "PC 15782 60, 62 &amp; 64 Old South Rd Wellness Pavilion 68/85 Workshop/ADP RP</li><li>Sarah "
+  "Alger PC 15781 60, 62 &amp; 64 Old South Rd Wellness spa 68/85 Workshop/ADP RP</li><li>Sarah "
+  "Alger PC 15787 60, 62 &amp; 64 Old South Rd Wellness retail 68/85 Workshop/ADP "
+  "RP</li><li>Sarah Alger PC 15784 60, 62 &amp; 64 Old South Rd Green house 68/85 Workshop/ADP "
+  "RP</li><li>Sarah Alger PC 15783 60, 62 &amp; 64 Old South Rd Maintenance shed 68/85 "
+  "Workshop/ADP RP</li><li>Sarah Alger PC 15774 60, 62 &amp; 64 Old South Rd Hardscape 68/85 "
+  "Miroslava Land &amp; Design RP</li><li>Sarah Alger PC 15775 60, 62 &amp; 64 Old South Rd Spa "
+  "68/85 Miroslava Land &amp; Design RP</li><li>Sarah Alger PC 15776 60, 62 &amp; 64 Old South Rd "
+  "Tennis court 68/85 Miroslava Land &amp; Design RP</li><li>Sarah Alger PC 15778 60, 62 &amp; 64 "
+  "Old South Rd A. pool enclosure 68/85 Miroslava Land &amp; Design RP</li><li>Sarah Alger PC "
+  "15773 60, 62 &amp; 64 Old South Rd F. pool and pergola 68/85 Miroslava Land &amp; Design "
+  "RP<ol><li>#1 - #14 held until 12/15/26 per applicant&rsquo;s request.</li></ol></li><li>Golden "
+  "Pond LLC 15777 64 &amp; 66 Baxter Rd Rev hardscape 49/51-188 Miroslava Land &amp; Design "
+  "AM</li><li>4 Millbrook Rd LLC 15747 4 Millbrook Rd Spa hardscape 56/63 Atlantic Landscaping "
+  "AM</li><li>Seventy-Eight Cliff 15749 78A Cliff Rd Pool/ hardscape 30/71.1 Atlantic Landscaping "
+  "AM</li><li>Brayton 1795 LLC 15741 15 N Water St Addition 42.4.2/50 Normand Residential "
+  "AM</li><li>Brayton 1795 LLC 15742 15 N Water St Hardscape 42.4.2/50 Normand Residential "
+  "AM</li><li>Harrington/Hurley15744 24 Hooper Farm Rd Doors alterations 55/88 Val Oliver Design "
+  "AM</li><li>Nick Ulmer 15762 4 Burnell St Hardscape fence 73.4.2/127 LFW JP</li><li>98 Main St "
+  "RT 15765 98 Main St Rev. 3394; fence 42.3.3/111 LFW JP</li><li>23 Liberty St LLC 15759 23 "
+  "Liberty St Demo/addition/alteration 42.3.4/140 LFW JP</li><li>23 Liberty St LLC 15760 23 "
+  "Liberty St Historic determination 42.3.4/140 LFW JP</li><li>NIR LLC 15761 1 Harbor Sq ADA lift "
+  "fenestration 42.2.4/411 Emeritus, LTD AC</li><li>Stella Blue Waters LLC 15752 57 Hulbert Ave "
+  "MH re-site 29/11 Botticelli &amp; Pohl AC</li><li>Stella Blue Waters LLC 15737 57 Hulbert Ave "
+  "MH Historic Determination 29/11 Botticelli &amp; Pohl AC</li><li>Stella Blue Waters LLC 15753 "
+  "57 Hulbert Ave Demo tennis Court 29/11 Botticelli &amp; Pohl AC</li><li>Stella Blue Waters LLC "
+  "15754 57 Hulbert Ave New GH Garage 29/11 Botticelli &amp; Pohl AC</li></ol></li><li>NEW "
+  "BUSINESS 12/15/26<ol><li>Sayles 99 Washington St 15790 103 Washington St Chg to shingles/chg "
+  "door 55.1.4/37 Topham Design CP</li><li>Hans Dalgaard 15796 62 Nobadeer Av New dwelling 88/11 "
+  "Thornewill Design VO</li><li>Robert Berluti 15793 12 Washaman Av Pool 55/550 James Mius "
+  "CT</li><li>Helfrich 15695 52 Pleasant St Addition 55.4.1/97 Sanne Payne AM</li><li>Hartnett "
+  "15795 197A Madaket Rd Roof walk 38/58.1 R. Newman AM</li><li>15 N Wharf, LLC 15820 15 Old N. "
+  "Wharf Rev. 15372; wind/door chg 42.3.1/26 Val Olver Design AM</li><li>CNV, LLC 15827 68 "
+  "Shawkemo Rd Rev. 15228; shed 44/5 Emeritus, LTD SW</li><li>Michael Sutton 15826 13 Eat Fire Rd "
+  "New dwelling 20/56 Emeritus, LTD SW</li><li>Jeanne Clark Tr 15819 52 S Shore Rd New dwelling "
+  "80/115 Kris Megna SW</li><li>Saul Vizgintas 15835 7 Penny Ln Move on shed from 46 Baxter "
+  "67/782 Thornewill Design SW</li><li>Betsy Tellepsen 15834 40 Long Pond Dr Addition 59.4/116 R. "
+  "Newman AM</li><li>Third Pt Holdings 15825 39 Quaise Rd Beach Stairs 26/3 CWA AM</li><li>Scott "
+  "O&rsquo;Connor 15817 2 Hussey St 225 sf addition 42.3.1/119 Emeritus, LTD AM</li><li>ACK "
+  "Northstar Dev 15824 2 Braeburn Way Roof top solar 39/41 ACK Smart CT</li><li>LBC Sconset 15823 "
+  "9 Hawks Circle Rooftop solar 74/37.1 ACK Smart CT</li><li>Wayne Greenleaf 15816 139 Surfside "
+  "Rd Fence/driveway 80/143.1 Topham Design CT</li><li>Ruck Island LLC 15758 5 Miacomet Av "
+  "Demo/move off dwelling 67/214 James Levin SW</li><li>Ellen Liston 15806 11 Primrose Ln 44 sf "
+  "addition 40/654 Val Oliver Design RP</li><li>Sarah Alger PC 15808 60, 62 &amp; 64 Old South Rd "
+  "Model Dorm A 68/85,85.2, 85.3 Workshop/ADP RP</li><li>Sarah Alger PC 15812 60, 62 &amp; 64 Old "
+  "South Rd Model Dorm B 68/85,85.2, 85.3 Workshop/ADP RP</li><li>Sarah Alger PC 15809 60, 62 "
+  "&amp; 64 Old South Rd Model Cottage A 68/85,85.2, 85.3 Workshop/ADP RP</li><li>Sarah Alger PC "
+  "15810 60, 62 &amp; 64 Old South Rd Horse barn 68/85,85.2, 85.3 Workshop/ADP RP</li><li>Sarah "
+  "Alger PC 15811 60, 62 &amp; 64 Old South Rd Golf pavilion 68/85,85.2, 85.3 Workshop/ADP "
+  "RP</li><li>Sarah Alger PC 15807 60, 62 &amp; 64 Old South Rd Gate house 68/85,85.2, 85.3 "
+  "Workshop/ADP RP</li><li>Sarah Alger PC 15841 60, 62 &amp; 64 Old South Rd Double tennis court "
+  "1 68/85,85.2, 85.3 Miroslava Land &amp; Design RP</li><li>Sarah Alger PC 15842 60, 62 &amp; 64 "
+  "Old South Rd Double tennis court 2 68/85,85.2, 85.3 Miroslava Land &amp; Design "
+  "RP</li><li>Sarah Alger PC 15843 60, 62 &amp; 64 Old South Rd Padel courts &amp; enclosures "
+  "68/85,85.2, 85.3 Miroslava Land &amp; Design RP</li><li>Sarah Alger PC 15851 60, 62 &amp; 64 "
+  "Old South Rd Putting greens 68/85,85.2, 85.3 Miroslava Land &amp; Design RP</li><li>Ceylon "
+  "Elves, LLC 15801 3 Wyers Wy- Lot A MH Rev.72818/9761; dormer/fenes 41/380 Botticelli &amp; "
+  "Pohl SW</li><li>Ceylon Elves, LLC 15805 3 Wyers Wy- Lot A Gar Rev. 72218/9761; doors/fenes "
+  "41/380 Botticelli &amp; Pohl SW</li><li>Ceylon Elves, LLC 15804 3 Wyers Wy- Lot B "
+  "MHRev.72409/72941; ods/fenes 41/380.1 Botticelli &amp; Pohl SW</li><li>Six Lily St, LLC 6 Lily "
+  "St (Sias) Door color change 73.3.1/109 Emeritus, LTD JP</li><li>Sconset Partners, LLC 8 Lily "
+  "St (Sias) Door color change 73.3.1/110 Emeritus, LTD JP</li><li>James Warren 15829 12 "
+  "Madequecham Vly Rev. 12526; re-site structure 89/12 Emeritus, LTD JP</li><li>The Braes, LLC "
+  "15857 23 Baxter Rd Plunge pool/spa/patio 49.2.3/12 Jardins Intl JP</li><li>Shenandoah Trust "
+  "15856 40 Easton St Generator 42.1.4/20 Botticelli &amp; Pohl AC</li><li>63 Hulbert, LLC 15846 "
+  "64 Hulbert Av Re-site dwelling 59/56 Emeritus, LTD AC</li><li>63 Hulbert, LLC 15850 64 Hulbert "
+  "Av Move/demo garage 59/56 Emeritus, LTD AC</li><li>63 Hulbert, LLC 15848 64 Hulbert Av "
+  "Move/demo cottage 59/56 Emeritus, LTD AC</li><li>63 Hulbert, LLC 15849 64 Hulbert Av Move/demo "
+  "shed 59/56 Emeritus, LTD AC</li><li>Greg Toorto 15830 20 Midland Av Garage/studio 59.3/154 "
+  "Gryphon Architects AC</li><li>Nant. Property Owner 15855 14 Beachgrass Rd Fenestration 63/395 "
+  "Structures, Unltd AC</li><li>95 HPR ACK, LLC 15854 95 Hummock Pond Rd Rev. 15423; fene/window "
+  "wells 56/309 JB Studio AC</li><li>Meatball Martini 15844 33 Pocomo Rd Hardscape 14/80 "
+  "Miroslava L +D JP</li><li>Nantucket Sojurn, LLC 15845 8 Sachem Rd Hardscape 30/239 Miroslava L "
+  "+D JP</li><li>Bovard Cherry Grove 15853 32 Hummock Pond Rd Sauna 56/83 Gryphon Architects "
+  "JP</li><li>Kevin Murphy 15839 2 Sconset Av Fenestration 73.4.1/28 Self JP</li><li>Kevin Murphy "
+  "15840 2 Sconset Av Hardscape 73.4.1/28 Self JP</li></ol></li><li>INCOMPLETE "
+  "APPLICATIONS/PENDING REVIEW<ol><li>G &amp; G Bloise 15564 42 Monohansett Rd Shed w/ attached "
+  "chicken coop 79/55 Self</li><li>Doherty Ack LLC 15615 2 Mariner Wy Deck expansion/hardscape "
+  "55.1.4/72 Studio Viburnum</li><li>Cohen, Helen 15538 12 Appleton Rd House color change 67/477 "
+  "Aiden Bourke AC</li><li>Dorothy Hertz 15705 1 Friendship Ln Fence/gate 66/247 Self "
+  "CT</li></ol></li><li>OTHER BUSINESS Approve Minutes December 1, 2026 Amended Minutes Approval "
+  "of Amended Previously Approved Minutes: November 17, 2026 Commissioners: Pohl, MacLeod, Camp, "
+  "Oliver, Patten; Alternates: Paul<ol><li>No HDC Meeting Tuesday December 22, 2026, and Tuesday "
+  "December 29, 2026 Future Discussion Topics • Discussion on distinguishing between solid and "
+  "veneer brick on chimneys and foundations. currently proposed. *VI. COMMISSIONER Q&amp;A WITH "
+  "PRESERVATION PLANNER is the segment of the meeting when Commissioners seek answers to "
+  "questions arising from their review of historic reference material, posted for "
+  "Commissioners&rsquo; review prior to the respective meeting, related to contributing "
+  "structures or infill structures on that meeting&rsquo;s agenda. Applications having such "
+  "reference are indicated as highlighted on the agenda. Old Historic District &lsquo;Sconset Old "
+  "Historic District Madaket ADDITIONAL FUTURE ACTION ITEMS - NOT TO BE ACTED ON DURING CURRENT "
+  "MEETING7<ol><li>Next HDC Meeting January 5, 2027- Old Business.</li><li>Classification of "
+  "street trees &amp; vegetation mapping.</li><li>Review policy of move/demo hearings in relation "
+  "to new dwellings and historic dwellings.</li><li>Hardscaping</li><li>Discussion of salvaging "
+  "demos and options for house moves.</li><li>Value of written submission and submission "
+  "deadlines.</li><li>Discussion on presentation of applications limited to prior approval or "
+  "existing; prior submitted and</li><li>3D "
+  "Renderings</li><li>Walkthroughs</li><li>Consents</li></ol></li></ol></li></ol>",
  "mlcHlcQwMEM":
   "<p>Tuesday, December 8, 2026 at 5:00 PM.</p><ol><li>Announcements:<ol><li>Chair Reviews Virtual "
   "Meeting Statement</li><li>This Meeting is Being Both Audio &amp; Video "
@@ -33290,6 +33562,8 @@ CIVIC_DESCRIPTIONS = {
   "add deciduous and evergreen planting, with the shingles left to weather silver, and the debate "
   "turns on the eave line, the roof pitch and how far the massing should be broken up on a small "
   "lot.",
+ "GHAYPksUyH4":
+  "Video description coming soon.",
  "mlcHlcQwMEM":
   "Exhibit 1 carries a three-year extension for the ride-hail operator at an unchanged $1.25 per "
   "pickup, a terminal user agreement for a public charter whose aircraft is too large for the "
@@ -63058,6 +63332,33 @@ AGENDA_2026_12_01 = (
  "</ol>"
 )
 
+AGENDA_2026_12_15 = (
+ "<p>Tuesday, December 15, 2026 at 6:00 PM &mdash; held as a hybrid meeting in the Large Group "
+ "Instruction Room at Nantucket High School, 10 Surfside Road.</p>"
+ "<ol>"
+ "<li>Call to order</li>"
+ "<li>Welcome and approval of agenda</li>"
+ "<li>Announcement: this meeting is being audio and video recorded</li>"
+ "<li>Public Comment</li>"
+ "<li>Superintendent&rsquo;s Update"
+   "<ol><li>MASS/NSDC Senior Awards</li><li>Additional Updates</li></ol></li>"
+ "<li>Presentations and discussions of issues to the Committee"
+   "<ol><li>Vision Clinic Update - Kelsey Perkins, NHS School Nurse &amp; Sarah Kirk, Central "
+   "Registrar</li><li>Seal of Biliteracy Update - Barbara Cohen, EL Director</li><li>Annual Report "
+   "- Superintendent Elizabeth Hallett</li></ol></li>"
+ "<li>Committee discussions and votes to be taken"
+   "<ol><li>Vote to approve the donation from Island Farm Foundation to the Nantucket Community "
+   "School for $5,000, to be used for ACKVenture Camp scholarships</li><li>Vote to approve the "
+   "November 17, 2026 Meeting Minutes</li><li>Vote to approve Transfers &amp; "
+   "Invoices</li></ol></li>"
+ "<li>Student Council Representative - Natalie Penkova</li>"
+ "<li>Sub-Committee/Work Group Report</li>"
+ "<li>Agenda for the next meeting - January 5, 2027 - Workshop, Superintendent Presentation of "
+ "Evidence</li>"
+ "<li>Adjournment</li>"
+ "</ol>"
+)
+
 # Agendas for the 2025-26 School Committee meetings, pulled as plain text from the
 # town's CivicClerk portal (category 140) and converted to the same nested list the
 # hand-entered 2026-27 agendas use. Where a date had both an executive session and a
@@ -65342,6 +65643,9 @@ NPS_COMMITTEE = {
   "representative raises content filtering that blocks New York Times articles and YouTube videos "
   "set for assignments.",
   None, None, AGENDA_2026_12_01),
+ ("F0BcAXq3nYg", "Dec. 15th, 2026 School Committee",
+  "Video description coming soon.",
+  None, None, AGENDA_2026_12_15),
  ],
 }
 

@@ -887,8 +887,11 @@ sweep was conflating:
 - **The flag and the description stay** — the game has not happened, so
   `upcoming` stays `True` and the description is left as it is. Since
   2026-11-10 that description is the stream's YouTube preview rather than `""`;
-  the sweep does not refresh it, because NSC writes the preview once and the
-  sweep exists to fix dates and dead links.
+  the sweep does not refresh it, because the sweep exists to fix dates and dead
+  links and the separate description comparison already covers the text. **NSC
+  does edit a description after the fact** — `KOzcu1XNaJk` went from 826 to 831
+  views inside its bracketed note, found on 2026-12-14 — so do not read this as
+  a promise that the text is frozen.
 - **The date is re-synced.** yt-dlp's **`release_date`** is the scheduled start
   and is authoritative for an `is_upcoming` video. Compare it with the date in
   the card's title on every sweep and rewrite the title when they differ. Keep

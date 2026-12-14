@@ -2100,6 +2100,16 @@ SPORTS_VIDEOS = {
     "J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
     "NCTV HD Channel 1072."
     , True),
+   ("dn2KRkGhbaI", "Nantucket Whalers Boys Basketball vs. Cape Cod Academy Seahawks - December 21, 2026",
+    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball team as they play "
+    "some winter vacation hoops against the Seahawks from across the sound.<br><br>Nantucket "
+    "easily handled Cape Cod Academy 70-50 on Jan. 8, continuing a seven-game win streak. CCA last "
+    "won on island 67-65 on Feb. 8, 2022, while the Whalers enjoy a 12-4 advantage over the last "
+    "decade.<br><br>The Seahawks entered the Div. 5 tournament as the #31 seed last year, edging "
+    "out Calvary Chapel in the preliminary round before falling to Hopedale 59-50 in the Round of "
+    "32.<br><br>Live coverage begins at 3:45 pm with the tipoff scheduled for 4:00 from John J. "
+    "O&rsquo;Neill Gymnasium."
+    , True),
   ],
  },
  "Girls Hockey": {
@@ -2433,24 +2443,30 @@ SPORTS_VIDEOS = {
     , False),
   ],
   "School Yr 26-27": [
-   ("iLzBk7X_WjU", "Nantucket Whalers Boys Ice Hockey vs. North Quincy Raiders - December 12, 2026",
+   ("BFlEB3iXZfE", "Nantucket Whalers Varsity Boys Ice Hockey Spotlight",
+    "NSC host Patrick Scanlon speaks with Bryan Larivee, the new head coach of the Nantucket "
+    "Whalers Varsity Ice Hockey squad, about the opportunities and challenges facing the team as "
+    "they get their 2026-27 season underway."
+    , False),
+   ("KOzcu1XNaJk", "Nantucket Whalers Boys Ice Hockey vs. North Quincy Raiders - December 12, 2026",
     "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
     "taking on the Raiders from North Quincy in their second visit to the island in the modern "
     "history of the two programs.<br><br>The Whalers have fallen fall since their banner days of "
-    "the 2022-24 seasons, when they penetrated deep into the playoff brackets in three consecutive "
-    "seasons, including a Final Four match against Sandwich and two Elite Eight appearances "
-    "against Stoneham. Nantucket went 1-14 in 2025 and 4-14 last year, though their strength of "
-    "schedule put them in the Division 4 tournament as the #31 seed, where a shorthanded squad "
-    "fell 10-0 to eventual state champion Littleton.<br><br>The final game of the regular season "
-    "for both these teams took place at Nantucket Ice on Feb. 19, where the Raiders won 5-2 with a "
-    "brawl in front of their bench wrapping up the contest. Despite their 6-12-2 record, North "
-    "Quincy limped into the MIAA Div. 3 tournament, falling 4-3 to Essex North Shore in the Round "
-    "of 32.<br><br>The Whalers and the Raiders do have a track record going back years, though "
-    "typically through mainland games at the holiday tournament held at North Quincy, where the "
-    "home team won 9-3 on Dec. 26, 2024.<br><br>Our live coverage begins at 5pm with the puck drop "
-    "set for 5:15 from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC "
-    "YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
+    "the 2022-24 seasons, when they penetrated deep into the playoff brackets in three "
+    "consecutive seasons, including a Final Four match against Sandwich and two Elite Eight "
+    "appearances against Stoneham. Nantucket went 1-14 in 2025 and 4-14 last year, though their "
+    "strength of schedule put them in the Division 4 tournament as the #31 seed, where a "
+    "shorthanded squad fell 10-0 to eventual state champion Littleton.<br><br>The final game of "
+    "the regular season for both these teams took place at Nantucket Ice on Feb. 19, where the "
+    "Raiders won 5-2 with a brawl in front of their bench wrapping up the contest. Despite their "
+    "6-12-2 record, North Quincy limped into the MIAA Div. 3 tournament, falling 4-3 to Essex "
+    "North Shore in the Round of 32.<br><br>The Whalers and the Raiders do have a track record "
+    "going back years, though typically via mainland games at the holiday tournament held at "
+    "North Quincy, where the home team won 9-3 on Dec. 26, 2024.<br><br>Our live coverage begins "
+    "at 12:45 with the puck drop set for 1pm from the BOG (Nantucket Ice Community Rink), coming "
+    "to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072.<br><br>[This "
+    "is a fixed copy of the original livestream, which had 831 views.]"
+    , False),
   ],
  },
  "Girls Lacrosse": {
@@ -3123,6 +3139,8 @@ SPORT_HIGHLIGHTS = {
  # Boys Hockey
  "kLrnDxsXf6k": "CobLX4At3iX",    # Dennis Yarmouth Dolphins, School Yr 22-23
  "9DAa0KY-Oi8": "CpfnR7UPCSg",    # Abington Green Wave, Mar. 6, 2023
+ "KOzcu1XNaJk": "Dg3cQS3o969",    # North Quincy Raiders, Dec. 12, 2026 -- a "Player to
+                                 # Watch" feature, not a game reel; Frank 2026-12-12
  # Girls Lacrosse
  "MouZYCesPl8": "DKfQp0CuXpX",    # Wahconah Warriors, Jun. 2, 2025
  "9SL_8jd7ozw": "DWr0x0JCGre",    # Monomoy Sharks, Apr. 1, 2026
@@ -5476,7 +5494,7 @@ CIVIC_BOARDS = {
    ("BansXP6TX8U", "Apr. 14th, 2015 Nantucket Historic District Commission", 4),
    ("vFlvhJiZnAE", "Apr. 28th, 2015 Nantucket Historic District Commission", 4),
    ("D8TQNsqsQu8", "Aug. 4th, 2015 Nantucket Historic District Commission", 8),
-   ("tJq24AScye0", "Aug. 11th, 2015 Nantucket Historic District Commission", 8),
+   ("Rs-zyUtuxhw", "Aug. 11th, 2015 Nantucket Historic District Commission", 8),
    ("Hr35S233eyo", "Aug. 13th, 2015 Nantucket Historic District Commission", 8),
    ("UcDP0y0Vgos", "Aug. 18th, 2015 Nantucket Historic District Commission", 8),
    ("DQPan9m20Ck", "Aug. 20th, 2015 Nantucket Historic District Commission", 8),
@@ -6764,7 +6782,7 @@ CIVIC_BOARDS = {
    ("ljL29NwhTZg", "Sep. 14th, 2017 Nantucket Planning Board", 9),
    ("CWDkY6DHIq8", "Oct. 12th, 2017 Nantucket Planning Board", 10),
    ("H2VsmJSfnfc", "Oct. 19th, 2017 Nantucket Planning Board", 10),
-   ("dJtWtKhqBH4", "Nov. 13th, 2017 Nantucket Planning Board", 11),
+   ("SfCIL3s2dIY", "Nov. 13th, 2017 Nantucket Planning Board", 11),
    ("C7NnoEMoe_Y", "Nov. 27th, 2017 Nantucket Planning Board", 11),
    ("y2dWQ2QpBqY", "Dec. 11th, 2017 Nantucket Planning Board", 12),
   ],
@@ -6950,6 +6968,7 @@ CIVIC_BOARDS = {
    ("yOk7KrY-3nw", "Sep. 30th, 2026 Zoning Board of Appeals and Planning Board Joint Meeting", 9),
    ("UWKCbpltIDk", "Oct. 19th, 2026 Nantucket Planning Board", 10),
    ("EDVCixMtteg", "Nov. 16th, 2026 Nantucket Planning Board", 11),
+   ("hOCx4h4BVxU", "Dec. 14th, 2026 Nantucket Planning Board", 12),
   ],
  },
  "Select Board": {
@@ -7507,6 +7526,7 @@ CIVIC_BOARDS = {
    ("bRQzJmaWEOo", "Dec. 2nd, 2026 Nantucket Select Board", 12),
    ("MM5bXver-p0", "Dec. 7th, 2026 Joint NP&amp;EDC &amp; Nantucket Select Board", 12),
    ("eqWGPcMC_vg", "Dec. 9th, 2026 Nantucket Select Board", 12),
+   ("wCiOCugdu4A", "Dec. 14th, 2026 Nantucket Select Board (Licensing &amp; Petitions)", 12),
   ],
  },
  "Zoning Board of Appeals": {
@@ -26609,6 +26629,87 @@ CIVIC_AGENDAS = {
   "Use General-3 (LUG-3).</li></ol></li><li>OTHER (VOTES MAY BE TAKEN)<ol><li>ZBA regular "
   "meeting, Thursday, January 14, 2027, at 1 PM in person and via "
   "Zoom</li></ol></li><li>ADJOURNMENT (VOTES WILL BE TAKEN)</li></ol>",
+   "wCiOCugdu4A":
+      "<p>Monday, December 14, 2026 at 11:00 AM.</p><ol><li>CALL TO ORDER</li><li>ANNOUNCEMENTS<ol><li>The "
+      "Select Board Meeting is Being Audio and Video Recorded.</li></ol></li><li>LICENSING &ndash; "
+      "DEPARTMENTAL REQUESTS<ol><li>Request for Renewal of Annual Licensing Categories Including Common "
+      "Victualler; Local Entertainment; Rental Car Agencies; Motor Vehicle Sales Class I, II and III; "
+      "Mobile Food Units; Automatic Amusement Devices; Local Flower/Produce Vendors.</li><li>Request for "
+      "Renewal of Annual Liquor Licenses.</li><li>Request for Determination of Seasonal Population Increase "
+      "under Authority Contained in M.G.L. Ch. 138, s.17, as Amended; Review of Current Off-Premise License "
+      "Quota.</li></ol></li><li>LICENSING AND PETITIONS - PUBLIC HEARINGS<ol><li>Public Hearing to Consider "
+      "Application for Change of Class from Annual to Seasonal All-Alcoholic Beverages Restaurant License "
+      "for One Main Street, LLC dba The Club Car, Matthew Sullivan, Manager, for Premises Located at 1 Main "
+      "Street; Request for Determination that the Premises Licensed to Sell Alcoholic Beverages is Not "
+      "Detrimental to the Spiritual Activities of a Church Pursuant to Section 16C of MGL Chapter "
+      "138.</li><li>Public Hearing to Consider Application for Change of Class from Annual to Seasonal "
+      "All-Alcoholic Beverages Restaurant License for 38 Main, LLC dba Or, The Whale, Emily Berger, "
+      "Manager, for Premises Located at 38 Main Street; Request for Determination that the Premises "
+      "Licensed to Sell Alcoholic Beverages is Not Detrimental to the Spiritual Activities of a Church "
+      "Pursuant to Section 16C of MGL Chapter 138.</li><li>Public Hearing to Consider Application for "
+      "Change of Class from Annual to Seasonal All-Alcoholic Beverages Restaurant License for Broad Street "
+      "ACK Opco LLC dba Billie&rsquo;s on Broad, Anna Worgess-Smith, Manager, for Premises Located at 20 "
+      "Broad Street; Request for Determination that the Premises Licensed to Sell Alcoholic Beverages is "
+      "Not Detrimental to the Spiritual Activities of a Church Pursuant to Section 16C of MGL Chapter "
+      "138.</li><li>Public Hearing to Consider Application for Change of Class from Seasonal to Annual "
+      "All-Alcoholic Beverages Restaurant License for Nice Party, LLC dba Bloom Bar &amp; Cafe, Dylan "
+      "Cavaliere, Manager, for Premises Located at 9 South Water Street; Request for Determination that the "
+      "Premises Licensed to Sell Alcoholic Beverages is Not Detrimental to the Spiritual Activities of a "
+      "Church Pursuant to Section 16C of MGL Chapter 138.</li><li>Public Hearing to Consider Application "
+      "for Alteration of Premises to Add Counter Service for Sale of Baked Goods and Coffee for Annual "
+      "All-Alcoholic Beverages Restaurant License for Overlook Restaurant Nantucket, LLC dba Nantucket "
+      "Fairgrounds, Ryan Murray, Manager, for Premises Located at 27 Fairgrounds Road.</li><li>Public "
+      "Hearing to Consider Utility Petition from Nantucket Electric Company/ National Grid, Plan #30352439 "
+      "to Install Approximately 1,056&rsquo; of 2-3&rdquo; Conduit Starting at Existing Vault Located Near "
+      "the Base of Pole 45 on Hummock Pond Road, Down Somerset Lane and Ending at Existing Junction MT1 on "
+      "Somerset Lane (Continued from March 16, 2026; April 27, 2026; May 18, 2026; September 28, 2026; "
+      "November 16, 2026).</li><li>Public Hearing to Consider Utility Petition from Nantucket Electric "
+      "Company/ National Grid, Plan #31106075 to Install 2-3&rdquo; Conduit from Existing Junction MT1 on "
+      "Somerset Lane for Approximately 475&rsquo; and Ends at the Property Line of 31 Somerset Lane; and, "
+      "to Install 2-3&rdquo; Conduit Approximately 45&rsquo; Across Somerset Lane Between Property Lines of "
+      "35 and 40 Somerset Lane (Continued from March 16, 2026; April 27, 2026; May 18, 2026; September 28, "
+      "2026; November 16, 2026).</li></ol></li><li>ADJOURNMENT</li></ol>",
+   "hOCx4h4BVxU":
+      "<p>Monday, December 14, 2026 at 4:00 PM.</p><ol><li>Call to order:</li><li>Approval of the "
+      "agenda:</li><li>Public Comment: for items not listed on the agenda</li><li>Minutes:<ol><li>November "
+      "16, 2026</li><li>April 30, 2026</li><li>January 5, 2026</li></ol></li><li>Approval Not Required "
+      "(ANRs) - Plans:<ol><li>Charles J. &amp; Anderson Winstead Gardner &ndash; 21 Fairgrounds Road SEE "
+      "PUBLIC HEARING</li><li>Jessica L. Lambert, Trustee of the CALLMOMNDAD-ONEMORETIME Realty Trust &amp; "
+      "CALLMOMNDADAGAIN Realty Trust &ndash; 37 &amp; 41A Cliff Road</li><li>Verizon New England Inc. "
+      "&ndash; 37 Main Street, Siasconset</li><li>Donald W. Holdgate, Jr. &amp; Veron Annmarie Holdgate "
+      "&ndash; 42 Old South Road</li><li>Nantucket Woodland Limited Partnership &ndash; 13 &amp; 13A "
+      "Woodland Drive</li></ol></li><li>Secondary Dwellings:<ol><li>Warren, Michael James Etal &ndash; 12 "
+      "Madequecham Valley Road, REQUEST TO WITHDRAW WITHOUT PREJUDICE</li><li>Christopher H. Wofford "
+      "&ndash; 20 Madequecham Valley Road SEE PUBLIC HEARING</li><li>Warren and Mary Kay Peacock &ndash; 6 "
+      "Fargo Way</li><li>Jessica L. Lambert, Trustee of the CALLMOMNDAD-ONEMORETIME Realty Trust &amp; "
+      "CALLMOMNDADAGAIN Realty Trust &ndash; 37 &amp; 41A Cliff Road</li><li>HFR 19R ACK, LLC &ndash; 19R "
+      "Hooper Farm Road</li></ol></li><li>Previous Plans:<ol><li>17 North Water Street &ndash; Follow up "
+      "per condition #5</li><li>Marylin Lane Subdivision &ndash; Endorse Plans</li><li>60, 62 &amp; 64 "
+      "Sankaty Road &ndash; Review and Approval of Performance Surety for Required "
+      "Improvements</li></ol></li><li>Public Hearings:<ol><li>Diane Archer &ndash; 1 Weetamo Road, action "
+      "deadline 03-14-2027, REQUEST TO WITHDRAW WITHOUT PREJUDICE</li><li>Callen Miller, Inc. &ndash; 1 "
+      "Cherry Street, action deadline, 03-14-2027, CONTINUED TO JANUARY 11, 2027</li><li>9 Gingy Lane LLC, "
+      "Ladybird Realty LLC &amp; 15 Gingy Lane LLC &ndash; 9, 13, and 15 Gingy Lane, action deadline "
+      "03-04-2027 CONTINUED TO JANUARY 11, 2027</li><li>Forrest Avenue LLC &ndash; 6 Forrest Avenue, action "
+      "deadline 03-14-2027, CONTINUED TO JANUARY 11, 2027</li><li>NIR Retail LLC &ndash; 34 Main Street, "
+      "action deadline 03-14-2027, CONTINUED TO JANUARY 11, 2027</li><li>Charles J. Gardner, Jr., &amp; "
+      "Anderson Winstead Gardner &ndash; 21 Fairgrounds Road, action deadline 03-14-2027</li><li>Dorothy "
+      "Hertz &ndash; 1 Friendship Lane, action deadline 03-14-2027</li><li>Scout Island Club, LLC &ndash; "
+      "&ldquo;Hensdale Club&rdquo; &ndash; 60, 62 &amp; 64 Old South Road, action deadline "
+      "01-17-2027</li><li>Matt G. &amp; Ruby Fee &ndash; 2 &amp; 6 Rugged Road and a portion of 56 "
+      "Fairgrounds Road, action deadline 01-17-2027</li><li>Matt G. &amp; Ruby Fee &ndash; 2 Rugged Road "
+      "&amp; 58 Fairgrounds Road, action deadline 01-17-2027</li><li>Jeanne M. McClure &amp; Timothy F. "
+      "McClure, Trustees &ndash; 3 Toombs Court, action deadline 03-14-2027</li><li>Christopher H. Wofford "
+      "&ndash; 20 Madequecham Valley Road, action deadline 01-31-2026</li><li>Three Sea Street LLC &amp; "
+      "Matthew S. Parker, Trustee of Sea Street Realty Trust &ndash; 3, 5 &amp; 7 Sea Street, action "
+      "deadline 03-14-2027</li></ol></li><li>Other Business:<ol><li>Planning Board Special Meeting &ndash; "
+      "Thursday, December 17, 2026, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; "
+      "Thursday, January 7, 2027, at 4:00PM Hybrid</li><li>Planning Board Regular Meeting &ndash; Monday, "
+      "January 11, 2027, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; Thursday, January "
+      "21, 2027, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; Thursday, January 28, "
+      "2027, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; Thursday, February 4, 2027, at "
+      "4:00PM Hybrid</li><li>Planning Board Regular Meeting &ndash; Monday, February 8, 2027, at 4:00PM "
+      "Hybrid</li></ol></li><li>Adjournment:</li></ol>",
 }
 
 
@@ -33277,6 +33378,10 @@ CIVIC_DESCRIPTIONS = {
   "appropriateness from the Historic District Commission before work begins. The November 19th "
   "minutes are approved, nobody speaks in public comment, and the next regular meeting is set for "
   "January 14th.",
+   "wCiOCugdu4A":
+      "Video description coming soon.",
+   "hOCx4h4BVxU":
+      "Video description coming soon.",
 }
 
 

@@ -1061,11 +1061,13 @@ th[aria-sort="descending"] .shows__sort::after{opacity:1}
    rather than being held to a reading measure the way body copy is. */
 .shorts-notice__text,.newsreel__signup,.nmf-submit-notice{margin:0;font-family:var(--mono);
   font-size:20px;line-height:1.65;color:var(--green-deep)}
-.shorts-notice__text a,.newsreel__signup a,.nmf-submit-notice a{color:var(--green-deep);text-decoration:underline;
+.shorts-notice__text a,.newsreel__signup a,.nmf-submit-notice a,
+.fundraiser__give a{color:var(--green-deep);text-decoration:underline;
   text-underline-offset:2px}
 .shorts-notice__text a:hover,.shorts-notice__text a:focus-visible,
 .newsreel__signup a:hover,.newsreel__signup a:focus-visible,
-.nmf-submit-notice a:hover,.nmf-submit-notice a:focus-visible{color:var(--ink)}
+.nmf-submit-notice a:hover,.nmf-submit-notice a:focus-visible,
+.fundraiser__give a:hover,.fundraiser__give a:focus-visible{color:var(--ink)}
 /* 37px is 4px plus one 33px line of the notice: Frank asked on 2026-10-29
    for a clear line of space between it and the intro paragraph above. */
 [data-page="events-shorts-fest.html"] .section.shorts-notice{padding-block:24px 10px}
@@ -2182,12 +2184,219 @@ a.cfn-funds__mark:focus-visible img{transform:scale(1.09)}
    under it. This rule comes after that one, so it wins on margin. */
 .newsreel__signup{margin-bottom:calc(clamp(20px,2.6vw,32px) + 10px)}
 /* Every news card has aged out, so the reel and the label under this sentence
-   are not written at all, and that bottom gap has nothing left to lead to.
-   Zero it and the section's own bottom padding becomes the whole gap, exactly
-   as in every other section. news_section() puts .home-news--bare on the
-   section only in that case -- see NEWS_MAX_AGE_DAYS in build.py. Specificity
-   0,2,0 beats the rule above, and it sits after it as well. */
-.home-news--bare .newsreel__signup{margin-bottom:0}
+   are not written at all. The gap is KEPT anyway, which it was not before
+   2026-12-14: the fundraiser block now follows the sentence in both of
+   news_section()'s paths, so there is always something under it to lead to.
+   Zeroing it here would jam the sentence against the fundraiser's top edge in
+   exactly the case nobody looks at. There is deliberately NO rule here now --
+   an empty declaration block reads as a mistake and would confuse verify.py's
+   selector splitting. If the fundraiser is ever removed, put back
+   `.home-news--bare .newsreel__signup{margin-bottom:0}`. */
+
+/* ----------------------------------------------------------------------
+   MEMBER EQUIPMENT FUNDRAISER
+   Under the mailing-list sentence on the home page (Frank, 2026-12-14).
+
+   It sits inside the news section's own .wrap, so it needs no width of its
+   own. Three stacked blocks: the photo and the copy as a row, the progress
+   bar, then the donor roll.
+
+   The bar's fill is an inline width written by fundraiser_section() from
+   FUNDRAISER_RAISED and FUNDRAISER_GOAL -- the same way the sponsor
+   hotspots carry theirs. Nothing here hard-codes a percentage, so updating
+   the total is one integer in build.py and no CSS at all.
+   ---------------------------------------------------------------------- */
+.fundraiser{background:var(--paper);border:1px solid var(--sand);border-radius:16px;
+  padding:clamp(20px,2.6vw,30px);margin:0 0 clamp(28px,3.4vw,42px)}
+/* Photo left, title and summary right. The photo takes a fixed flex basis
+   rather than a percentage so the copy beside it keeps a readable measure at
+   every desktop width; it is capped at 520px, which is half the file's 1040px
+   and so exactly 2x density. */
+.fundraiser__top{display:flex;gap:clamp(18px,2.4vw,28px);align-items:flex-start}
+/* 560px, and the file is 1120 wide to match -- the photo earns its width by
+   being the thing that sets the row's height. At 520 the copy beside it ran
+   about 30px past the bottom of the picture and the postal address hung off
+   the end of it; at 560 the two columns finish within a few pixels of each
+   other. Change one of these two numbers and you must change the other, or
+   the image stops being 2x: it is re-encoded from the original in
+   image-originals/, which is 1600 wide and so has the room. */
+.fundraiser__img{flex:0 2 560px;min-width:0;width:100%;max-width:560px;
+  height:auto;border-radius:12px;display:block}
+/* 380px, not 300: that is what the copy needs to read, and the basis is what
+   decides who gives way when the row runs short. With 300 here and shrink 1
+   on both, the picture kept the room and the text was squeezed to 287px at a
+   1000px window -- 173px of copy hanging past the bottom of the photo. The
+   photo now shrinks at twice the rate (flex:0 2) and yields first. */
+.fundraiser__intro{flex:1 1 380px;min-width:0}
+/* Not inside a .section__head, so this does NOT pick up the 1.4rem subtitle
+   rule -- it is the block's own title and is set larger deliberately.
+
+   It spans the WHOLE card, above the photo and the copy both, rather than
+   sitting in the right-hand column (Frank, 2026-12-14). In the column it cost
+   that column two lines, which was enough to push the postal address below
+   the bottom of the photo; across the top it costs one and the copy beside
+   the picture starts higher. */
+.fundraiser__title{font-size:clamp(1.45rem,2.1vw,2.05rem);
+  margin:0 0 clamp(14px,1.8vw,20px)}
+.fundraiser__summary{margin:0;color:var(--ink-soft);line-height:1.6}
+/* The two donation paragraphs under the summary. They share the summary's
+   colour and measure; only the gaps are theirs. The link inside .__give takes
+   its green from the .newsreel__signup rule further up, which it is ON rather
+   than copied from -- a{color:inherit} site-wide means an unstyled link here
+   would read as plain text and nobody would know to click it. */
+.fundraiser__give{margin:clamp(14px,1.8vw,20px) 0 0;color:var(--ink-soft);line-height:1.6}
+/* The payee block is the one place on this card where the line breaks carry
+   meaning, so it keeps the <br>s rather than being set as running text. */
+.fundraiser__address{margin:.6em 0 0;color:var(--ink);line-height:1.5}
+/* The two end labels sit on the bar's own line, so the track takes the slack
+   with flex:1 and the labels never wrap -- $3,900 breaking across two lines
+   would drag the bar out of alignment with it. */
+.fundraiser__progress{display:flex;align-items:center;
+  gap:clamp(10px,1.4vw,16px);margin:clamp(22px,2.8vw,32px) 0 0}
+.fundraiser__end{font-family:var(--mono);font-size:clamp(.95rem,1.1vw,1.1rem);
+  color:var(--ink-soft);white-space:nowrap}
+.fundraiser__track{flex:1 1 auto;height:22px;background:var(--fog);
+  border:1px solid var(--sand);border-radius:999px;overflow:hidden}
+.fundraiser__fill{height:100%;background:var(--green);border-radius:999px}
+/* The bar alone shows a proportion but never the figure. This line is the
+   only place the amount raised is written for a sighted reader; the track's
+   aria-valuetext carries the same sentence for a screen reader. */
+.fundraiser__raised{margin:10px 0 0;text-align:center;font-family:var(--mono);
+  font-size:clamp(.95rem,1.1vw,1.1rem);color:var(--green-deep)}
+/* Header left, names right, divided from the bar by the same hairline the
+   card rows use. The names are a grid rather than a flex wrap so the columns
+   line up down the block instead of raggedly following each name's width. */
+.fundraiser__donors{display:flex;gap:clamp(18px,2.4vw,30px);align-items:stretch;
+  margin:clamp(24px,3vw,34px) 0 0;padding-top:clamp(18px,2.4vw,26px);
+  border-top:1px solid var(--sand)}
+/* The thank-you, set to match the stickers beside it (Frank, 2026-12-14).
+   It is big enough to fill its own column rather than sitting in two lines
+   over 122px of nothing, which is what it did at 24px.
+
+   GREY ON PURPOSE, and asked for: five coloured chips plus a sixth colour
+   here would have been one too many, so the lettering is charcoal with a
+   flat grey drop behind it -- the comic-lettering trick, a hard offset with
+   no blur. Both are neutral, so nothing competes with the names.
+
+   The size is a clamp, not a measured fit. The column's height is set by the
+   number of donors, so any figure tuned to thirteen names would be wrong at
+   fourteen; align-items:stretch plus centring means the slack splits above
+   and below instead of pooling underneath, at any length. */
+.fundraiser__donors-head{flex:0 1 300px;margin:0;font-weight:700;
+  font-variation-settings:"opsz" 144;
+  font-size:clamp(1.85rem,3vw,2.75rem);line-height:1.06;
+  letter-spacing:-.015em;color:#1F242B;
+  text-shadow:3px 3px 0 #C9CDD3;
+  transform:rotate(-1.8deg);transform-origin:left center;
+  align-self:center}
+.fundraiser__donor-list{flex:1 1 320px;margin:0;padding:0;list-style:none;
+  display:flex;flex-wrap:wrap;gap:clamp(9px,1.1vw,13px)}
+/* The donors as STICKERS -- Frank, 2026-12-14: "a cartoon aesthetic and pop".
+   Each name is a tinted pill in its own colour, bordered, tilted a degree or
+   two and sitting on a hard offset shadow, with an emoji in front of it.
+
+   They wrap as a flow rather than filling a grid, which is why each chip hugs
+   its own name: a sticker that stretched to a column width would read as a
+   button, and nothing here is clickable.
+
+   They DO jiggle on hover -- Frank asked for it on 2026-12-14, overruling the
+   note that used to sit here saying they deliberately had no hover state. The
+   reasoning behind that note still stands and is the reason the jiggle is the
+   whole effect: it wobbles and settles, with no colour change, no underline
+   and no cursor change, so it reads as the stickers being bumped rather than
+   as something offering to be clicked.
+
+   EVERY COLOUR IS MEASURED, and measured against the TINT IT SITS ON rather
+   than against the card -- that is the background the text actually has. All
+   five clear 5:1 there (5.04:1 at the worst, the terracotta) and about 6:1
+   against --paper. Three of them failed at their first value and were
+   darkened until they passed; if these are ever re-toned, re-measure on the
+   tint, not on --paper, or the chips will quietly fall under 4.5:1.
+
+   The emoji is generated content with an empty alt (`/ ""`), so a screen
+   reader announces the name alone rather than "party popper" before every
+   one. The list is still a <ul>, so the count is still announced once. */
+.fundraiser__donor{display:inline-flex;align-items:center;gap:.42em;
+  background:var(--donor-bg,#EEE);color:var(--donor,var(--ink));
+  border:2px solid currentColor;border-radius:999px;
+  padding:.26em .82em .32em;
+  font-family:var(--serif);font-weight:700;font-variation-settings:"opsz" 144;
+  font-size:clamp(1.02rem,1.18vw,1.16rem);line-height:1.3;
+  box-shadow:2.5px 2.5px 0 currentColor;
+  position:relative;transform:rotate(var(--tilt,0deg))}
+.fundraiser__donor::before{content:var(--donor-mark,"\2B50") / "";
+  font-family:initial;font-weight:400;font-size:.92em;line-height:1}
+/* Hand-placed rather than aligned: three tilts over a cycle of three, against
+   a colour cycle of five, so a chip's angle and its colour do not repeat
+   together until the fifteenth name. */
+.fundraiser__donor:nth-child(3n+1){--tilt:-1.6deg}
+.fundraiser__donor:nth-child(3n+2){--tilt:1.3deg}
+.fundraiser__donor:nth-child(3n+3){--tilt:-.5deg}
+.fundraiser__donor--c1{--donor:#226E35;--donor-bg:#E0EBE3;--donor-mark:"\1F31F"}
+.fundraiser__donor--c2{--donor:#0C6B78;--donor-bg:#DDEDEF;--donor-mark:"\1F44F"}
+.fundraiser__donor--c3{--donor:#815A00;--donor-bg:#F1EADB;--donor-mark:"\2728"}
+.fundraiser__donor--c4{--donor:#A93E27;--donor-bg:#F5E5E1;--donor-mark:"\1F389"}
+.fundraiser__donor--c5{--donor:#7A4A86;--donor-bg:#ECE6EE;--donor-mark:"\1F4AB"}
+/* The hover jiggle. Each keyframe rebuilds the chip's OWN tilt with calc()
+   rather than rotating from zero -- a keyframe that set a bare rotate() would
+   throw away the --tilt that makes the stickers look hand-placed, so every
+   chip would snap upright for half a second and then drop back. z-index lifts
+   the one being bumped above its neighbours, which is the same thing the logo
+   cards need: a chip that grows without it gets painted over along the edge
+   where it meets the next one.
+
+   It plays once per hover rather than looping, and it is behind (hover:hover)
+   so a touch screen, where there is no hover to leave, cannot strand a chip
+   mid-wobble. The global prefers-reduced-motion block near the foot of this
+   file carries animation:none!important on everything, so a visitor who asks
+   for less motion keeps the stickers and loses only the movement. */
+@keyframes donor-jiggle{
+  0%  {transform:rotate(var(--tilt,0deg))                scale(1)}
+  22% {transform:rotate(calc(var(--tilt,0deg) - 5deg))   scale(1.07)}
+  45% {transform:rotate(calc(var(--tilt,0deg) + 4.5deg)) scale(1.07)}
+  68% {transform:rotate(calc(var(--tilt,0deg) - 2.5deg)) scale(1.04)}
+  85% {transform:rotate(calc(var(--tilt,0deg) + 1.5deg)) scale(1.02)}
+  100%{transform:rotate(var(--tilt,0deg))                scale(1)}
+}
+@media (hover:hover){
+  .fundraiser__donor:hover{animation:donor-jiggle .55s var(--ease);z-index:2}
+}
+/* FIVE, not six -- see the comment in fundraiser_section(). An indigo
+   (#3B4FA8, 7.05:1) was measured and dropped as well as surplus: blue text in
+   a list reads as a link, and nothing in this roll is clickable. */
+/* Both rows stack outright rather than being left to flex-wrap, the same
+   choice the staff rows make: wrapping would strand the donor header above a
+   half-width list, and at a different width for every name. */
+/* 980px, not 760. A flex item's min-width is auto, which for an image floors
+   it at its own rendered width -- so between the old breakpoint and about
+   1150px the photo would not give up a pixel and the copy beside it was
+   squeezed into whatever was left: at 860px that was a 138px column, 1037px
+   tall against a 378px picture. min-width:0 above lets the photo shrink, and
+   stacking at 980 means it never has to shrink far. Measured, not guessed --
+   the two columns want about 380px and 320px respectively to read. */
+@media (max-width:1040px){
+  .fundraiser__top,.fundraiser__donors{flex-direction:column}
+  /* The cap STAYS at 560. Letting the photo fill a stacked column looked
+     tidy and quietly broke the 2x rule -- at a 960px window it drew 812px
+     wide from a 1120px file, a density of 1.38. Capped and centred instead,
+     so it is never served below 2x at any width. On a phone the column is
+     narrower than the cap anyway and the photo fills it. */
+  .fundraiser__img{flex:0 0 auto;margin-inline:auto}
+  /* align-self:center is for the desktop ROW, where it splits the column's
+     slack above and below the lettering. Stacked, the cross axis is
+     horizontal, so the same value would centre the heading over left-aligned
+     stickers -- it does not today only because the text happens to fill the
+     width. Stated rather than left to that coincidence. */
+  .fundraiser__donors-head{flex:0 0 auto;align-self:flex-start}
+  /* .fundraiser__donors carries align-items:flex-start, which in the stacked
+     direction stops the roll stretching across the card: it shrink-wrapped to
+     205px, the grid's own minmax floor, inside a 293px column. No name wrapped
+     at 375px, but the margin was luck rather than design -- a narrower phone or
+     a longer name would have broken one over two lines. align-self puts the
+     cross-axis stretch back for this one child without touching the row case. */
+  .fundraiser__donor-list{flex:0 0 auto;align-self:stretch}
+}
+
 /* Frank asked on 2026-10-30 for the sentence to sit closer to the hero. It is
    the first thing in this section, so the section's own top padding was the
    whole gap -- clamp(56px,8vw,104px) from .section, which is 104px at desktop
