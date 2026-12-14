@@ -56,6 +56,50 @@ function wireNav(nav){
 /* ---------- footer year ----------
    The footer is built into every page, so only the year can go stale between
    builds. That one word is all JavaScript touches here. */
+/* ---------- fundraiser countdown (home) ----------
+   The title leads with the days left until the campaign closes. build.py
+   writes a number in, and this corrects it for the day the page is actually
+   being read -- the same job refreshFooterYear() does below for the footer.
+
+   The count is measured in NEW YORK time whatever the reader's own clock
+   says: both dates are reduced to a plain calendar date there and compared
+   as UTC midnights, so the answer is a whole number of days and no daylight
+   saving change can shift it.
+
+   Once the deadline arrives the whole block goes -- Frank, 2026-12-14. A
+   build made on or after that date omits it to begin with; this is what
+   retires it on a page that was built earlier and has not been rebuilt
+   since, which is the ordinary case for a site that is not rebuilt daily.
+   It runs before initReveal(), and [data-reveal] starts at opacity:0, so the
+   section is removed before anything has made it visible: no flash of a
+   campaign that has closed.
+
+   Anything unexpected -- a missing span, a bad date, no Intl time zone data
+   -- leaves the built-in number alone rather than showing a wrong one. */
+function initFundraiserDeadline(){
+  const el = document.querySelector(".fundraiser__count[data-countdown-to]");
+  if(!el) return;
+  const target = el.getAttribute("data-countdown-to");
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(target)) return;
+  let today;
+  try{
+    const parts = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",
+      year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    const get = t => parts.find(p => p.type === t).value;
+    today = get("year") + "-" + get("month") + "-" + get("day");
+  }catch(e){ return; }
+  const ms = Date.parse(target + "T00:00:00Z") - Date.parse(today + "T00:00:00Z");
+  if(!isFinite(ms)) return;
+  const days = Math.round(ms / 86400000);
+  if(days <= 0){
+    const section = el.closest(".fundraiser");
+    if(section) section.remove();
+    return;
+  }
+  const text = days + (days === 1 ? " Day" : " Days");
+  if(el.textContent !== text) el.textContent = text;
+}
+
 function refreshFooterYear(){
   const el = document.getElementById("footer-year");
   if(!el) return;
@@ -1014,6 +1058,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   const nav = document.getElementById("site-nav");
   if(nav) wireNav(nav);
   refreshFooterYear();
+  initFundraiserDeadline();
   initNewsreel();
   initAuxSponsors();
   initReveal();

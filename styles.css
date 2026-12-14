@@ -2236,8 +2236,12 @@ a.cfn-funds__mark:focus-visible img{transform:scale(1.09)}
    that column two lines, which was enough to push the postal address below
    the bottom of the photo; across the top it costs one and the copy beside
    the picture starts higher. */
-.fundraiser__title{font-size:clamp(1.45rem,2.1vw,2.05rem);
-  margin:0 0 clamp(14px,1.8vw,20px)}
+/* Only the spacing lives here. The lettering is shared with the donors
+   heading, further down this file -- see .fundraiser__title,.fundraiser__donors-head.
+   Font-size is NOT set here on purpose: a size in this rule would be beaten by
+   the shared one below it anyway, equal specificity and later position, which
+   is the trap this stylesheet has sprung twice before. */
+.fundraiser__title{margin:0 0 clamp(20px,2.6vw,32px)}
 .fundraiser__summary{margin:0;color:var(--ink-soft);line-height:1.6}
 /* The two donation paragraphs under the summary. They share the summary's
    colour and measure; only the gaps are theirs. The link inside .__give takes
@@ -2258,6 +2262,31 @@ a.cfn-funds__mark:focus-visible img{transform:scale(1.09)}
 .fundraiser__track{flex:1 1 auto;height:22px;background:var(--fog);
   border:1px solid var(--sand);border-radius:999px;overflow:hidden}
 .fundraiser__fill{height:100%;background:var(--green);border-radius:999px}
+/* The fill grows from nothing when the section scrolls into view.
+
+   It animates WIDTH, not transform:scaleX. scaleX is the cheaper property and
+   the usual advice, but this bar has fully rounded caps: scaled from nearly
+   zero, the right-hand cap squashes into a flat ellipse and springs round as
+   it grows. Animating the width keeps the cap a half-circle the whole way.
+   It is one small box, so the per-frame layout costs nothing worth saving.
+
+   The keyframes give only a `from`. With no `to`, the browser uses the
+   element's own underlying width as the final frame -- which is the inline
+   style build.py writes from FUNDRAISER_RAISED and FUNDRAISER_GOAL. So the
+   percentage stays in build.py alone and this rule never has to know it.
+
+   Hung off .in rather than page load, because the bar is below the fold: on
+   load it would fill while nobody could see it and be sitting there finished
+   by the time it was scrolled to. .in is added by initReveal()'s observer as
+   the section arrives, and it unobserves after, so this plays once.
+
+   With JavaScript off, .in is never added, the animation never runs, and the
+   inline width stands on its own. Under prefers-reduced-motion the global
+   block at the foot of this file drops the animation and the bar is simply
+   full -- and initReveal() adds .in to everything up front in that case, so
+   nothing is left invisible. */
+@keyframes fundraiser-fill{from{width:0}}
+.fundraiser.in .fundraiser__fill{animation:fundraiser-fill 1.15s var(--ease) .18s both}
 /* The bar alone shows a proportion but never the figure. This line is the
    only place the amount raised is written for a sighted reader; the track's
    aria-valuetext carries the same sentence for a screen reader. */
@@ -2282,13 +2311,25 @@ a.cfn-funds__mark:focus-visible img{transform:scale(1.09)}
    number of donors, so any figure tuned to thirteen names would be wrong at
    fourteen; align-items:stretch plus centring means the slack splits above
    and below instead of pooling underneath, at any length. */
-.fundraiser__donors-head{flex:0 1 300px;margin:0;font-weight:700;
+/* The cartoon lettering, shared by the section's two headings -- Frank asked
+   on 2026-12-14 for the campaign title to be set the way the donors heading
+   is. One rule for both, rather than a second copy of the same numbers, so
+   restyling one restyles the other. That is the arrangement .newsreel__signup
+   has with the Shorts Fest notice, and .person__name with .person__email.
+
+   The TILT is deliberately not in here. It belongs to the donors heading
+   alone -- Frank asked on 2026-12-14 for the title to sit completely level.
+   It reads differently on the two: the donors heading is a short stack in a
+   narrow column, where a slant looks hand-placed, while the title runs the
+   width of the card, where the same angle lifts its far end about 34px and
+   reads as a line that has slipped rather than one that was set that way. */
+.fundraiser__title,.fundraiser__donors-head{font-weight:700;
   font-variation-settings:"opsz" 144;
   font-size:clamp(1.85rem,3vw,2.75rem);line-height:1.06;
   letter-spacing:-.015em;color:#1F242B;
-  text-shadow:3px 3px 0 #C9CDD3;
-  transform:rotate(-1.8deg);transform-origin:left center;
-  align-self:center}
+  text-shadow:3px 3px 0 #C9CDD3}
+.fundraiser__donors-head{flex:0 1 300px;margin:0;align-self:center;
+  transform:rotate(-1.8deg);transform-origin:left center}
 .fundraiser__donor-list{flex:1 1 320px;margin:0;padding:0;list-style:none;
   display:flex;flex-wrap:wrap;gap:clamp(9px,1.1vw,13px)}
 /* The donors as STICKERS -- Frank, 2026-12-14: "a cartoon aesthetic and pop".

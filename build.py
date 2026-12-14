@@ -7,6 +7,10 @@ See CLAUDE.md for conventions.
 import datetime
 import os
 import re
+try:                    # for the fundraiser countdown's build-time number
+    from zoneinfo import ZoneInfo
+except ImportError:     # no tz database: the browser corrects it anyway
+    ZoneInfo = None
 
 # Write pages next to this script, wherever the project folder happens to live.
 OUT = os.path.dirname(os.path.abspath(__file__)) or "."
@@ -15,7 +19,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "461"
+ASSET_VER = "466"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -3790,7 +3794,42 @@ NEWS_SIGNUP_URL = "https://lp.constantcontactpages.com/sl/l4e6hud/ournctvnewslet
 # model name went with it, so do not put "Luna" back. Raised and goal are plain
 # integers: the bar's width, the two end labels and the progressbar ARIA
 # are all derived from them, so updating the total is ONE number here.
-FUNDRAISER_TITLE = "Member Equipment Fundraising Campaign"
+# The campaign deadline, and the countdown that leads the title above it.
+#
+# A static site cannot know what day it is being read on, so the number is
+# written in at build time and then corrected in the visitor's browser by
+# initFundraiserCountdown(). That is the same arrangement the footer's
+# copyright year has used since 2026-10-28: build a sane value, let the page
+# fix it on load. Without it the number would be right only until Frank next
+# rebuilt, which is not what "updates automatically" means.
+#
+# It counts in NEW YORK time, never the reader's own -- someone reading in
+# London after 7pm Eastern is already on the next calendar day, and would be
+# shown a day fewer than a reader on Nantucket at the same moment.
+FUNDRAISER_DEADLINE = datetime.date(2027, 1, 1)
+FUNDRAISER_TITLE_TAIL = "Left for NCTV&rsquo;s Equipment Fundraising Campaign!"
+
+
+def fundraiser_days_left():
+    """Whole calendar days from today in New York to the deadline."""
+    if ZoneInfo is None:
+        today = datetime.datetime.now(datetime.timezone.utc).date()
+    else:
+        today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
+    return max(0, (FUNDRAISER_DEADLINE - today).days)
+
+
+def fundraiser_title_html():
+    """The h2's contents: the count in its own span, then Frank's wording.
+
+    The span is what the browser rewrites, so the rest of the sentence is
+    never touched by the script. It carries the deadline as a data attribute
+    rather than the date being repeated in site.js -- one place to change it.
+    """
+    n = fundraiser_days_left()
+    return (f'<span class="fundraiser__count" '
+            f'data-countdown-to="{FUNDRAISER_DEADLINE.isoformat()}">'
+            f'{n} {"Day" if n == 1 else "Days"}</span> {FUNDRAISER_TITLE_TAIL}')
 FUNDRAISER_SUMMARY = (
  "NCTV plans to update our member equipment with cutting-edge, Insta360 gimbal cameras. "
  "They will be available for FREE to rent and will make filmmaking more accessible. Please "
@@ -3980,6 +4019,18 @@ AWARD_PRESS_RELEASE = (
 )
 
 NEWS = [
+ dict(img="news-spotlight-boys-hockey.webp", date="12/12/26",
+      alt="Four young hockey players in navy and light blue practice jerseys kneel on the ice "
+          "with their sticks, facing a coach in a cap and navy jacket who stands by the boards. "
+          "Rink glass and spectators are behind them. Caption: Watch the new NSC: Spotlight on "
+          "the Boys Hockey team.",
+      body='To watch the new NSC: Spotlight on Boys Hockey, <a '
+           'href="https://www.youtube.com/watch?v=BFlEB3iXZfE" target="_blank" '
+           'rel="noopener">click here</a>. In this video, NSC Sports Broadcaster Patrick Scanlon '
+           'speaks with Bryan Larivee, the new head coach of the Nantucket Whalers Varsity Ice '
+           'Hockey squad, about the opportunities and challenges facing the team as they get '
+           'their 2026-27 season underway.'),
+
  dict(img="news-annual-meeting.webp", date="12/10/26",
       alt="The words How can Nantucket Community TV serve you? beside the green NCTV play "
           "button, above a drawn row of nine people of different ages and backgrounds waving. "
@@ -4249,6 +4300,13 @@ def news_live(today=None):
 
 
 def fundraiser_section():
+    # Past the deadline the campaign is over and the whole block goes, rather
+    # than standing there at "0 Days Left" (Frank, 2026-12-14). A build made
+    # on or after 1 January 2027 simply does not emit it; a page built before
+    # then has it taken out in the browser by initFundraiserDeadline(), which
+    # is what makes the removal automatic on a site nobody rebuilds daily.
+    if fundraiser_days_left() <= 0:
+        return ""
     """The equipment fundraiser: photo left, title and summary right, a
     progress bar under both, then the donor roll.
 
@@ -4272,7 +4330,7 @@ def fundraiser_section():
         f'          <li class="fundraiser__donor fundraiser__donor--c{i % 5 + 1}">{n}</li>'
         for i, n in enumerate(FUNDRAISER_DONORS))
     return f"""      <div class="fundraiser" data-reveal>
-        <h2 class="fundraiser__title">{FUNDRAISER_TITLE}</h2>
+        <h2 class="fundraiser__title">{fundraiser_title_html()}</h2>
         <div class="fundraiser__top">
           <img class="fundraiser__img" src="assets/{FUNDRAISER_IMG}?v={ASSET_VER}"
                width="{FUNDRAISER_IMG_W}" height="{FUNDRAISER_IMG_H}" loading="lazy"
