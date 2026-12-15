@@ -19,7 +19,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "466"
+ASSET_VER = "476"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -3857,7 +3857,7 @@ FUNDRAISER_DONATE_URL = next(
 # 2026-12-14 and he corrected it to 9, so all four now agree -- the site had it
 # right. Do not reintroduce the A.
 FUNDRAISER_PAYEE = ["Nantucket Community Television", "9 Bayberry Court", "Nantucket, MA 02554"]
-FUNDRAISER_RAISED = 2935
+FUNDRAISER_RAISED = 3435
 FUNDRAISER_GOAL = 3900
 FUNDRAISER_DONORS_HEAD = "Thank you to those that have contributed!"
 # Frank's order, which is not alphabetical -- left as supplied.
@@ -46179,28 +46179,130 @@ NMF_2025 = [
     credits=["Featuring: Vivian Stancil &amp; Turner Stancil","Director/Editor: Riley Hooper","Producer: Caitlin Mae Burke","Cinematographer: Ora DeKornfeld","Underwater Cinematographer: Laura DiFiglio","AC/Gaffer: Nina Ham","Underwater AC: Steve Fitzpatrick","Sound: Cindy Takehara","Hair and makeup: Betsy Marshall","PA: Kaitlyn Jeffers","Colorist: Noah Todd","Original score: Zubin Hensler","&mdash; Piano: Jake Sherman","&mdash; Vocals: Sara Lucas","Sound design &amp; mix: Calvin Pia/One Thousand Birds","Assistant Editor: Jonathan Johnson"])),
 ]
 
-# Featured videos use the Nantucket Life card -- thumbnail, title, the YouTube
+# Featured videos use the Nantucket Life card -- thumbnail, title, the
 # description and a "Click Here to Watch" link out -- rather than an embedded
-# player, so they match the rest of the site's video listings. Descriptions are
-# the first paragraph of the YouTube text, which is where the sponsor and
-# thank-you boilerplate starts.
+# player, so they match the rest of the site's video listings.
+#
+# EVERY TITLE AND DESCRIPTION HERE IS FRANK'S OWN COPY, not YouTube's, so do
+# not refresh this list from the channel as a batch. Most of the card titles
+# are the site's own wording and do NOT match the channel's -- "NMF 2025
+# Highlight Reel" is "This is NEW Moon Fest - Nantucket Empowering Women
+# (2025)" there, "New Moon Wild Woman" is "Wild Woman - ...", "Safe Place
+# Spanish" is "A Safe Place PSA (ESPANOL)", and the two Taylon poems are
+# "CAVE WOMAN by Taylon The Poet" and "ROE V. WADE by Taylon The Poet".
+# Expect all of those as title mismatches in any sweep, the way the Sports
+# Spotlights are. Every id was resolved against the channel before it went in.
+#
+# TWO EARLIER CARDS WERE REPLACED, NOT EDITED, on 2026-12-15. "Show Us What
+# You Got" was CWHZPs2DYXA and is now iwlZkhcj7EY -- the same film posted
+# twice on the channel, found by its identical 183s runtime and thumbnails one
+# bit of a 256-bit dHash apart. "More than Cookies" was 8H5-0YZWyN8 and is now
+# OvL5PWLz_TA, which is a genuinely DIFFERENT video (thumbnails 111 bits
+# apart) carrying the old card's description, which Frank re-sent for it.
+# Neither retired id is used anywhere else on the site.
+#
+# The Safe Place card is bilingual, Spanish first, and the two halves are one
+# paragraph split by the <br><br> the multi-block descriptions already use.
+# The Spanish carries lang="es" so a screen reader switches voice for it --
+# the whole point of the card is that it reaches Spanish speakers, and an
+# English synthesiser reading it aloud would defeat that. Accented letters go
+# in LITERALLY here, as they do in the film panels (Cláudio, Gagné-Frégeau);
+# it is the PUNCTUATION that is written as entities on this site.
 NMF_FEATURED = [
-    ("8H5-0YZWyN8", "More than Cookies",
-     "This video premiered at the 2026 New Moon Fest. It spotlights the girls behind "
-     "the Nantucket Girl Scouts troop."),
-    ("CWHZPs2DYXA", "Show Us What You Got",
-     "This video premiered at the 2025 New Moon Fest. It features women from around "
-     "Nantucket sharing what makes them feel strong."),
+    ("A2BhU26yDT4", "NMF 2025 Highlight Reel",
+     "At NEW Moon Fest, the need to feel safe is holy. Together, in community, "
+     "women gather, move, weep, laugh, and lift their voices in reclamation. "
+     "This is only the beginning&hellip;."),
+    ("vMYzblfYuXQ", "Amplifying Women&rsquo;s Voices",
+     "By shining its light on women writers and filmmakers, NEW Moon Fest "
+     "illuminates a movement that honors the richness and diversity of "
+     "women&rsquo;s voices. Because stories shared are the seeds that make "
+     "a more inclusive, equitable, and enlightened world."),
+    ("N8jh2ARCPu4", "New Moon Empowerment Promo",
+     "Empowerment begins within. Like the moon, your light is there, even when "
+     "it can&rsquo;t be seen. Trust yourself."),
+    ("4nLCbPRhZiM", "New Moon Wild Woman",
+     "NEW Moon Fest celebrates your power to return to your wild self, no "
+     "matter how far you&rsquo;ve strayed. Stand in your power and walk "
+     "bravely, knowing she will always guide you home."),
+    ("_ca24YicjrQ", "NMF Become a Founder",
+     "Original Legacy Member discusses the way a palpable sense of connection, "
+     "curiosity, and camaraderie converge with talent and spirit at NEW Moon "
+     "Fest. Recounting the audience&rsquo;s laughter and tears, she observes "
+     "that no one left the event unchanged, noting that if you experience it "
+     "once, you&rsquo;ll carry it in your heart."),
+    ("9NJMJfEg4NI", "Safe Place Spanish",
+     '<span lang="es">Una sobreviviente de violencia doméstica y defensora '
+     'bilingüe de A Safe Place explica las diversas formas que puede adoptar '
+     'el abuso y cómo A Safe Place puede acompañarte en el camino de '
+     'regreso a ti misma.</span><br><br>'
+     "A survivor of domestic abuse and bilingual advocate for A Safe Place "
+     "shares the many forms abuse can take and how A Safe Place can walk "
+     "beside you on the journey back to yourself."),
+    ("uAvvYjTA19E", "NMF Girl Power",
+     "She&rsquo;s the only girl on her high school football team, and "
+     "she&rsquo;s proud of what she&rsquo;s achieved- &ldquo;greatness&rdquo;. "
+     "Her message: trust yourself, and you can do it too."),
+    ("-wzZ1Q9g5YI", "NMF Happy Place",
+     "NEW Moon Fest and Happy Place share a mission: to raise consciousness "
+     "through deep connection, meaningful conversation, and safe spaces to "
+     "witness. Breathe, open your heart, and remember: you are amazing, "
+     "inspiring, and perfect."),
+    ("iwlZkhcj7EY", "Show Us What You Got",
+     "In community, women of all ages recall the moments they stood in their "
+     "power, letting their words and bodies speak of joy and strength."),
+    ("Mpy-aFUhsmY", "NMF Cave Woman Taylon Poem",
+     "Rest in the dark. Rise in your magic. Change your path&hellip;. "
+     "New Moon Fest"),
+    ("QtUTt8OCDR8", "NMF Roe vs Wade Taylon Poem",
+     "Don&rsquo;t think we won&rsquo;t&hellip;. New Moon Fest"),
+    ("yDdauKVkcZw",
+     "Love Your Mother - NEW Moon Fest - Nantucket Empowering Women (2024)",
+     "On an island built by women, girls grow up knowing that their voices "
+     "matter, able to see the world with compassion, and recognizing the raw "
+     "beauty of the island&rsquo;s feminine force."),
+    ("OvL5PWLz_TA", "More than Cookies (2026)",
+     "This video premiered at the 2026 New Moon Fest. It spotlights the girls "
+     "behind the Nantucket Girl Scouts troop."),
 ]
 
+
 def nmf_featured_videos_section():
+    """Featured Videos, behind the subtitle Frank asked for on 2026-12-15.
+
+    The shape is the one the other six New Moon sections use -- eyebrow, then
+    one `pastsel__year dl-group nmf-sub` collapsible holding everything -- so
+    it reads like its neighbours and needed no new CSS or JavaScript.
+
+    Two things come free with those exact classes, and both would break if a
+    bare <details> were used instead. `dl-group` is what site.js listens on to
+    re-run clampDescriptions() when the section opens: a description has no
+    measurable height inside a closed <details>, so without it no card would
+    ever get its "Click to See More". And `nmf-sub` drops the top and bottom
+    borders the pastsel rows carry and aligns the summary marker.
+
+    The eyebrow is an <h2>, not the <span> three of those six use, because
+    every card title here is an <h3> -- the same reason Our Team's and Notable
+    Nantucket Women's are. That makes it match .section__head h2, the SUBTITLE
+    rule, so .nmf-featured joins the margin-top:0 list beside those two, and
+    the tight margin-bottom list with the other collapsible-subtitle sections.
+
+    The thumbnails stay loading="lazy", which now means they are not fetched
+    at all until the reader opens the section -- thirteen fewer requests on a
+    page load, and correct either way.
+    """
     cards = "\n".join(nl_episode(v, t, d) for v, t, d in NMF_FEATURED)
     return f"""<section class="section nmf-featured">
   <div class="wrap">
     <div class="section__head" data-reveal>
-      <span class="eyebrow"><span class="dot"></span>Featured Videos</span>
+      <h2 class="eyebrow"><span class="dot"></span>Featured Videos</h2>
     </div>
+    <details class="pastsel__year dl-group nmf-sub" data-reveal>
+      <summary>Watch Now</summary>
+      <div class="dl-group__body">
 {cards}
+      </div>
+    </details>
   </div>
 </section>"""
 
@@ -46333,36 +46435,356 @@ def nmf_aux_sponsors():
 {nxt}
     </div>"""
 
-# The section that closes the page. Until 2026-11-12 it carried the 35-logo
-# sponsor flyer; Frank asked that day for the six-disc TOP sponsor banner in
-# its place -- the same banner that stood higher up the page until he took it
-# off on 2026-11-07. The PNG he sent ("2026 Top Sponsors_2.png") is
-# byte-identical to image-originals/2026-top-sponsors.png, so the artwork was
-# already encoded and NMF_SPONSOR_LINKS' six measured discs still land on it;
-# nothing was re-measured, only re-checked by drawing the circles back on.
+# =====================================================================
+# 2026 SPONSORS -- the tiered sponsor wall
 #
-# It keeps this section's own heading and the .sponsor-flyer wrapper, which is
-# a layout class (centre, small top margin, rounded full-width image) and not
-# a statement about which artwork is inside -- the banner wants exactly the
-# same treatment the flyer wanted.
+# Frank rebuilt this section on 2026-12-15. Everything that stood in it
+# came out -- the six-disc top-sponsor banner, the "With Gratitude to the
+# Sponsors Who Power this Movement" subtitle and the additional-support
+# slideshow -- leaving the "2026 Sponsors" title over two subsections,
+# Business Sponsors and Individual Donors.
 #
-# The flyer is NOT deleted: NMF_FLYER_ART, NMF_FLYER_LINKS and
-# nmf_flyer_links() are kept unrendered above, so putting it back is one line
-# here and none of its 35 boxes has to be measured again.
+# NOTHING WAS DELETED to do it. nmf_sponsor_links(), nmf_flyer_links() and
+# nmf_aux_sponsors() are all still defined above and are simply no longer
+# called, the way the *_intro_section() functions are kept; so is
+# assets/2026-top-sponsors.webp, which the banner needs. Putting any of
+# them back is one line in this function.
+#
+# THE URLS ARE NOT NEW. All 35 are lifted from NMF_FLYER_LINKS above, where
+# each was probed and read one by one -- same sponsors, same sites -- so
+# none was re-confirmed here and none should be re-typed. Frank's 35 names
+# matched that list exactly, one for one.
+#
+# THE LOGOS ARE FRANK'S OWN FILES, from ~/My Drive/Website/NMF/Sponsor
+# Logos. He attached 36 of them over two messages on 2026-12-15; every
+# attachment was matched back to that folder by downscaled-pixel distance
+# (0.00-0.17 against a next-best of 12 or more), so the folder is the
+# source and the assets are encoded from it first-generation rather than
+# from the attachments. Copies are in image-originals/nmf-sponsor-logos/.
+#
+# TWO MEASURED THINGS DECIDE HOW A LOGO IS DRESSED, and neither was
+# eyeballed.
+#
+#   SHAPE. The card is a circle when the logo's TRIMMED bounding box is
+#   within 1.4:1 of square, a rounded rectangle otherwise -- 12 circles and
+#   23 rectangles. Trimmed, because several of these sit on a much larger
+#   transparent canvas (Optimize HR is 3847x923 inside its file) and the
+#   untrimmed ratio describes the canvas, not the mark. A rectangle's width
+#   is the stored factor below, min(max(ratio,1.5),2.6) -- so a wide
+#   lockup gets a wider card instead of shrinking to fit a fixed one, and
+#   the bound stops Sheltair's 9.83:1 from taking the whole row.
+#
+#   HOW BIG THE LOGO IS DRAWN INSIDE A CIRCLE. Not the inscribed SQUARE,
+#   which is only correct at ratio 1:1 and shrinks every other logo for no
+#   reason. It is the largest box of that logo's own ratio that fits the
+#   circle -- lh = 1/sqrt(1+ratio^2), lw = ratio*lh -- so Harborside's
+#   portrait lockup is drawn 0.789 of the card tall where the square rule
+#   gave it 0.68, and Lemon Press 0.753 wide against 0.68.
+#
+#   FIVE LOGOS ARE THE DISC THEMSELVES and take the whole card, lw = lh =
+#   1: Frank asked on 2026-12-15 for their own border to meet the card's,
+#   and a circle inscribed in a circle needs no inset at all. Four of them
+#   measure a solid ring of ink around 0.99 of their bounding box -- probe
+#   at a SINGLE radius and you will miss Nantucket Looms, whose ring is
+#   thin enough that 0.95 falls inside it. Cisco Brewers measures only 42%,
+#   because its boundary is a ring of LETTERS rather than a drawn rule.
+#   It was flush at 1 and 1 until Frank asked on 2026-12-15 for it to come
+#   in slightly; it sits at .94 now. That also takes its letter tips back
+#   inside the card -- at 1 they reached 1.011 of the radius, the only one
+#   of the five whose ink crossed its own circle by more than half a pixel.
+#
+#   HARBORSIDE ADVISORS IS IN FRANK'S SIX AND IS NOT FLUSH, because it
+#   cannot be: it is a ring with the mast breaking out of the top and the
+#   HARBORSIDE / Advisors wordmark sitting BELOW the ring, 247x317 trimmed.
+#   Scale it until the ring meets the card and the wordmark is outside the
+#   white entirely. It gets the inscribed-rectangle rule above instead,
+#   which is as close as the geometry goes.
+#
+#   CARD COLOUR. Three logos are white ink on transparency and would
+#   disappear on a white card. They were found by flood-filling the
+#   near-white pixels inwards from the border: white that the fill REACHES
+#   is exposed ink, white it cannot reach is fill enclosed by coloured ink
+#   and is perfectly safe. That distinction is the whole test, and a plain
+#   "how white is this logo" count gets it wrong in BOTH directions -- the
+#   SCA seal, the Inquirer seal, the White Elephant roundel and Pixel
+#   Perfect are 27-73% near-white and need nothing, because every one of
+#   those whites is enclosed. The three that fail measure 1355-3682 opaque
+#   white pixels with essentially all of them exposed.
+#
+# Copper Rose and ACK Gift Bags take their card colour out of Frank's own
+# "Logos_no trans" exports in that folder, read off the corners: the
+# brand's own backdrop rather than one invented here. Donna Elle has no
+# such export, so #2A4463 is a choice -- a deep slate in their own blue.
+# Its white lettering reads at 9.97:1 and the slate "dP" mark at 2.90:1.
+#
+# A dark card cannot also contrast with the page: this page's sky is
+# #02162A under a nebula reaching #09467C, so #2A4463 is 1.83:1 against it.
+# That is why every card carries a ring and a shadow -- on the 32 white
+# cards they are decoration, on these three they are what makes the card an
+# object rather than a hole. Do not take the ring off.
+#
+# (slug, name, url, original-legacy, shape, rect width factor,
+#  logo width, logo height as fractions of the card height, asset w, h)
+# The width factor is read only for a rectangle, the two fractions only for
+# a circle.
+NMF_SPONSOR_TIERS = [
+ ("new", "NEW Moon", [
+  ("siasconset-casino", "Siasconset Casino",
+   "https://www.sconsetcasino.com/",
+   True, "circle", 0, 1.0, 1.0, 439, 440),
+  ("lemon-press", "Lemon Press",
+   "https://www.lemonpressnantucket.com/",
+   True, "circle", 0, 0.753, 0.658, 331, 289),
+ ]),
+ ("blue", "Blue Moon", [
+  ("inquirer-and-mirror", "The Inquirer and Mirror",
+   "https://www.ack.net/",
+   True, "circle", 0, 1.0, 1.0, 380, 378),
+  ("white-elephant", "White Elephant",
+   "https://www.whiteelephantnantucket.com/",
+   False, "circle", 0, 1.0, 1.0, 380, 380),
+ ]),
+ ("full", "Full Moon", [
+  ("n-mag-current", "N Mag/Current",
+   "https://www.n-magazine.com/",
+   True, "circle", 0, 0.777, 0.63, 256, 208),
+  ("cisco-brewers", "Cisco Brewers",
+   "https://www.ciscobrewers.com/",
+   True, "circle", 0, 0.94, 0.94, 307, 310),
+  ("harborside-advisors", "Harborside Advisors",
+   "https://harborsideadv.com/",
+   False, "circle", 0, 0.615, 0.789, 203, 260),
+ ]),
+ ("half", "Half Moon", [
+  ("handy-dallaire", "Handy &amp; Dallaire Events",
+   "https://handydallaireevents.com/",
+   True, "rect", 2.6, 0, 0, 357, 65),
+  ("atlantic-east", "Atlantic East Nantucket Real Estate",
+   "https://nantucketrealestate.com/",
+   True, "rect", 2.6, 0, 0, 357, 84),
+  ("nantucket-wine-food", "Nantucket Wine &amp; Food Festival",
+   "https://nantucketwinefestival.com/",
+   False, "rect", 2.6, 0, 0, 357, 99),
+  ("little-saints", "Little Saints",
+   "https://littlesaints.com/",
+   False, "rect", 1.85, 0, 0, 217, 117),
+  ("nantucket-wellness", "Nantucket Wellness Festival",
+   "https://nantucketwellnessfestival.com/",
+   False, "rect", 2.6, 0, 0, 352, 117),
+  ("a-safe-place", "A Safe Place",
+   "https://asafeplacenantucket.org/",
+   False, "rect", 2.07, 0, 0, 242, 117),
+  ("a-sharpe-point", "A Sharpe Point",
+   "https://www.ackartgallery.com/",
+   False, "circle", 0, 0.73, 0.684, 146, 137),
+  ("nantucket-cultural-district", "Nantucket Cultural District",
+   "https://nantucketculturaldistrict.org/",
+   False, "rect", 1.96, 0, 0, 229, 117),
+ ]),
+ ("crescent", "Crescent Moon", [
+  ("donna-elle", "Donna Elle Design",
+   "https://donnaelle.com/",
+   True, "rect", 2.13, 0, 0, 209, 98),
+  ("charity-grace", "Charity Grace Photography",
+   "https://www.charitygracephotography.com/",
+   True, "circle", 0, 0.624, 0.781, 105, 131),
+  ("bpc-architecture", "BPC Architecture",
+   "https://bpc-architecture.com/",
+   True, "rect", 1.51, 0, 0, 149, 98),
+  ("ack-gift-bags", "ACK Gift Bags &amp; Events",
+   "https://ackgiftbags.com/",
+   False, "circle", 0, 0.707, 0.707, 119, 119),
+  ("copper-rose", "The Copper Rose",
+   "https://thecopperrosenantucket.com/",
+   False, "rect", 2.42, 0, 0, 238, 98),
+  ("daybreak", "DayBreak Nantucket",
+   "https://daybreaknantucket.com/",
+   False, "rect", 2.6, 0, 0, 291, 98),
+  ("nantucket-dance-theater", "Nantucket Dance Theater",
+   "https://nantucketdancetheater.org/",
+   False, "circle", 0, 0.7, 0.714, 118, 120),
+  ("shorepoint", "Shorepoint Advisory Group",
+   "https://shorepointadvisorygroup.com/",
+   False, "rect", 2.6, 0, 0, 300, 81),
+  ("bycasendra", "ByCasendra massage and artistry",
+   "https://bycasendra.massagetherapy.com/",
+   False, "rect", 2.6, 0, 0, 300, 45),
+ ]),
+ ("wolf", "Wolf Moon", [
+  ("bigelow", "Bigelow Investment Advisors",
+   "https://www.bigelowadvisors.com/",
+   True, "rect", 2.6, 0, 0, 257, 58),
+  ("commonwealth", "Commonwealth",
+   "https://commonwealthnantucket.com/",
+   True, "rect", 2.6, 0, 0, 257, 56),
+  ("florabundant", "Florabundant",
+   "https://florabundantnantucket.com/",
+   True, "rect", 2.6, 0, 0, 257, 36),
+  ("monarch", "Monarch Face &amp; Body",
+   "https://monarchnantucket.com/",
+   True, "rect", 2.6, 0, 0, 257, 70),
+  ("nalu", "Nalu Nantucket",
+   "https://nalunantucket.com/",
+   True, "rect", 1.51, 0, 0, 127, 84),
+  ("nantucket-looms", "Nantucket Looms",
+   "https://www.nantucketlooms.com/",
+   True, "circle", 0, 1.0, 1.0, 144, 144),
+  ("optimize-hr", "Optimize HR",
+   "https://www.optimizehrllc.com/",
+   True, "rect", 2.6, 0, 0, 257, 62),
+  ("the-palms", "The Palms Bookkeeping Services",
+   "https://thepalmsbookkeepingservices.com/",
+   True, "rect", 2.6, 0, 0, 257, 40),
+  ("pixel-perfect", "Pixel Perfect",
+   "https://pixelperfectnantucket.zenfolio.com/",
+   True, "rect", 2.6, 0, 0, 257, 72),
+  ("sign-here", "Sign Here Nantucket",
+   "https://signherenantucket.com/",
+   True, "rect", 1.75, 0, 0, 147, 84),
+  ("sheltair", "Sheltair",
+   "https://sheltairaviation.com/",
+   True, "rect", 2.6, 0, 0, 257, 26),
+ ]),
+]
+
+# The three measured above. Keyed by slug so the table above stays one
+# shape for all 35.
+NMF_SPONSOR_CARD_BG = {
+    "copper-rose":   "#AB968B",   # the brand's own backdrop, off their flattened export
+    "ack-gift-bags": "#75909F",   # likewise
+    "donna-elle":    "#2A4463",   # no flattened export exists; chosen, see above
+}
+
+# Frank's wording, 2026-12-15, with only the typography normalised: he
+# opened both notes with a closing curly quote, and the site's quotes are
+# entities. The grammar is his and is left alone.
+NMF_LEGACY_NOTE = (
+    "&ldquo;Original Legacy&rdquo; is a title for business donors that made a "
+    "3 year financial commitment at the inception of NEW Moon Fest. Generous "
+    "business that make this commitment anytime may earn the title of "
+    "&ldquo;Legacy&rdquo;.")
+
+NMF_DONOR_NOTE = (
+    "*&ldquo;Legacy Original Founder Society&rdquo; is a title for donors who "
+    "made a 5 year financial commitment at the inception of NEW Moon Fest. "
+    "Generous individuals who make this commitment anytime may earn the title "
+    "of &ldquo;Legacy Sponsors&rdquo;.")
+
+# ONE heading over all five tiers. It was two until 2026-12-15, when Frank
+# asked for the text "Star Contributors" to be removed; that heading had
+# carried "Up to $499" alone, so taking it away leaves every tier under
+# "Legacy Original Founder Society*". The structure is still a LIST of
+# groups rather than a single list of tiers, because the renderer counts
+# the type ladder across groups and a second heading may come back.
+#
+# "Suellen Ward and John Copenhaver" is ONE donor entry, not two: the
+# renderer joins a tier's entries with commas, so a couple given as a
+# couple has to stay a single string or the page lists them separately.
+NMF_DONOR_GROUPS = [
+    ("Legacy Original Founder Society*", [
+        ("$15,000 &ndash; $19,999", ["Karen Keelan"]),
+        ("$10,000 &ndash; $14,999", ["Lisa Soeder"]),
+        ("$5,000 &ndash; $9,999",   ["Jill Karp", "Lisa Getter", "Stephanie Serra"]),
+        ("$500 &ndash; $4,999",     ["Suellen Ward and John Copenhaver",
+                                     "Judy Greenberg Seinfeld", "Maria Roach",
+                                     "Donna Elle", "Karen Bloomfield",
+                                     "Kathy Stevens"]),
+        ("Up to $499",              ["Margaret Thompson"]),
+    ]),
+]
+
+
+def nmf_sponsor_card(sp):
+    """One sponsor: the logo in its card, and the Original Legacy line.
+
+    The <a> has no text of its own, so the logo's alt IS the link's name --
+    the same arrangement the partner tiles use.
+    """
+    slug, name, url, legacy, shape, wf, lw, lh, iw, ih = sp
+    st = []
+    if shape == "rect":
+        st.append("--spon-w:%s" % wf)
+    else:
+        st.extend(["--spon-lw:%s" % lw, "--spon-lh:%s" % lh])
+    if slug in NMF_SPONSOR_CARD_BG:
+        st.append("--spon-bg:%s" % NMF_SPONSOR_CARD_BG[slug])
+    style = ' style="%s"' % ";".join(st) if st else ""
+    cap = ('\n        <span class="spon-legacy">Original Legacy</span>'
+           if legacy else "")
+    return (
+        '      <li class="spon-item">\n'
+        '        <a class="spon-card spon-card--%s" href="%s" target="_blank"'
+        ' rel="noopener"%s>\n'
+        '          <img src="assets/nmf-sp-%s.webp?v=%s" width="%d" height="%d"'
+        ' alt="%s" loading="lazy" decoding="async">\n'
+        '        </a>%s\n'
+        '      </li>'
+        % (shape, url, style, slug, ASSET_VER, iw, ih, name, cap))
+
+
+def nmf_sponsor_tiers_html():
+    out = []
+    for key, label, sponsors in NMF_SPONSOR_TIERS:
+        cards = "\n".join(nmf_sponsor_card(s) for s in sponsors)
+        out.append(
+            '    <div class="spon-tier spon-tier--%s">\n'
+            '      <h4 class="spon-tier__name">%s</h4>\n'
+            '      <ul class="spon-row">\n%s\n      </ul>\n'
+            '    </div>' % (key, label, cards))
+    return "\n".join(out)
+
+
+def nmf_donor_groups_html():
+    out = []
+    rank = 0
+    for head, tiers in NMF_DONOR_GROUPS:
+        rows = []
+        for amt, names in tiers:
+            rank += 1          # counts every rung, rendered or not
+            if not names:
+                continue
+            rows.append(
+                '        <li class="dtier dtier--%d">\n'
+                '          <p class="dtier__amt">%s</p>\n'
+                '          <p class="dtier__names">%s</p>\n'
+                '        </li>' % (rank, amt, ", ".join(names)))
+        if not rows:
+            continue
+        out.append(
+            '    <h4 class="spon-donors__head">%s</h4>\n'
+            '    <ul class="dtier-list">\n%s\n    </ul>'
+            % (head, "\n".join(rows)))
+    return "\n".join(out)
+
+
+# The eyebrow is an <h2> rather than the usual <span>, so that the two
+# subsection names can be <h3> and the tier names <h4> without skipping a
+# level. That puts it on .section__head h2 -- the SUBTITLE rule -- so
+# .nmf-sponsors2026 joins the margin-top:0 list in styles.css beside
+# .nmf-team and .nmf-women, which are there for exactly this reason.
+#
+# The two notes are italicised in CSS and not wrapped in <em>: <em> gives a
+# screen reader vocal stress for the length of a whole paragraph, which is
+# the same reason book titles on the Book Festival page are <cite>.
 def nmf_sponsors2026_section():
-    return f"""<section class="section nmf-sponsors2026">
+    return """<section class="section nmf-sponsors2026">
   <div class="wrap">
-    <div class="section__head" data-reveal>
-      <span class="eyebrow"><span class="dot"></span>2026 Sponsors</span>
-      <h2>With Gratitude to the Sponsors Who Power this Movement</h2>
+    <div class="section__head section__head--tight" data-reveal>
+      <h2 class="eyebrow"><span class="dot"></span>2026 Sponsors</h2>
     </div>
-    <div class="sponsor-map sponsor-flyer" data-reveal>
-      <img src="assets/2026-top-sponsors.webp?v={ASSET_VER}" alt="Thank you to all our sponsors, especially Lemon Press, SCA, The Inquirer and Mirror, White Elephant Nantucket, Cisco Brewers, N Magazine and Nantucket Current">
-{nmf_sponsor_links()}
+    <div class="spon-sub" data-reveal>
+      <h3 class="spon-sub__head">Business Sponsors</h3>
+      <p class="spon-note">%s</p>
+%s
     </div>
-{nmf_aux_sponsors()}
+    <div class="spon-sub" data-reveal>
+      <h3 class="spon-sub__head">Individual Donors</h3>
+      <p class="spon-note">%s</p>
+%s
+    </div>
   </div>
-</section>"""
+</section>""" % (NMF_LEGACY_NOTE, nmf_sponsor_tiers_html(),
+                 NMF_DONOR_NOTE, nmf_donor_groups_html())
 
 
 # The festival's people, as Frank supplied them on 2026-11-08. A group is

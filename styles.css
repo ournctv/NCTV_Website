@@ -1103,6 +1103,7 @@ th[aria-sort="descending"] .shows__sort::after{opacity:1}
 .nmf-photos .section__head,
 .nmf-team .section__head,
 .nmf-women .section__head,
+.nmf-featured .section__head,
 .nmf-auction .section__head{margin-bottom:clamp(10px,1.6vw,18px)}
 /* Meet the Team's eyebrow is an <h2>, not the <span> every other section title
    is, so that its role labels can be <h3> without skipping a heading level.
@@ -1116,10 +1117,14 @@ th[aria-sort="descending"] .shows__sort::after{opacity:1}
    move -- 2026-11-08.
 
    Notable Nantucket Women joined it the same day, for the same reason: its
-   eyebrow is an <h2> so that each woman's name can be an <h3>. Add a third
-   section with a heading eyebrow and it belongs on this list too. */
+   eyebrow is an <h2> so that each woman's name can be an <h3>. Featured
+   Videos joined on 2026-12-15 when Frank asked for it behind a "Watch Now"
+   subtitle, for the same reason again -- every card title in it is an <h3>.
+   Add another section with a heading eyebrow and it belongs here too. */
 .nmf-team .section__head .eyebrow,
-.nmf-women .section__head .eyebrow{margin-top:0}
+.nmf-women .section__head .eyebrow,
+.nmf-featured .section__head .eyebrow,
+.nmf-sponsors2026 .section__head .eyebrow{margin-top:0}
 /* Three New Moon headings set at the collapsible summary's size rather than
    the section heading's -- Frank, 2026-10-25, taking "See the latest New Moon
    updates." as the measure. The clamp is copied from .pastsel__year>summary
@@ -2325,7 +2330,21 @@ a.cfn-funds__mark:focus-visible img{transform:scale(1.09)}
    reads as a line that has slipped rather than one that was set that way. */
 .fundraiser__title,.fundraiser__donors-head{font-weight:700;
   font-variation-settings:"opsz" 144;
-  font-size:clamp(1.85rem,3vw,2.75rem);line-height:1.06;
+  /* THE MAX IS WHAT KEEPS THE TITLE ON ONE LINE -- Frank, 2026-12-15.
+     At the old 2.75rem the title set at 43.2px from 1440px up and the
+     sentence measured 1015px against the 1010px the card gives it: it
+     wrapped by FIVE pixels. 2.6rem is 41.6px, which measures 977px and
+     leaves 33px of slack -- enough that a different font rendering, or
+     Safari against Chromium, cannot tip it back over. The 3vw middle and
+     the 1.85rem floor are untouched, so nothing below about 1390px moves,
+     and a phone still wraps it, which it must at 375px.
+     RE-MEASURE THIS IF THE WORDING CHANGES. The count only ever shrinks
+     ("17 Days" to "1 Day"), so the title is at its longest today; a longer
+     tail than "Left for NCTV&rsquo;s Equipment Fundraising Campaign!"
+     would need a smaller max again. The donors heading shares this rule
+     and moves with it by 1.6px, which is the selector list working as
+     intended rather than a side effect to scope away. */
+  font-size:clamp(1.85rem,3vw,2.6rem);line-height:1.06;
   letter-spacing:-.015em;color:#1F242B;
   text-shadow:3px 3px 0 #C9CDD3}
 .fundraiser__donors-head{flex:0 1 300px;margin:0;align-self:center;
@@ -2935,7 +2954,7 @@ summary,
 .sport-link, .partner, .cfn-fund, .cfn-funds__mark,
 .ff-btn, .hero-chip, .civic-links__btn, .filmmap__btn,
 .newsreel__link, .encore-img-link,
-.sponsor-map__box, .sponsor-map__btn, .sponsormap__btn,
+.sponsor-map__box, .sponsor-map__btn, .sponsormap__btn, .spon-card,
 .auction-partners__shop, .lunafest-films__desc, .video-credit__cta,
 .footer__social a{
   cursor:pointer;
@@ -3092,3 +3111,167 @@ body[data-page="events-new-moon-fest.html"] .awards-img{
    underneath it. The footer's 60px of top padding means the overlap never
    reaches its text. */
 .nmf-skyrule--foot{margin:0 0 -13px}
+
+/* =====================================================================
+   NEW MOON FEST -- THE 2026 SPONSOR WALL
+   Frank rebuilt the section on 2026-12-15: the "2026 Sponsors" title over
+   two subsections, Business Sponsors (six tiers of logos) and Individual
+   Donors (five tiers of names). See NMF_SPONSOR_TIERS in build.py for how
+   a logo's shape and card colour were measured.
+
+   EVERYTHING SCALES FROM THREE NUMBERS PER TIER. .spon-tier--X sets
+   --spon-h (card height), --spon-title (the tier name) and font-size; the
+   Original Legacy badge is .68em of the last, so "progressively smaller as
+   you move from NEW Moon to Wolf Moon" is six lines and nothing else.
+   THE WHOLE SECTION IS CENTRED. It was left-justified for part of
+   2026-12-15 at Frank's request and he reversed it the same day, so do not
+   "restore" the left alignment from the note in a commit or a backup.
+   .spon-item's align-items:center is also what answers his other request
+   of that day -- a logo narrower than its own "Original Legacy" caption
+   sits centred on that text -- so the card needs no margin of its own.
+   --spon-h's clamp reaches its maximum at 1440px, which is the width the
+   assets were encoded for -- every logo is exactly 2x there and denser
+   below it, never thinner.
+   ===================================================================== */
+.spon-sub{margin-top:clamp(30px,3.6vw,50px)}
+.spon-sub:first-of-type{margin-top:clamp(4px,.6vw,10px)}
+.spon-sub__head{font-family:var(--serif);font-weight:700;line-height:1.2;
+  color:var(--ink);margin:0 0 clamp(14px,1.8vw,22px);text-align:center;
+  padding-bottom:clamp(8px,1vw,12px);border-bottom:1px solid var(--sand);
+  font-size:clamp(1.45rem,1.85vw,1.68rem)}
+.spon-tier{margin-top:clamp(20px,2.6vw,34px)}
+.spon-tier:first-of-type{margin-top:0}
+/* The tier name. Much larger and more prominent than the card text under
+   it -- Frank, 2026-12-15 -- so it carries its own rung, --spon-title, set
+   beside --spon-h on each tier. Letter-spacing comes DOWN as the size goes
+   up: .06em reads as deliberate at 1.2rem and as gappy at 2.3rem. */
+.spon-tier__name{font-family:var(--serif);font-weight:700;
+  font-size:var(--spon-title);letter-spacing:.02em;line-height:1.22;
+  color:var(--green-deep);text-align:center;margin:0 0 clamp(12px,1.5vw,20px)}
+
+.spon-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;
+  justify-content:center;align-items:flex-start;
+  gap:clamp(14px,1.8vw,26px) clamp(14px,1.9vw,28px)}
+.spon-item{display:flex;flex-direction:column;align-items:center;
+  gap:clamp(6px,.7vw,9px)}
+/* The card. --spon-bg defaults to white and is overridden inline on the
+   three logos whose ink is exposed white. The ring and the shadow are not
+   decoration on those three: a #2A4463 card is 1.83:1 against this page's
+   sky, so without an edge it reads as a hole rather than as a card. */
+.spon-card{--spon-bg:#fff;display:flex;align-items:center;
+  justify-content:center;height:var(--spon-h);background:var(--spon-bg);
+  box-shadow:0 0 0 1px rgba(233,196,106,.26),0 12px 28px -12px rgba(0,0,0,.8);
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+/* A circle's content box is its INSCRIBED SQUARE, so a square logo fits
+   without its corners being clipped: side = d*0.68, hence 16% padding. */
+/* A circle card holds the largest box of the LOGO'S OWN ratio that fits
+   inside it, --spon-lw by --spon-lh, both fractions of the diameter and
+   both computed in build.py. The inscribed SQUARE the first version used is
+   only right at ratio 1:1 and needlessly shrank everything else. The five
+   logos that are a disc in their own right carry 1 and 1, so their border
+   lands on the card's -- Frank, 2026-12-15. padding is 0: the fit is done
+   by the image's own box, which is what lets the two differ per axis. */
+.spon-card--circle{width:var(--spon-h);border-radius:50%;padding:0}
+/* .spon-card is DOUBLED in this selector on purpose. `.spon-card img` below
+   is (0,1,1) and sits later in the file, so a plain `.spon-card--circle img`
+   ties on specificity and loses on source order -- which silently drew every
+   non-disc circle at the full card width, 1.5x density and its corners out
+   on the sky. Qualifying beats it wherever either rule ends up; moving the
+   rule would only work until the next edit. */
+.spon-card.spon-card--circle img{max-width:calc(var(--spon-h) * var(--spon-lw));
+  max-height:calc(var(--spon-h) * var(--spon-lh))}
+/* A RECTANGLE IS SHORTER THAN THE CIRCLES BESIDE IT. Frank, 2026-12-15:
+   "25% smaller than the radius of the circles ... in their same tiers",
+   read as 25% off the circles' size -- .75 of --spon-h, a quarter off what
+   the rectangles were. Taken strictly as the RADIUS it would be .375, and
+   that was built and measured before this: it puts Sheltair's wordmark at
+   SEVEN pixels tall, Florabundant's at 11, and leaves a 100px circle
+   towering over 37px rectangles in Half Moon. Raised with him rather than
+   shipped. One number here if he wants it after all.
+   Only Half, Crescent and Wolf have rectangles at all -- the top three
+   tiers are entirely circles, so the rule is a no-op above Half Moon.
+   THE MARGIN IS WHAT CENTRES IT, and it is deliberately on BOTH sides --
+   Frank, 2026-12-15. Half the shortfall above and half below makes the
+   rectangle's own centre line meet the circles', and makes its card
+   reserve exactly --spon-h of column whatever its height is, so every
+   Original Legacy caption in the row still sits on one line. A single
+   top margin, or align-items:center on the row, would centre the cards
+   and stagger the captions under them.
+   The width is then --spon-rh * --spon-w and NOT --spon-h * --spon-w: the
+   width factor is the logo's own aspect ratio, so it has to multiply the
+   card's own height or the card stops being the shape of the mark inside
+   it -- at full width and .375 height a 2.6:1 logo would float in a 6.9:1
+   box with the air all down its sides. .spon-card is doubled here for the
+   same reason as on the circle rule: height on .spon-card is (0,1,0) and
+   would otherwise be decided by source order. */
+.spon-card.spon-card--rect{--spon-rh:calc(var(--spon-h) * .75);
+  height:var(--spon-rh);width:calc(var(--spon-rh) * var(--spon-w));
+  border-radius:clamp(6px,.7vw,10px);padding:calc(var(--spon-rh) * .11);
+  margin-block:calc((var(--spon-h) - var(--spon-rh)) / 2)}
+.spon-card img{max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;display:block}
+@media (hover:hover){
+  .spon-card:hover{transform:translateY(-6px) scale(1.035);
+    box-shadow:0 0 0 2px var(--green-deep),0 22px 40px -14px rgba(0,0,0,.85)}
+}
+/* The global :focus-visible squares its target to a 4px radius, which is
+   written for the small round controls and wrong on a card -- the partner
+   tiles restate their radius for the same reason. */
+.spon-card:focus-visible{outline:2px solid var(--green-deep);outline-offset:4px}
+.spon-card--circle:focus-visible{border-radius:50%}
+.spon-card--rect:focus-visible{border-radius:clamp(6px,.7vw,10px)}
+
+.spon-legacy{font-family:var(--mono);font-size:max(.78rem,.68em);
+  letter-spacing:.07em;text-transform:uppercase;line-height:1.3;
+  color:var(--green-deep);text-align:center}
+
+/* The six tiers. One line each: card height, tier-name size, card text.
+   MEASURE THE LADDER BY CARD AREA, NOT BY HEIGHT. The heights alone ran
+   220/190/165/140/120/104 and looked perfectly graded written down, while
+   the page put the LARGEST cards on the page in Half Moon -- 41,810px^2
+   mean against Full Moon's 21,382. Full Moon happens to hold three circles,
+   and a circle covers pi/4 of its box where a rectangle card covers 1.5 to
+   2.6 TIMES its height. So Half Moon's widest card was 364px against Full
+   Moon's 165. Frank saw it on 2026-12-15. The heights below are solved so
+   the mean area descends: 38.0k, 28.4k, 21.4k, 21.3k, 12.7k, 11.7k. Change
+   a height and re-run that arithmetic rather than eyeballing the column. */
+.spon-tier--new     {--spon-h:clamp(150px,15.3vw,220px);--spon-title:clamp(1.78rem,2.53vw,2.28rem);font-size:clamp(1.22rem,1.48vw,1.36rem)}
+.spon-tier--blue    {--spon-h:clamp(134px,13.2vw,190px);--spon-title:clamp(1.64rem,2.33vw,2.10rem);font-size:clamp(1.16rem,1.39vw,1.28rem)}
+.spon-tier--full    {--spon-h:clamp(118px,11.5vw,165px);--spon-title:clamp(1.52rem,2.16vw,1.94rem);font-size:clamp(1.10rem,1.31vw,1.21rem)}
+.spon-tier--half    {--spon-h:clamp( 74px, 6.94vw,100px);--spon-title:clamp(1.40rem,1.99vw,1.79rem);font-size:clamp(1.05rem,1.24vw,1.14rem)}
+.spon-tier--crescent{--spon-h:clamp( 64px, 5.83vw, 84px);--spon-title:clamp(1.29rem,1.83vw,1.65rem);font-size:clamp(1.00rem,1.16vw,1.07rem)}
+.spon-tier--wolf    {--spon-h:clamp( 57px, 5.00vw, 72px);--spon-title:clamp(1.19rem,1.69vw,1.52rem);font-size:clamp(.95rem,1.10vw,1.01rem)}
+
+/* Individual Donors. font-size sits on the row and both lines are em of
+   it, so a tier is one number here too. The ladder runs across both
+   headings if there is ever more than one -- the rung is the tier's place
+   in the whole ladder, not its place under its own heading. All five are
+   filled and all five render; a tier whose list is empty renders nothing
+   at all rather than a heading over empty space, and keeps its rung so the
+   rest stay sized as they are. */
+.spon-donors__head{font-family:var(--serif);font-weight:700;
+  font-size:clamp(1.24rem,1.52vw,1.42rem);line-height:1.3;color:var(--ink);
+  text-align:center;margin:clamp(20px,2.6vw,32px) 0 clamp(10px,1.3vw,16px)}
+.spon-donors__head:first-of-type{margin-top:clamp(6px,.8vw,12px)}
+.dtier-list{list-style:none;margin:0;padding:0}
+.dtier{text-align:center;margin-top:clamp(14px,1.8vw,24px)}
+.dtier:first-child{margin-top:0}
+.dtier__amt{font-family:var(--serif);font-weight:700;
+  font-size:var(--spon-title);line-height:1.22;color:var(--green-deep);
+  margin:0;letter-spacing:.02em}
+.dtier__names{font-size:.88em;line-height:1.5;color:var(--ink);
+  margin:clamp(2px,.3vw,5px) 0 0}
+.dtier--1{--spon-title:clamp(1.78rem,2.53vw,2.28rem);font-size:clamp(1.22rem,1.48vw,1.36rem)}
+.dtier--2{--spon-title:clamp(1.64rem,2.33vw,2.10rem);font-size:clamp(1.16rem,1.39vw,1.28rem)}
+.dtier--3{--spon-title:clamp(1.52rem,2.16vw,1.94rem);font-size:clamp(1.10rem,1.31vw,1.21rem)}
+.dtier--4{--spon-title:clamp(1.40rem,1.99vw,1.79rem);font-size:clamp(1.05rem,1.24vw,1.14rem)}
+.dtier--5{--spon-title:clamp(1.29rem,1.83vw,1.65rem);font-size:clamp(1.00rem,1.16vw,1.07rem)}
+
+/* Both notes. They sit directly under their subsection title and above
+   the tiers -- Frank, 2026-12-15 -- so the margin is BELOW, not above.
+   Italic in CSS rather than <em>, which would give a screen reader vocal
+   stress for a whole paragraph: the reason book titles on the Book
+   Festival page are <cite> and not <em>. */
+.spon-note{font-style:italic;font-size:clamp(.95rem,1.1vw,1.04rem);
+  line-height:1.6;color:var(--ink-soft);max-width:72ch;
+  margin:0 auto clamp(22px,2.8vw,34px);text-align:center}

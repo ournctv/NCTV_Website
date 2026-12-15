@@ -1206,6 +1206,157 @@ before it went in. The two in the Island Cup card are deliberately different
 addresses: the first is the scheduled live broadcast, the second the
 documentary.
 
+## The equipment fundraising campaign — and how it ends
+
+Added 2026-12-14 at Frank's request. It sits on the home page between the
+mailing-list sign-up sentence and the "Latest NCTV News" label: a photograph of
+the old camcorder beside the gimbal replacing it, the title spanning the card,
+the summary and donation sentence beside the photo, a progress bar, and the
+donors' names under it.
+
+**It is rendered inside `news_section()`, not beside it.** That is what keeps it
+directly under the sign-up sentence, and `news_section()` has **two** return
+paths — the ordinary one and the one taken when no news card is live — so
+`fundraiser_section()` is called on both. Drop it into the home page body
+instead and it lands below the carousel.
+
+The copy is Frank's, including the postal address — **`9 Bayberry Court`, not
+`9A`**, which he corrected the same day — and **`Insta360`**, which replaced his
+own first `Insta 360 Luna`. `FUNDRAISER_RAISED` and `FUNDRAISER_GOAL` are plain
+integers, 2935 against 3900, and the bar's width is computed from them: 75.26%.
+
+**The Stripe address is read out of `NAV`, never written a second time.** It was
+already the Donate nav item, and `FUNDRAISER_DONATE_URL` picks it back out with
+a `next(...)` over that list. A hand-typed second copy is what briefly put the
+donate link on all 36 pages.
+
+### It removes itself on 1 January 2027, in two places
+
+Frank: *"On January 1st, please automatically remove the entire fundraising
+section."* **Both halves are needed and neither is redundant.**
+
+- **The build.** `fundraiser_section()` returns `""` when
+  `fundraiser_days_left() <= 0`, so a build on or after the deadline emits
+  nothing — no markup, no image reference, no donor names.
+- **The browser.** `initFundraiserDeadline()` in `site.js` removes the section
+  from a page that was *built earlier*, which is the ordinary case for a site
+  nobody rebuilds daily. Without it the campaign would sit there at "0 Days
+  Left" until the next deploy.
+
+**The countdown works the same way round.** A static site cannot know the day it
+is read on, so `build.py` writes a number into
+`<span class="fundraiser__count" data-countdown-to="2027-01-01">` and the
+browser corrects it on load — the arrangement `refreshFooterYear()` has used
+since 2026-10-28. Both sides count in **New York time**, whatever the reader's
+own clock says: `zoneinfo` on the build side, `Intl.DateTimeFormat` with
+`timeZone:"America/New_York"` in the browser. The browser then compares two
+**UTC midnights** built from those two date strings, so a DST boundary inside
+the span cannot shift the count by a day. Singular is handled — "1 Day", not
+"1 Days".
+
+Two ordering facts:
+
+- **It runs before `initReveal()`**, and the block — a
+  `<div class="fundraiser" data-reveal>`, not a `<section>` — starts at
+  `opacity:0`. Remove it first and a closed campaign never flashes up on screen.
+  `initFundraiserDeadline()` finds it with `closest(".fundraiser")` from the
+  count span, so the class is what both halves agree on.
+- **The build-time path has a UTC fallback** if `zoneinfo` has no tz database.
+  That is safe precisely because the browser corrects the number anyway; the
+  build's figure only has to be right for a reader with JavaScript off.
+
+### The lettering, and which of the two headings tilts
+
+The campaign title and the donors heading share one cartoon face — Fraunces 700
+at `"opsz" 144`, charcoal `#1F242B` with a hard grey drop shadow — through **one
+selector list**, `.fundraiser__title,.fundraiser__donors-head`. Restyle one and
+the other follows, which is the point.
+
+**The tilt is on the donors heading alone.** Frank asked for the title *"completely
+level"*, and the rotation moved onto the heading rather than being cancelled on
+the title. The same angle reads differently on the two: a short stack in a narrow
+column looks hand-placed, a line running the full width of the card looks like it
+has slipped.
+
+**The donors heading's size is a clamp, not a measured fit.** Frank asked for it
+to fill the white space below it, and that column's height follows how many
+donors there are — a figure tuned to thirteen names would be wrong at fourteen.
+
+**The title spans the whole card**, outside `.fundraiser__intro`, so the copy
+beside the photograph starts higher: *"I don't like how [the address] extends
+below the picture."*
+
+### The photo is 560px against a 1120px file
+
+Exactly 2x, which is the site's rule for every image. **Change one and you must
+change the other** — `FUNDRAISER_IMG_W, FUNDRAISER_IMG_H = 1120, 756`, rendered
+at `max-width:560px`. The original is 1600x1080 in `../image-originals/`, so a
+larger render is available without going back to Frank.
+
+Three traps were hit getting the row to behave, all of them general to flex:
+
+- **An image flex item's default `min-width:auto` floors it at its own rendered
+  width.** At 860px the photo refused to shrink below 560 and crushed the copy
+  to a 138px column 1,037px tall. `min-width:0` releases it; both columns carry
+  it.
+- **Flex-basis decides who yields, and the shrink factor sets the rate.** The
+  photo is `flex:0 2 560px` and the copy `flex:1 1 380px`, so the photo gives
+  way at twice the rate. With the copy at a 300px basis against the photo's 560
+  it was crushed to 287px at a 1000px window.
+- **A stacked photo still needs its cap.** Below the breakpoint the row becomes
+  a column, and without `max-width:560px` the photo filled the whole column —
+  812px from a 1120px file, 1.38x density, breaking the 2x rule. It keeps the
+  cap and takes `margin-inline:auto`.
+
+**The breakpoint is 1040px**, raised from 760 because the full-width title left
+less room beside the photo than the old layout did. Measured at 1041, 1120,
+1440, 1920, 960 and 375: no horizontal overflow, the address never below the
+photo on desktop, density 2.00 from 1440 up.
+
+### The donor chips
+
+Tilted pill stickers in **five** colours with an emoji each, `--c1` to `--c5`.
+**Five, not six**: six over a three-column flow locked into vertical stripes, and
+the colour dropped was a blue that read as a link. Each chip's text contrast is
+measured against **its own tint**, never against the card behind it.
+
+**They jiggle on hover** (Frank, 2026-12-14), and the stylesheet used to record
+that they deliberately had *no* hover state, nothing in that list being
+clickable. That reasoning now governs the **shape** of the effect rather than its
+absence: movement only, no colour change, no underline, no cursor change, so it
+reads as a sticker being bumped rather than a link. The comment was rewritten —
+a note left contradicting the code is worse than no note.
+
+**`donor-jiggle` rebuilds each chip's own `--tilt` with `calc()` at every
+keyframe.** A keyframe that sets a bare `rotate(...)` throws the per-chip tilt
+away and the sticker snaps upright for the length of the animation. It is also
+behind `@media (hover:hover)`, since a hover does nothing on a touch screen.
+
+### The progress bar fills on scroll, not on load
+
+Frank asked for it to animate "when the page loads". **It animates when it comes
+into view instead**, via `.fundraiser.in` and the existing `[data-reveal]`
+observer, and he was told why: at a 900px viewport the bar sits 632px below the
+fold, so an on-load animation would finish before anyone could see it.
+
+Two details worth keeping:
+
+- **`@keyframes fundraiser-fill` has only a `from`.** The browser uses the
+  element's own underlying value as the implicit final frame, so the bar
+  animates from 0 to the inline `width:75.26%` **without the stylesheet knowing
+  the number**. `75.26` appears nowhere in `styles.css`, and it must not.
+- **It animates `width`, not `transform:scaleX`.** The bar's caps are fully
+  rounded, and scaleX squashes the cap into a flat ellipse for the length of the
+  animation.
+
+The measured end state is 75.09% against the inline 75.26% — a 1.3px rounding
+the bar showed before any animation existed, not a defect of this one.
+
+The site's `prefers-reduced-motion` block carries
+`*,*::before,*::after{animation:none!important}`, so the jiggle and the bar fill
+are dropped for a visitor who asks for less motion with no extra work here, and
+`initReveal()` adds `.in` up front in that case so the bar is simply drawn full.
+
 ## Clickable sponsor logos
 
 Four banners carry them now. Two mechanisms, both laid over ONE flat image, both
