@@ -3870,7 +3870,7 @@ FUNDRAISER_GOAL = 3900
 FUNDRAISER_DONORS_HEAD = "Thank you to those that have contributed!"
 # Frank's order, which is not alphabetical -- left as supplied.
 FUNDRAISER_DONORS = [
- "Mary &amp; Al Movissimo",
+ "Mary &amp; Al Novissimo",
  "Sara Williams",
  "Nino Kutubidze",
  "Brooke Mohr",
