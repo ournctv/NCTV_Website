@@ -1831,22 +1831,30 @@ SPORTS_VIDEOS = {
     , False),
   ],
   "School Yr 26-27": [
+   ("cP9ZSeOR8ns", "Nantucket Whalers Varsity Girls Basketball Spotlight",
+    "NSC host Patrick Scanlon speaks with Angela Paterson as she gets set to coach her sophomore "
+    "season on Nantucket. The Whalers look to clean up their game, taking care of turnovers, and "
+    "gelling better as a team. Look for fresh faces and familiar ones to lead the Whalers to "
+    "success in 2026-27. Take a look at the Girls Basketball Season Spotlight Preview."
+    , False),
    ("LtoH0yIhvtM", "Nantucket Whalers Girls Basketball vs. Falmouth Academy Mariners - December 15, 2026",
     "Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball squad as "
     "they they hit the ground running in this season&rsquo;s home opener with a league matchup "
-    "against the Mariners from across the sound at Falmouth Academy.<br><br>The Whalers are "
-    "looking for revenge after last season&rsquo;s home opener resulted in a 37-28 defeat by the "
-    "Mariners 364 days ago. Nantucket stands at 10-4 vs. Falmouth Academy in the modern history of "
-    "the two programs.<br><br>Nantucket pulled off a buzzer beater 37-36 win on the road at "
-    "Sturgis West to end their 2025-26 regular season at 10-10 and qualify for the MIAA Division 4 "
-    "tournament, where they quickly fell 49-26 to Boston powerhouse "
-    "O&rsquo;Bryant.<br><br>Falmouth Academy finished their season 14-5 to enter the tourney "
-    "ranked #32; they easily won their preliminary round game against Sturgis West before a brutal "
-    "79-17 crushing by #1 seed Frontier Regional, the eventual Div. 4 runner-up in the state title "
-    "game.<br><br>Our live coverage begins at 3:45pm with tipoff set for 4 from from John J. "
-    "O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
+    "against the Mariners from across the sound at Falmouth Academy.<br><br>Nantucket (1-0) are "
+    "already off to a positive start, winning their season opener 43-40 on the road at Nauset last "
+    "Friday; the Mariners (0-0) are on their first road trip of the season after a scrimmage last "
+    "week against the Vineyard.<br><br>The Whalers are looking for revenge after last "
+    "season&rsquo;s home opener resulted in a 37-28 defeat by the Mariners 364 days ago. Nantucket "
+    "stands at 10-4 vs. Falmouth Academy in the modern history of the two "
+    "programs.<br><br>Nantucket pulled off a buzzer beater 37-36 win on the road at Sturgis West "
+    "to end their 2025-26 regular season at 10-10 and qualify for the MIAA Division 4 tournament, "
+    "where they quickly fell 49-26 to Boston powerhouse O&rsquo;Bryant.<br><br>Falmouth Academy "
+    "finished their season 14-5 to enter the tourney ranked #32; they easily won their preliminary "
+    "round game against Sturgis West before a brutal 79-17 crushing by #1 seed Frontier Regional, "
+    "the eventual Div. 4 runner-up in the state title game.<br><br>Our live coverage begins at "
+    "3:45pm with tipoff set for 4 from from John J. O&rsquo;Neill Gymnasium, coming to you live "
+    "both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
+    , False),
   ],
  },
  "Boys Basketball": {
@@ -2456,20 +2464,20 @@ SPORTS_VIDEOS = {
     "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
     "taking on the Raiders from North Quincy in their second visit to the island in the modern "
     "history of the two programs.<br><br>The Whalers have fallen fall since their banner days of "
-    "the 2022-24 seasons, when they penetrated deep into the playoff brackets in three "
-    "consecutive seasons, including a Final Four match against Sandwich and two Elite Eight "
-    "appearances against Stoneham. Nantucket went 1-14 in 2025 and 4-14 last year, though their "
-    "strength of schedule put them in the Division 4 tournament as the #31 seed, where a "
-    "shorthanded squad fell 10-0 to eventual state champion Littleton.<br><br>The final game of "
-    "the regular season for both these teams took place at Nantucket Ice on Feb. 19, where the "
-    "Raiders won 5-2 with a brawl in front of their bench wrapping up the contest. Despite their "
-    "6-12-2 record, North Quincy limped into the MIAA Div. 3 tournament, falling 4-3 to Essex "
-    "North Shore in the Round of 32.<br><br>The Whalers and the Raiders do have a track record "
-    "going back years, though typically via mainland games at the holiday tournament held at "
-    "North Quincy, where the home team won 9-3 on Dec. 26, 2024.<br><br>Our live coverage begins "
-    "at 12:45 with the puck drop set for 1pm from the BOG (Nantucket Ice Community Rink), coming "
-    "to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072.<br><br>[This "
-    "is a fixed copy of the original livestream, which had 831 views.]"
+    "the 2022-24 seasons, when they penetrated deep into the playoff brackets in three consecutive "
+    "seasons, including a Final Four match against Sandwich and two Elite Eight appearances "
+    "against Stoneham. Nantucket went 1-14 in 2025 and 4-14 last year, though their strength of "
+    "schedule put them in the Division 4 tournament as the #31 seed, where a shorthanded squad "
+    "fell 10-0 to eventual state champion Littleton.<br><br>The final game of the regular season "
+    "for both these teams took place at Nantucket Ice on Feb. 19, where the Raiders won 5-2 with a "
+    "brawl in front of their bench wrapping up the contest. Despite their 6-12-2 record, North "
+    "Quincy limped into the MIAA Div. 3 tournament, falling 4-3 to Essex North Shore in the Round "
+    "of 32.<br><br>The Whalers and the Raiders do have a track record going back years, though "
+    "typically via mainland games at the holiday tournament held at North Quincy, where the home "
+    "team won 9-3 on Dec. 26, 2024.<br><br>Our live coverage begins at 12:45 with the puck drop "
+    "set for 1pm from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC "
+    "YouTube channel as well as on NCTV HD Channel 1072.<br><br>[This is a fixed copy of the "
+    "original livestream, which had 856 views.]"
     , False),
   ],
  },
@@ -4019,6 +4027,32 @@ AWARD_PRESS_RELEASE = (
 )
 
 NEWS = [
+ dict(img="news-2026-year-in-review.webp", date="12/16/26",
+      alt="The white NCTV wordmark beside the green circled play button, with the words 2026 "
+          "Year in Review beneath it, on a dark blue field scattered with faint points of light "
+          "that falls away to black. Caption: NCTV&rsquo;s 2026 Year in Review video has just "
+          "dropped!",
+      body='To see what NCTV was up to in 2026, <a '
+           'href="https://youtu.be/042ad0lHPtc" target="_blank" '
+           'rel="noopener">click here</a>. From live broadcasts of sports games with student '
+           'volunteers to a film festival that empowers women to town halls and beyond; 2026 '
+           'was a whirlwind year for us. We are so grateful to serve a community as vibrant, '
+           'talented, and generous as Nantucket. Thank you for a great 2026!'),
+
+ dict(img="news-spotlight-girls-basketball.webp", date="12/15/26",
+      alt="A player in a white Nantucket jersey with navy trim and the number 10 speaks into a "
+          "microphone marked with the green NCTV play button, held from the right by someone in "
+          "a navy and white warm-up jacket. Folded gold bleachers, a pale gym wall and blurred "
+          "teammates in white are behind her. Caption: Watch the new NSC: Spotlight on the "
+          "Girls Basketball team.",
+      body='To watch the new NSC: Spotlight on Girls Basketball, <a '
+           'href="https://www.youtube.com/watch?v=cP9ZSeOR8ns" target="_blank" '
+           'rel="noopener">click here</a>. In this video, NSC host Patrick Scanlon speaks with '
+           'Angela Paterson as she gets set to coach her sophomore season on Nantucket. The '
+           'Whalers look to clean up their game, taking care of turnovers, and gelling better '
+           'as a team. Look for fresh faces and familiar ones to lead the Whalers to success in '
+           '2026-27.'),
+
  dict(img="news-spotlight-boys-hockey.webp", date="12/12/26",
       alt="Four young hockey players in navy and light blue practice jerseys kneel on the ice "
           "with their sticks, facing a coach in a cap and navy jacket who stands by the boards. "
@@ -5239,6 +5273,7 @@ CIVIC_BOARDS = {
    ("PHNa9pkgGfg", "Sep. 17th, 2026 Nantucket Board of Health", 9),
    ("H2eZEov95CM", "Oct. 15th, 2026 Nantucket Board of Health", 10),
    ("VbVDQ1ScJkc", "Nov. 19th, 2026 Nantucket Board of Health", 11),
+   ("56O5qpUCxPE", "Dec. 17th, 2026 Nantucket Board of Health", 12),
   ],
  },
  "Conservation Commission": {
@@ -5616,6 +5651,7 @@ CIVIC_BOARDS = {
    ("90lq9haY6CU", "Nov. 5th, 2026 Nantucket Conservation Commission", 11),
    ("LKwMi8nBWYk", "Nov. 19th, 2026 Nantucket Conservation Commission", 11),
    ("4bmFvRcLFJk", "Dec. 3rd, 2026 Nantucket Conservation Commission", 12),
+   ("hFHPHq8rQ8g", "Dec. 17th, 2026 Nantucket Conservation Commission", 12),
   ],
  },
  "Historic District Commission": {
@@ -6673,6 +6709,7 @@ CIVIC_BOARDS = {
    ("_xJpLawtXI4", "Jul. 13th, 2026 Finance Committee", 7),
    ("FBXq89pdKDE", "Aug. 18th, 2026 Finance Committee", 8),
    ("vOryhJ6nd38", "Sep. 29th, 2026 Finance Committee", 9),
+   ("Yv5WyLdl0N8", "Dec. 10th, 2026 Finance Committee", 12),
   ],
  },
  "Nantucket Planning &amp; Economic Development Commission": {
@@ -7143,6 +7180,7 @@ CIVIC_BOARDS = {
    ("UWKCbpltIDk", "Oct. 19th, 2026 Nantucket Planning Board", 10),
    ("EDVCixMtteg", "Nov. 16th, 2026 Nantucket Planning Board", 11),
    ("hOCx4h4BVxU", "Dec. 14th, 2026 Nantucket Planning Board", 12),
+   ("XieYvwjvVyM", "Dec. 17th, 2026 Nantucket Planning Board", 12),
   ],
  },
  "Select Board": {
@@ -7701,6 +7739,7 @@ CIVIC_BOARDS = {
    ("MM5bXver-p0", "Dec. 7th, 2026 Joint NP&amp;EDC &amp; Nantucket Select Board", 12),
    ("eqWGPcMC_vg", "Dec. 9th, 2026 Nantucket Select Board", 12),
    ("wCiOCugdu4A", "Dec. 14th, 2026 Nantucket Select Board (Licensing &amp; Petitions)", 12),
+   ("T_F_APxJA2g", "Dec. 16th, 2026 Nantucket Select Board", 12),
   ],
  },
  "Zoning Board of Appeals": {
@@ -27030,6 +27069,164 @@ CIVIC_AGENDAS = {
       "2027, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; Thursday, February 4, 2027, at "
       "4:00PM Hybrid</li><li>Planning Board Regular Meeting &ndash; Monday, February 8, 2027, at 4:00PM "
       "Hybrid</li></ol></li><li>Adjournment:</li></ol>",
+ "Yv5WyLdl0N8":
+  "<p>Thursday, December 10, 2026 at 4:00 PM.</p><ol><li>Call to Order</li><li>Approval of "
+  "Agenda</li><li>Approval of October 27, 2026 Meeting Minutes</li><li>Public "
+  "Comment</li><li>Discussion on December 3,2026 Solid Waste and Public Works Facility "
+  "Tour</li><li>Public Hearing on 2027 Annual Town Meeting Citizen Warrant "
+  "Articles</li><li>Discussion of 2027 Annual Town Meeting Citizen Warrant "
+  "Articles</li><li>Committee Reports</li><li>Other Business</li><li>Date of Next Meeting &ndash; "
+  "Tuesday, January 5, 2027 @ 4:00 PM (hybrid)</li><li>Adjournment</li></ol>",
+ "56O5qpUCxPE":
+  "<p>Thursday, December 17, 2026 at 4:00 PM.</p><ol><li>Call to Order</li><li>Establishment of "
+  "Quorum</li><li>Acceptance of Agenda</li><li>Announcements<ol><li>This Board of Health meeting "
+  "is being audio and video recorded.</li></ol></li><li>Update on Public Comment Questions from "
+  "Previous Board of Health Meetings</li><li>Public Comment*</li><li>New "
+  "Business**</li><li>Director&rsquo;s Report***<ol><li>Measles vaccination recommendations for "
+  "travel to areas with measles outbreaks</li><li>AGS ECHO Alpha-Gal Syndrome course for "
+  "healthcare providers</li></ol></li><li>PFAS<ol><li>Announcement of Nantucket Land &amp; Water "
+  "Council&rsquo;s PFAS Well Testing Reimbursement Program</li><li>Environmental Contamination "
+  "Administrator Update</li></ol></li><li>Variance Requests<ol><li>83 Squam Road&mdash;Variance "
+  "request from Board of Health Regulation Chapter 327-2 requiring a soil absorption system to be "
+  "located more than 100 feet from a wetland.</li></ol></li><li>Other Action Items<ol><li>29 "
+  "South Cambridge St- Release of ACO (Administrative Consent Order) Funds</li><li>72 Arkansas "
+  "Ave &ndash; Septic Loan Request for property location in Madaket Harbor "
+  "Watershed</li></ol></li><li>Discussion Items<ol><li>Progress Update: Somerset Sewer Needs Area "
+  "Information Gathering</li><li>New Biobot Analytics Terms &amp; "
+  "Conditions</li></ol></li><li>Date and Time of Next Meeting<ol><li>January 21, 2027, at 4:00 "
+  "pm</li></ol></li><li>Adjournment</li></ol>",
+ "XieYvwjvVyM":
+  "<p>Thursday, December 17, 2026, at 4:00 PM.</p><ol><li>Call to order:</li><li>Approval of the "
+  "agenda:</li><li>Public Comment: for items not listed on the agenda</li><li>Zoning Articles "
+  "Proposed by Citizens for the Nantucket 2026 Annual Town Meeting:<ol><li>Zoning Bylaw "
+  "Amendment: Rear Lot Subdivision (Rayport)&ndash; to amend Section 139-8F &ldquo;Rear Lot "
+  "Subdivision&rdquo; by expanding the purpose; clarifying further subdivision restrictions; "
+  "identifying and applying new terminology &ldquo;Base lot yield&rdquo;; altering the submission "
+  "process for a dimensioned lotting plan; requiring an &ldquo;Attainable Housing&rdquo; "
+  "restriction on any lot crated beyond what could be created through an Approval Required Plan "
+  "without waivers, or an Approval Not Required Plan; and identifying and clarifying monitoring "
+  "and administration of restrictions. *Note: The public hearing will be formally opened for "
+  "procedural purposes only* CONTINUE TO JANUARY 7, 2027</li><li>Zoning Map Amendment: R-10 to CN "
+  "&ndash; 27 Fairgrounds Road (Devine)&ndash; to place property located at 27 Fairgrounds Road "
+  "currently in the Residential-10 (R-10) district into the Commercial Neighborhood (CN) "
+  "district.</li><li>Zoning Bylaw Amendment: Storage Containers (Mahoney) &ndash; to amend "
+  "Section 139-7A &ldquo;Use Chart&rdquo; by changing from &ldquo;N&rdquo; to &ldquo;SP&rdquo; "
+  "for &ldquo;Storage Containers&rdquo; in the Commercial Mid Island (CMI) "
+  "district.</li></ol></li><li>Other Business:<ol><li>Planning Board Special Meeting &ndash; "
+  "Thursday, January 7, 2027, at 4:00PM Hybrid, Trailer</li><li>Planning Board Regular Meeting "
+  "&ndash; Monday, January 11, 2027, at 4:00PM Hybrid, 4FG</li><li>Planning Board Special Meeting "
+  "&ndash; Thursday, January 21, 2027, at 4:00PM Hybrid, Trailer</li><li>Planning Board Special "
+  "Meeting &ndash; Thursday, January 28, 2027, at 4:00PM Hybrid, Trailer</li><li>Planning Board "
+  "Special Meeting &ndash; Thursday, February 4, 2027, at 4:00PM Hybrid, Trailer</li><li>Planning "
+  "Board Regular Meeting &ndash; Monday, February 8, 2027, at 4:00PM Hybrid, "
+  "4FG</li></ol></li><li>Adjournment:</li></ol>",
+ "hFHPHq8rQ8g":
+  "<p>Thursday, December 17, 2026, at 5:00 PM.</p><ol><li>Call To Order</li><li>Acceptance of the "
+  "Agenda</li><li>Announcements<ol><li>The Nantucket Conservation Commission Meeting is being "
+  "audio and Video Recorded.</li></ol></li><li>Update on Public Comment Questions from Prior "
+  "Meetings</li><li>Public Comment</li><li>Public Hearing<ol><li>Notice of Intent- No Waiver "
+  "Required<ol><li>*Three Sea Street Realty Trust- 3, 5, 7 Sea Street (42.4.2-54.2, 52.2 &amp; "
+  "52.3) SE48-4013 (Madden)</li><li>*Zibelli- 8 Long Pond Drive (59-25) SE48-4012 "
+  "(Madden)</li><li>*Colon-Osorio- 189 Eel Point Road (33-22) SE48-4014 "
+  "(Santos)</li></ol></li><li>Notice of Intent- Waiver Required<ol><li>Nantucket Islands Land "
+  "Bank- Falmouth Avenue Relocation (82-30) NAN-144 (Phelps) (cont 02/04)</li><li>Ven Den Born- "
+  "145 Wauwinet Road (11-7) SE48-3990 (Rits)</li></ol></li><li>Amended Orders of Conditions- No "
+  "Waiver Required (none)</li><li>Amended Orders of Conditions- Waiver Required "
+  "(none)</li><li>Public Meeting</li><li>Orders of Conditions/ Amended Orders of Conditions- No "
+  "Waiver Required<ol><li>Three Sea Street Realty Trust- 3, 5, 7 Sea Street (42.4.2-54.2, 52.2 "
+  "&amp; 52.3) SE48-4013 (Madden)</li><li>Zibelli- 8 Long Pond Drive (59-25) SE48-4012 "
+  "(Madden)</li><li>Colon-Osorio- 198 Eel Point Road (33-22) SE48-4014 "
+  "(Santos)</li></ol></li><li>Orders of Conditions/ Amended Orders of Conditions- Waiver "
+  "Required<ol><li>Ven Den Born- 145 Wauwinet Road (11-7) SE48-3990 "
+  "(Rits)</li></ol></li><li>Request for Determination of Applicability- Delineation Only "
+  "(none)</li><li>Request for Determination of Applicability- Work Requested</li><li>Minor "
+  "Modifications<ol><li>Kaschuluk- 27 North Liberty Street (41-453) SE48-3595 "
+  "(Gasbarro)</li><li>Burbage- 47 Quidnet Road (21-143) SE48-3855 (Madden)</li><li>Colon Osorio "
+  "&amp; Margolies- 77 Hummock Pond Road (56-311) SE48-360 (Santos)</li><li>Sayle 99 Washington "
+  "LLC- 103 Washington Street (55.1.4-37) SE48-3826 (Santos)</li><li>Nantucket Islands Land Bank- "
+  "Consue Springs (various) SE48-3799 (Phelps)</li></ol></li><li>Certificate of "
+  "Compliance<ol><li>Wofford- 20 Madequecham Valley Road (89-16) SE48-3810 (Rits)</li><li>The "
+  "Ceylon Elves, LLC- 3 Wyers Way (41-380) SE48-3876 (Gasbarro)</li><li>The Ceylon Elves, LLC- 3B "
+  "Wyers Way (41-380.1) SE48-3877 (Gasbarro)</li><li>Guy T. &amp; Diane M. Maddalone Qualified "
+  "Personal Residence Trust- 14 Western Avenue (87-71) SE48-2937 (Madden)</li><li>Eel Point Road "
+  "Nominee Trust- 189 Eel Point Road (3-20) SE48-3161 (Santos)</li><li>46 Shimmo Pond Road "
+  "Nominee Trust- 46 Shimmo Pond Road (43-77) SE48-3693 (Gasbarro)</li></ol></li><li>Extension "
+  "Requests<ol><li>Buckland- 113 Hummock Pond Road (56-59) SE48-3330 "
+  "(Bracken)</li></ol></li><li>Other Business<ol><li>Approval of Minutes "
+  "12/03/2026</li><li>Monitoring Reports</li><li>Committee Reports- CRAC, CPC, NP &amp; EDC, "
+  "Harbor Plan, etc</li><li>Enforcement Actions/Potential Enforcement Actions - 21R Madaket Road "
+  "- 16 Meadow Lane - Discussion on potential avenue for Baxter Road Geotube Repair and "
+  "Maintenance (cont 01/28)</li><li>Commissioner Comments</li><li>Staff "
+  "Reports</li></ol></li></ol></li></ol>",
+ "T_F_APxJA2g":
+  "<p>Wednesday, December 16, 2026 at 5:30 PM. The County Commissioners and the Select Board are "
+  "posted for the same sitting and share one broadcast; their agendas follow, the county&rsquo;s "
+  "first.</p><p>County Commissioners</p><ol><li>CALL TO ORDER</li><li>ANNOUNCEMENTS<ol><li>The "
+  "County Commission Meeting is Being Audio and Video Recorded.</li></ol></li><li>PUBLIC "
+  "COMMENT*</li><li>NEW BUSINESS**</li><li>APPROVAL OF MINUTES AND WARRANTS<ol><li>Approval of "
+  "Minutes of November 18, 2026 at 5:30 PM.</li><li>Approval of Payroll and Treasury Warrants for "
+  "December, 2026.</li></ol></li><li>PUBLIC HEARINGS<ol><li>Public Hearing to Consider the Taking "
+  "of Permanent Easements and Layout of Egan Lane as a Public Way as Shown on Plan Entitled "
+  "&ldquo;Easement Acquisition Plan of Land in Nantucket, MA, Egan Lane,&rdquo; Dated June 19, "
+  "2025, Prepared by Nantucket Engineering &amp; Survey, PC, and Filed with the Town Clerk on "
+  "March 19, 2026, and Plan Entitled &ldquo;Layout Plan of Egan Lane a/k/a Common Driveway "
+  "Easements in Nantucket, MA,&rdquo; Dated July 15, 2026, Prepared by Nantucket Engineering "
+  "&amp; Survey, PC, and Filed with the Town Clerk on August 12, 2026, Pursuant to MGL Chapters "
+  "79 and 82, as Amended and Article 1 of Nantucket County Charter.</li></ol></li><li>OFFICIAL "
+  "BUSINESS<ol><li>Request for Acceptance of Voluntary Easements for Somerset Needs Area Sewer "
+  "Extension &amp; Roadway Improvement Project for Purposes of Multi-Use Path Construction as "
+  "Shown on Plan of Land Entitled &ldquo;Exhibit to Multi-Use Path Easement &amp; Temporary "
+  "Construction Easement in Nantucket, MA,&rdquo; Dated December 3, 2026 and Prepared by "
+  "Nantucket Engineering &amp; Survey, PC:<ol><li>Permanent and Temporary Easements over 29 "
+  "Somerset Lane;</li><li>Permanent and Temporary Easements over 31 Somerset "
+  "Lane;</li><li>Permanent and Temporary Easements over 33 Somerset Lane;</li><li>Permanent and "
+  "Temporary Easements over 35 Somerset Lane;</li><li>Permanent and Temporary Easements over 37 "
+  "Somerset Lane.</li></ol></li><li>Request for Acceptance of Voluntary Easements for Newtown "
+  "Road Reconstruction Project for Purposes of Multi-Use Path Construction and Pedestrian "
+  "Right-of-Way as Shown on Plan of Land Entitled &ldquo;Exhibit A Bike Path &amp; Roadway "
+  "Improvement Easements, Newtown Road Improvement Project #16 &amp; #18 Newtown Road in "
+  "Nantucket, Massachusetts,&rdquo; Dated November 19, 2026 and Prepared by Nantucket Surveyors "
+  "LLC:<ol><li>Permanent Easement PE-1 and Temporary Easement TE-1 over 16 Newtown "
+  "Road;</li><li>Permanent Easement PE-2 and Temporary Easement TE-2 over 18 Newtown "
+  "Road.</li></ol></li><li>Request for Approval and Execution of Assent to Petition for "
+  "Withdrawal of Land Shown as Lots 9 and 10 on Land Court Plan No. 10932-D, also Known as 21 "
+  "Sherburne Turnpike (Assessor&rsquo;s Map 30, Parcel 173) and Shady Lane (Assessor&rsquo;s Map "
+  "30, Parcel 173.2), from Massachusetts Land Court Registration System Pursuant o MGL c. 185 "
+  "§52.</li><li>Request for Approval and Execution of Assent to Petition for Withdrawal of Land "
+  "Shown as Lot 15 on Land Court Plan No. 8755-F, also Known as 28 Easy Street (Assessor&rsquo;s "
+  "Map 42.4.2, Parcel 67), from Massachusetts Land Court Registration System Pursuant to MGL C. "
+  "185 § 52.</li><li>Clay Street Development LLC: Request for Acceptance of Deed and Grant of "
+  "Access Easement Agreement for Clay Street.</li></ol></li><li>COMMISSIONERS "
+  "REPORTS/COMMENTS</li><li>ADJOURNMENT</li></ol><p>Select Board</p><ol><li>CALL TO "
+  "ORDER</li><li>SELECT BOARD ACCEPTANCE OF AGENDA</li><li>ANNOUNCEMENTS<ol><li>The Select Board "
+  "Meeting is Being Audio and Video Recorded.</li><li>Town Adds 17 Units to Subsidized Housing "
+  "Inventory List. The Executive Office of Housing and Livable Communities (EOHLC) has Approved "
+  "the Addition of 17 Units to Town&rsquo;s Subsidized Housing Inventory (SHI). With These "
+  "New Units, he Town&rsquo;s SHI Now Stands at 8.55%, a Step Closer to Our Goal of "
+  "10%.</li><li>Verizon Postpones Disconnection of ISDN PRI and Engineered Centrex Business Phone "
+  "Services in Massachusetts. Verizon has Postponed the Previously Scheduled October 28, 2026 "
+  "Disconnection of Integrated Services Digital Network Primary Rate Interface (ISDN PRI) and "
+  "Engineered Centrex Services in Massachusetts. Services will Continue Until Further Notice. "
+  "Verizon Will Give 90 Days&rsquo; Advance Notice Before Any Future Disconnection "
+  "Date.</li><li>Information Session on Redesigned Department of Public Works Facility and "
+  "Nantucket Hunting Association Shooting and Archery Range. Monday, January 4, 2027 at 5:00 PM "
+  "at PSF Community Room, 4 Fairgrounds Road and Remote Participation via Zoom "
+  "Webinar.</li><li>Winter Holiday. No Select Board Meetings on Wednesday, December 23, 2026 and "
+  "Wednesday, December 30, 2026; Town Offices Closed on Friday, December 25, 2026 and Friday, "
+  "January 1, 2027. Next Select Board Meeting on Wednesday, January 6, 2027.</li><li>Select Board "
+  "Announcements/Comments.</li></ol></li><li>UPDATE ON PUBLIC COMMENT QUESTIONS FROM PRIOR SELECT "
+  "BOARD MEETINGS</li><li>PUBLIC COMMENT*</li><li>NEW BUSINESS**</li><li>APPROVAL OF MINUTES, "
+  "WARRANTS AND PENDING CONTRACTS<ol><li>Approval of Minutes of December 7, 2026 at 5:00 PM; "
+  "December 9, 2026 at 5:30 PM.</li><li>Approval of Treasury Warrants for December 16, "
+  "2026.</li><li>Approval of Pending Contracts for December 16, 2026 - as Set Forth on the "
+  "Spreadsheet Identified as Exhibit 1, Which Exhibit is Incorporated Herein by "
+  "Reference.</li></ol></li><li>REAL ESTATE<ol><li>Request for Acceptance of Quitclaim Deed for "
+  "Portion of 1 Hatch Circle Shown as Lot 233 on Land Court Plan No. 28933-19 for Public Way, "
+  "Drainage and Municipal Purposes, Pursuant to Vote on Article 104 of 2020 Annual Town "
+  "Meeting.</li></ol></li><li>TOWN MANAGER&rsquo;S REPORT<ol><li>FY 2028 General Fund Budget "
+  "Presentation.</li><li>Overview of Debt Service and Projections.</li><li>Continued Review of "
+  "Town-sponsored 2027 Annual Town Meeting Warrant Articles.</li></ol></li><li>SELECT BOARD "
+  "REPORTS/COMMENT<ol><li>Committee Reports.</li></ol></li><li>ADJOURNMENT</li></ol>",
 }
 
 
@@ -33620,8 +33817,31 @@ CIVIC_DESCRIPTIONS = {
   "add deciduous and evergreen planting, with the shingles left to weather silver, and the debate "
   "turns on the eave line, the roof pitch and how far the massing should be broken up on a small "
   "lot.",
- "GHAYPksUyH4":
-  "Video description coming soon.",
+ "GHAYPksUyH4": HDC_SUMMARY_PREFIX + (
+  "a private club campus at 60, 62 and 64 Old South Road, the renovation and re-siting of a "
+  "house at 57 Hulbert Avenue, and an addition to a 1795 building at 15 North Water Street. Old "
+  "South Road took by far the longest, a little over an hour. Fourteen applications held from "
+  "the December 1 agenda at the applicant&rsquo;s request return alongside ten new ones, between "
+  "them covering a club house, wellness and racquet pavilions, a spa, retail and a greenhouse, "
+  "model dorms and cottages, a horse barn, a gate house, tennis and padel courts and putting "
+  "greens. The presentation is led by the landscape: the existing entrance off Old South Road is "
+  "unchanged, the trees and an existing shop along the road stay, and the club&rsquo;s own "
+  "entrance sits well back from it. Antique curbing marks the entry aprons, the internal roads "
+  "are gravel with some reinforced grass parking, and the hardscape is a dark Caledonian "
+  "granite. On one building a commissioner registers that the chimney design is atypical, while "
+  "allowing that it stands some two hundred feet back behind successive buildings. Hulbert "
+  "Avenue followed, about forty minutes. The house would move further back from the harbor, a "
+  "clay tennis court would go, a guest house garage would be built, and a historic determination "
+  "is sought so that the low floor level need not be raised to current flood requirements. "
+  "Commissioners press on the south elevation, Hulbert Avenue being a thoroughfare for "
+  "sightseers: the addition on the right is asked to pick up the main gable&rsquo;s detailing, "
+  "the shutters are questioned, and the dormers above the former garage are asked to be pulled "
+  "back toward the main mass so the roofline is not broken close to the gable. An abutter asks "
+  "that the house&rsquo;s telescoping effect be kept. North Water Street, a building of 1795 "
+  "substantially restored two years ago, is heard as an addition and a hardscape application "
+  "together. The meeting also corrects an administrative error on the scope of work at 95 "
+  "Hummock Pond Road, from a garage demolition revision to a new garage, and reaffirms its "
+  "earlier vote."),
  "mlcHlcQwMEM":
   "Exhibit 1 carries a three-year extension for the ride-hail operator at an unchanged $1.25 per "
   "pickup, a terminal user agreement for a public charter whose aircraft is too large for the "
@@ -33701,9 +33921,95 @@ CIVIC_DESCRIPTIONS = {
   "minutes are approved, nobody speaks in public comment, and the next regular meeting is set for "
   "January 14th.",
    "wCiOCugdu4A":
-      "Video description coming soon.",
+    "A short licensing and petitions sitting, held entirely by remote participation, with three "
+    "members present at the start and a fourth joining during the public hearings.<br><br>The "
+    "board first renews the annual business licensing categories &mdash; common victualler, local "
+    "entertainment, rental car agencies, motor vehicle sales, mobile food units, automatic "
+    "amusement devices and local flower and produce vendors &mdash; as a consent item. Staff "
+    "explain that renewal only opens the process: each licensee must still complete its own "
+    "category&rsquo;s state and local requirements before a license is issued. One member "
+    "discloses holding such a license and votes, the board being reduced to three. It then renews "
+    "roughly 56 annual liquor licenses of about 110 on the island, the seasonal half being "
+    "renewed each March. Two are not renewed and will expire on December 31: one licensee has "
+    "surrendered its license, and another failed to renew by the statutory November 30 deadline "
+    "after a change of manager and beneficial interest left unresolved for two and a half years. "
+    "That business must stop serving and remove its alcohol by midnight on the 31st and reapply "
+    "as a new license, which could reach the January meeting if it files by Christmas. The "
+    "seasonal population is set at 45,000.<br><br>Six public hearings follow, each closed and "
+    "decided unanimously. Three restaurants move from an annual to a seasonal all-alcoholic "
+    "license &mdash; The Club Car at 1 Main Street, Or, The Whale at 38 Main Street and "
+    "Billie&rsquo;s on Broad at 20 Broad Street &mdash; each with the finding that the premises "
+    "is not detrimental to the spiritual activities of a church. Bloom Bar &amp; Cafe at 9 South "
+    "Water Street moves the other way, from seasonal to annual, having opened this year and "
+    "wanting to trade through the off season; staff set out the rule that a licensee closed right "
+    "through from January 1 to April 1 pays the seasonal fee for a first year and is returned to "
+    "a seasonal license if the closure becomes habitual. Nantucket Fairgrounds at 27 Fairgrounds "
+    "Road is allowed to add counter service for baked goods and coffee to its licensed premises. "
+    "The two National Grid conduit petitions on Hummock Pond Road and Somerset Lane, continued "
+    "five times since March, are closed with no action: the company has still produced no updated "
+    "plans and needs further survey work on the proposed equipment relocation.",
    "hOCx4h4BVxU":
-      "Video description coming soon.",
+    "The board approves minutes for November 16, April 30 and January 5, 2026, then works through "
+    "a long consent run: five plans requiring no approval, five secondary dwelling applications "
+    "&mdash; one of them withdrawn without prejudice &mdash; a follow-up on a condition at 17 "
+    "North Water Street, endorsement of the Marylin Lane subdivision plans, and a performance "
+    "surety for the required improvements at 60, 62 and 64 Sankaty Road. The chair recuses from "
+    "the 21 Fairgrounds Road application, both as a plan and at its hearing, and hands the gavel "
+    "over for it. Of the public hearings, one is withdrawn without prejudice and four are "
+    "continued to January 11, 2027.<br><br>Two related applications on Rugged Road and "
+    "Fairgrounds Road are taken together. The applicant&rsquo;s representative is not present at "
+    "first, so the item is held and returned to later, and the board decides it needs two motions "
+    "rather than the single vote it had been discussed as. Much of the conversation is about how "
+    "an apartment on an otherwise residential lot is treated as a commercial use, and whether the "
+    "home-occupation rules are where the bylaw will have to change next.<br><br>The longest "
+    "hearing is on 3, 5 and 7 Sea Street, where a single special permit is sought to ratify the "
+    "existing lodging house at 5 and 7 &mdash; a pre-existing non-conforming use predating the "
+    "rule that now allows a lodging house by special permit within a quarter mile of the downtown "
+    "district &mdash; and to add a new lodging house on the rear lot at 3, the three to be run as "
+    "one integrated commercial development. Abutters object to a full waiver of the parking "
+    "requirement, describing blocked driveways, worsening traffic and police with no time to "
+    "respond, and ask the board to restrict summer construction. The board notes that the June 15 "
+    "to September 15 window often imposed in such decisions is a condition rather than a bylaw, "
+    "and so can be set at another date, and that the island has perhaps three or four hundred "
+    "fewer hotel rooms downtown than it had thirty years ago. The hearing is continued to January "
+    "11.<br><br>Staff close with the schedule. The first public hearing on citizen warrant "
+    "articles is set for Thursday, December 17, covering two articles, with the rest continued to "
+    "January 7, when most of the board&rsquo;s own sponsored articles will be heard; the "
+    "remaining special meeting dates are to be held as placeholders until it is clear how much "
+    "that meeting gets through.",
+ "Yv5WyLdl0N8":
+  "A public hearing on the ten citizen warrant articles filed for the 2027 Annual Town Meeting. "
+  "The chair sets the format: each petitioner introduces an article in three to five minutes, the "
+  "committee asks clarifying questions, the public may ask questions, and no deliberations or "
+  "votes are taken &mdash; those come in January.<br><br>Six of the ten are presented. One would "
+  "ask the Legislature for a town council and town manager form of government; its petitioner "
+  "argues the study committee&rsquo;s report and the proposed charters should be reproduced in "
+  "the warrant so that voters can read them before voting. One seeks open access to town "
+  "financial data, asking the town&rsquo;s accounting software vendor to build program-activity "
+  "reporting and the town manager to supply an itemized quote. Three concern the Somerset sewer: "
+  "one would make connections optional, with a hookup required when a septic system fails or a "
+  "property changes hands; one addresses the pumps required of connecting properties; and one "
+  "would reallocate Somerset sewer funding, its petitioner offering the roughly $16 million cost "
+  "of dredging Miacomet Pond as an alternative use and acknowledging that the article is also a "
+  "way to slow the sewer line down. The sixth is a home rule petition concerning the Nantucket "
+  "Planning &amp; Economic Development Commission; a member asks the petitioner to return in "
+  "January with a succinct statement of the problem and the remedy rather than a page reference "
+  "to a report.<br><br>Four petitioners are absent and their articles are not taken up. Counsel "
+  "notes that zoning articles require a two-thirds vote and must first be referred to the "
+  "Planning Board for hearing and report, which has not yet happened, so one of them will not be "
+  "discussed until the board has weighed in. Written comments on any article may be emailed to "
+  "the committee&rsquo;s financial analyst. The committee also thanks staff for the December 3 "
+  "tour of the solid waste and public works facility, and hears that the Contract Review "
+  "Committee has concluded its deliberations and allocated the funding available to it. The next "
+  "meeting is set for Tuesday, January 5, 2027.",
+ "T_F_APxJA2g":
+  "Video description coming soon.",
+ "hFHPHq8rQ8g":
+  "Video description coming soon.",
+ "XieYvwjvVyM":
+  "Video description coming soon.",
+ "56O5qpUCxPE":
+  "Video description coming soon.",
 }
 
 
@@ -66124,7 +66430,36 @@ NPS_COMMITTEE = {
   "set for assignments.",
   None, None, AGENDA_2026_12_01),
  ("F0BcAXq3nYg", "Dec. 15th, 2026 School Committee",
-  "Video description coming soon.",
+  "A mobile vision clinic update takes the longest, about twenty minutes. State screening is "
+  "mandated every year in grades 1 through 5 and once each in middle and high school, and since "
+  "2024 sixty-five students at the high school and the Cyrus Peirce Middle School have failed a "
+  "routine screening, with eighty-seven more at the intermediate and elementary schools &mdash; "
+  "over a hundred students against a single optometrist on the island. A $35,000 gift within a "
+  "larger grant paid for a visiting clinic: of about seventy-five students initially identified, "
+  "sixty were accommodated, fifty-five were seen, and fifty-one were given free pairs of glasses. "
+  "Two providers traded off, a new group came down about every twenty minutes and each "
+  "comprehensive exam ran twenty to thirty minutes, covering pressure, color vision and binocular "
+  "vision. The qualifying factor was a failed district screening. Myopia is the condition most "
+  "often found, and the advice given for slowing it is two hours a day outdoors, a break every "
+  "twenty minutes, less screen time and more distance from a device. A Seal of Biliteracy update "
+  "runs about ten minutes and gives the program&rsquo;s whole history: eight students tested in "
+  "its first year, 2023-24, five earning the seal, in Russian, Portuguese and Spanish; forty-six "
+  "tested the next year and thirty-seven earned it; and in 2025-26, across Bulgarian, Spanish, "
+  "Polish, Russian, Thai, Portuguese, Ukrainian and French, thirty-nine tested and thirty-one "
+  "earned it. Three criteria have to be met, and the state has since raised the English language "
+  "arts MCAS threshold above the partially meets score of 472 and narrowed the window in which a "
+  "student may test. This year&rsquo;s languages so far are Spanish, Bulgarian, French, "
+  "Portuguese and Lithuanian, together with one newly recognized language for which tests are "
+  "only now being written, and which several committee members welcome as long overlooked. The "
+  "superintendent&rsquo;s update opens the meeting with the state superintendents&rsquo; "
+  "association academic excellence award, given to one student in the top five percent of the "
+  "senior class, and a run of holiday events. The annual report draws a suggestion that each "
+  "year&rsquo;s edition carry a short paragraph of that year&rsquo;s notable moments. Votes "
+  "follow on a $5,000 Island Farm Foundation donation to the Nantucket Community School for "
+  "ACKVenture Camp scholarships, the November 17th minutes, and transfers and invoices. The "
+  "student representative is absent, the policy sub-committee holds its proposed changes for a "
+  "later meeting, and the January 5th meeting becomes a workshop for the superintendent&rsquo;s "
+  "presentation of evidence, with the final evaluation on January 19th.",
   None, None, AGENDA_2026_12_15),
  ],
 }

@@ -761,10 +761,13 @@ Three things follow, and `sports-spotlight-undated` enforces all three:
 
 - **It is a rule about a kind of video, not about two ids.** The test is the
   word *Spotlight* in the title, so a third one needs no edit to `verify.py`.
-  **There are three now** -- Cross Country, Varsity Golf and, since
-  2026-12-12, Varsity Boys Ice Hockey. Frank confirmed on 2026-11-21 that the
-  first two were the only ones, so that line held for three weeks; the third
-  needed no edit to `verify.py`, which is the predicate working as designed.
+  **There are four now** -- Cross Country, Varsity Golf, Varsity Boys Ice
+  Hockey since 2026-12-12 and Varsity Girls Basketball since 2026-12-16. Frank
+  confirmed on 2026-11-21 that the first two were the only ones, so that line
+  held for three weeks; neither the third nor the fourth needed an edit to
+  `verify.py`, which is the predicate working as designed. The count also sets
+  the Sports title-sweep's steady state, which is why that figure moves on its
+  own.
   The three `Nantucket by Design: Spotlight on ...` talks on
   `partner-nha.html` are an unrelated NHA series and are not on this page,
   which is why the bare word is specific enough -- but it is also why the
@@ -2360,7 +2363,7 @@ governs every sitting of its meeting. A copy per card put the 2025 warrant
 into the page twice at half a megabyte each. Nothing is fetched, so it works
 offline, and nothing reaches the search index, which reads
 `.watch-episode__desc` only. The three warrants and three summaries add
-about 0.8 MB to `videos-civic.html`, which is 5.3 MB now.
+about 0.8 MB to `videos-civic.html`, which is 5.4 MB now.
 
 The overlay **moves** the document into itself and hands it back on close, so
 the page holds one copy and an in-page search never finds a sentence twice.
