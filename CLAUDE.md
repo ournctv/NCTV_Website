@@ -1368,9 +1368,16 @@ positioned in the artwork's own pixels so the overlay rescales with the picture:
 | where | helper | shape |
 |---|---|---|
 | Shorts Fest top banner | `disc_sponsor_links()` | centre + radius |
-| New Moon Fest top banner | `disc_sponsor_links()` | centre + radius |
 | Nantucket Life sponsor banner | `disc_sponsor_links()` | centre + radius |
-| The two 2026 sponsor flyers | `box_sponsor_links()` | rectangle |
+| The 2026 Shorts Fest sponsor flyer | `box_sponsor_links()` | rectangle |
+
+**Two of these came off on 2026-12-15** -- the New Moon Fest top banner and the
+New Moon 2026 sponsor flyer -- when that page's sponsor section was rebuilt as
+the tiered wall described under "The 2026 sponsor wall" below. Their helpers,
+their hotspot tables and their artwork are all still in place and uncalled, so
+the count here moves without anything being deleted. The paragraphs below
+describing both still hold for the Shorts Fest pair and for the measuring
+discipline; they are the record of how the New Moon ones were built.
 
 A disc hotspot is a **square** box in artwork pixels, because that is what makes
 `border-radius:50%` trace a circle instead of an ellipse. `verify.py` asserts
@@ -1805,10 +1812,11 @@ Frank supplies genre and runtime.
 
 ### The sponsor banners and flyers
 
-Both festival pages carry one, straight under the page's intro and the full
-width of the column: `assets/2026-top-sponsors.webp` on New Moon,
-`assets/shorts-top-sponsors.webp` on Shorts Fest, added 2026-10-30 at Frank's
-request and modelled on the New Moon one. They render identically -- 1072 x
+**Shorts Fest carries one**, straight under the page's intro and the full width
+of the column: `assets/shorts-top-sponsors.webp`, added 2026-10-30 at Frank's
+request and modelled on the New Moon one. **New Moon's came off on 2026-12-15**
+for the tiered wall; `assets/2026-top-sponsors.webp` is still in `assets/` and
+`nmf_sponsor_links()` still defined, so it is one line to put back. They render identically -- 1072 x
 241 at a 1440px window -- because both sit in a `.sponsor-map` inside a
 `.wrap` and their sections take `padding-top:12px` under an intro whose bottom
 padding is 14px. **That 12/14 pair is the placement**; change one page's and
@@ -1874,10 +1882,11 @@ lander. The Arts Council's URL was already on its own partner page; the Boys
 These are top-tier banners, so they load **eagerly**. Only the second sports
 banner, at the foot of its page, passes `lazy=True`.
 
-**Each festival page also closes with a 2026 Sponsors flyer**, under an
-eyebrow and a one-line `<h2>`: `assets/2026-nmf-sponsor-flyer.webp` on New
-Moon, `assets/2026-shorts-sponsor-flyer.webp` on Shorts Fest, added
-2026-10-30. A flyer's logos are rectangles rather than discs, so they go
+**The Shorts Fest page closes with a 2026 Sponsors flyer**, under an eyebrow
+and a one-line `<h2>`: `assets/2026-shorts-sponsor-flyer.webp`, added
+2026-10-30. The New Moon page closed with `assets/2026-nmf-sponsor-flyer.webp`
+the same way until 2026-12-15, and that file and `nmf_flyer_links()` are both
+still here. A flyer's logos are rectangles rather than discs, so they go
 through `box_sponsor_links(art, links)` and take `.sponsor-map__box`.
 
 **Measure a flyer's boxes, do not eyeball them** -- the Shorts one holds ten
@@ -1917,6 +1926,218 @@ Frank's request on 2026-10-30. It had been 58+37. The Encore Screenings
 graphic is capped at 960px and centred in the 1072px column, asked for in the
 same breath; `.encore-img-link` carries the auto margin, the image inside it
 is `width:100%`.
+
+## The 2026 sponsor wall — New Moon Fest
+
+Frank rebuilt this section on 2026-12-15. Everything that stood in it came out
+-- the six-disc top-sponsor banner, the "With Gratitude to the Sponsors Who
+Power this Movement" subtitle and the additional-support slideshow -- leaving
+the **2026 Sponsors** title over two subsections: **Business Sponsors**, six
+tiers of logo cards, and **Individual Donors**, five tiers of names.
+`nmf_sponsors2026_section()` draws the whole thing.
+
+**Nothing was deleted to do it.** `nmf_sponsor_links()`, `nmf_flyer_links()` and
+`nmf_aux_sponsors()` are all still defined and simply no longer called, the way
+the `*_intro_section()` functions are kept; so is `assets/2026-top-sponsors.webp`,
+which the banner needs, and the 29 slideshow assets. Putting any of them back is
+one line in that function.
+
+**The 35 URLs are not new.** Every one is lifted from `NMF_FLYER_LINKS`, where
+each was probed and read one by one -- same sponsors, same sites -- so none was
+re-confirmed here and none should be re-typed. Frank's 35 names matched that
+list exactly, one for one.
+
+**The logos are Frank's own files**, from `~/My Drive/Website/NMF/Sponsor
+Logos`. He attached 36 over two messages; every attachment was matched back to
+that folder by downscaled-pixel distance (0.00-0.17 against a next-best of 12 or
+more), so the assets are encoded from the folder first-generation rather than
+from the attachments. Copies are in `image-originals/nmf-sponsor-logos/`.
+
+### Two measured things decide how a logo is dressed
+
+Neither was eyeballed, and the measurements are why the wall reads evenly.
+
+**Shape.** The card is a circle when the logo's **trimmed** bounding box is
+within 1.4:1 of square, a rounded rectangle otherwise -- 12 circles and 23
+rectangles. Trimmed, because several sit on a much larger transparent canvas
+(Optimize HR is 3847x923 inside its file) and the untrimmed ratio describes the
+canvas, not the mark. A rectangle's width is `min(max(ratio,1.5),2.6)`, so a
+wide lockup gets a wider card instead of shrinking to fit a fixed one, and the
+bound stops Sheltair's 9.83:1 from taking the whole row.
+
+**How big the logo is drawn inside a circle.** Not the inscribed **square**,
+which is only correct at 1:1 and shrinks every other logo for no reason. It is
+the largest box of that logo's own ratio that fits the circle --
+`lh = 1/sqrt(1+ratio^2)`, `lw = ratio*lh` -- so Harborside's portrait lockup is
+drawn 0.789 of the card tall where the square rule gave it 0.68.
+
+**Five logos are discs themselves**, and Frank asked for their own border to
+meet the card's -- a circle inscribed in a circle needs no inset. **Four of them
+are drawn flush at `lw = lh = 1`**: Siasconset Casino, the Inquirer and Mirror,
+White Elephant and Nantucket Looms, each measuring a solid ring of ink around
+0.99 of its bounding box. **Probe at a single radius and you will miss Nantucket
+Looms**, whose ring is thin enough that 0.95 falls inside it. Cisco Brewers is
+the fifth and is **not** flush: its boundary is a ring of *letters* rather than a
+drawn rule, so it measures only 42%, and Frank asked for it to come in slightly.
+It sits at .94, which also takes its letter tips back inside the card -- at 1
+they reached 1.011 of the radius.
+
+**Harborside Advisors is in Frank's six and cannot be flush.** It is a ring with
+the mast breaking out of the top and the wordmark sitting *below* the ring.
+Scale it until the ring meets the card and the wordmark leaves the white
+entirely, so it gets the inscribed-rectangle rule instead.
+
+**Card colour.** Three logos are white ink on transparency and would disappear
+on a white card. They were found by flood-filling the near-white pixels inwards
+from the border: white the fill **reaches** is exposed ink, white it cannot
+reach is enclosed by coloured ink and is safe. That distinction is the whole
+test, and a plain "how white is this logo" count gets it wrong in **both**
+directions -- the Inquirer seal, the White Elephant roundel and Pixel Perfect
+are 27-73% near-white and need nothing. `NMF_SPONSOR_CARD_BG` holds the three,
+keyed by slug so the main table stays one shape for all 35. Copper Rose and ACK
+Gift Bags take their colour from Frank's own "Logos_no trans" exports; Donna
+Elle has no such export, so `#2A4463` is a choice.
+
+**A dark card cannot also contrast with the page**, whose sky is `#02162A` --
+`#2A4463` is 1.83:1 against it. That is why every card carries a ring and a
+shadow: on the 32 white cards they are decoration, on these three they are what
+makes the card an object rather than a hole. **Do not take the ring off.**
+
+### Everything scales from three numbers per tier
+
+`.spon-tier--X` sets `--spon-h` (card height), `--spon-title` (the tier name)
+and `font-size`; the Original Legacy badge is `.68em` of the last. So
+"progressively smaller as you move from NEW Moon to Wolf Moon" is **six lines
+and nothing else**.
+
+**Measure the ladder by card AREA, not by height.** The heights alone ran
+220/190/165/140/120/104 and looked perfectly graded written down, while the page
+put the largest cards in Half Moon -- 41,810px² mean against Full Moon's 21,382.
+Full Moon happens to hold three circles, and a circle covers π/4 of its box
+where a rectangle covers 1.5 to 2.6 **times** its height, so Half Moon's widest
+card was 364px against Full Moon's 165. Frank saw it. The heights are now solved
+so the mean area descends -- measured at the 1440px maximum, **38.0k, 28.4k,
+21.4k, 12.4k, 8.0k, 6.7k** -- so **change a height and re-run that arithmetic**
+rather than eyeballing the column. Those are circle area at `π/4·H²` and
+rectangle at `(.75H)²·factor`; recomputing them is six lines of Python and is
+how the two stale figures in the `styles.css` comment were caught on 2026-12-16.
+
+**A rectangle is shorter than the circles beside it.** Frank: *"25% smaller than
+the radius of the circles ... in their same tiers"*, read as 25% off the
+circles' size -- `.75` of `--spon-h`. Taken strictly as the **radius** it would
+be `.375`, and that was built and measured first: it puts Sheltair's wordmark at
+seven pixels tall and leaves a 100px circle towering over 37px rectangles. It
+was raised with him rather than shipped, and it is one number here if he wants
+it after all. Only Half, Crescent and Wolf have rectangles -- the top three
+tiers are all circles, so the rule is a no-op above Half Moon.
+
+**The centring margin is deliberately on both sides.** Half the shortfall above
+and half below makes the rectangle's own centre line meet the circles', and
+makes its card reserve exactly `--spon-h` of column whatever its height is, so
+every Original Legacy caption in a row still sits on one line. A single top
+margin, or `align-items:center` on the row, would centre the cards and stagger
+the captions.
+
+**The whole section is centred.** It was left-justified for part of 2026-12-15
+at Frank's request and he reversed it the same day, so **do not "restore" the
+left alignment** from a note in a backup. `.spon-item`'s `align-items:center` is
+also what answers his other request that day -- a logo narrower than its own
+"Original Legacy" caption sits centred on that text -- so the card needs no
+margin of its own. `--spon-h`'s clamp reaches its maximum at 1440px, the width
+the assets were encoded for: every logo is exactly 2x there and denser below it,
+never thinner.
+
+### The donor side
+
+`NMF_DONOR_GROUPS` is a list of `(heading, [(amount, [names])])`. There is **one
+heading over all five tiers** -- it was two until Frank asked for "Star
+Contributors" to be removed, and that heading had carried "Up to $499" alone.
+The structure is still a list of **groups** rather than a flat list of tiers,
+because the renderer counts the type ladder across groups and a second heading
+may come back.
+
+Two things that are easy to undo:
+
+- **"Suellen Ward and John Copenhaver" is ONE entry, not two.** The renderer
+  joins a tier's names with commas, so a couple given as a couple has to stay a
+  single string or the page lists them separately.
+- **`rank` counts every rung, rendered or not.** An empty tier renders nothing
+  at all rather than a heading over empty space, and still consumes its rung so
+  the sizes below it do not shift up.
+
+**Both notes are Frank's wording**, with only the typography normalised -- he
+opened each with a closing curly quote and the site's quotes are entities. They
+are italicised in CSS and **not** wrapped in `<em>`, which would give a screen
+reader vocal stress for a whole paragraph; same reason book titles on the Book
+Festival page are `<cite>`.
+
+**The eyebrow is an `<h2>`**, not the usual `<span>`, so the two subsection
+names can be `<h3>` and the tier names `<h4>` without skipping a level. That
+puts it on `.section__head h2` -- the *subtitle* rule -- so `.nmf-sponsors2026`
+joins the `margin-top:0` list beside `.nmf-team` and `.nmf-women`, which are
+there for exactly this reason.
+
+## Featured Videos, and the "Watch Now" collapsible
+
+`NMF_FEATURED` holds thirteen videos and `nmf_featured_videos_section()` draws
+them, below the photo gallery and above the sponsor wall. The cards are
+`nl_episode()` -- the Nantucket Life shape, a thumbnail with the title, the
+description and a "Click Here to Watch" link out -- rather than embedded
+players, so they match the rest of the site's video listings.
+
+**Every title and description here is Frank's own copy, not YouTube's, so do not
+refresh this list from the channel as a batch.** Most of the card titles are the
+site's own wording and deliberately do not match the channel's: "NMF 2025
+Highlight Reel" is "This is NEW Moon Fest - Nantucket Empowering Women (2025)"
+there, "New Moon Wild Woman" is "Wild Woman - ...", "Safe Place Spanish" is "A
+Safe Place PSA (ESPANOL)", and the two Taylon poems are "CAVE WOMAN by Taylon
+The Poet" and "ROE V. WADE by Taylon The Poet". **Expect all of those as title
+mismatches in any sweep**, the way the Sports Spotlights are. Every id was
+resolved against the channel before it went in.
+
+**Two cards were replaced, not edited**, on 2026-12-15, and the distinction
+matters because the two cases are different:
+
+- *Show Us What You Got* was `CWHZPs2DYXA` and is now `iwlZkhcj7EY` -- the
+  **same film posted twice** on the channel, found by its identical 183-second
+  runtime and thumbnails one bit of a 256-bit dHash apart.
+- *More than Cookies* was `8H5-0YZWyN8` and is now `OvL5PWLz_TA`, which is a
+  genuinely **different** video (thumbnails 111 bits apart) carrying the old
+  card's description, which Frank re-sent for it.
+
+Neither retired id is used anywhere else on the site.
+
+**The Safe Place card is bilingual, Spanish first**, and the two halves are one
+paragraph split by the `<br><br>` the multi-block descriptions already use. The
+Spanish carries `lang="es"` so a screen reader switches voice for it -- the
+whole point of the card is that it reaches Spanish speakers, and an English
+synthesiser reading it aloud would defeat that. Accented letters go in
+**literally** here, as they do in the film panels; it is the *punctuation* that
+is written as entities on this site.
+
+### Why the collapsible needed no new code
+
+Frank asked on 2026-12-15 for the section to sit behind the subtitle **"Watch
+Now"**. It is a `<details class="pastsel__year dl-group nmf-sub">` -- the exact
+shape the other six New Moon sections use -- so it reads like its neighbours and
+needed no new CSS and no new JavaScript.
+
+**Two things come free with those exact classes, and both break if a bare
+`<details>` is used instead:**
+
+- **`dl-group` is what `site.js` listens on** to re-run `clampDescriptions()`
+  when the section opens. A description has no measurable height inside a closed
+  `<details>`, so without it no card here would ever get its "Click to See More".
+- **`nmf-sub` drops the top and bottom borders** the pastsel rows carry and
+  aligns the summary marker.
+
+**The eyebrow is an `<h2>`** for the same reason the sponsor wall's is: every
+card title in the section is an `<h3>`. That puts `.nmf-featured` on the
+`margin-top:0` list too.
+
+The thumbnails keep `loading="lazy"`, which now means they are not fetched at
+all until the reader opens the section -- thirteen fewer requests on a page
+load, and correct either way.
 
 ## Notable Nantucket Women — New Moon Fest
 

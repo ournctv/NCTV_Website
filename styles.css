@@ -3233,8 +3233,17 @@ body[data-page="events-new-moon-fest.html"] .awards-img{
    and a circle covers pi/4 of its box where a rectangle card covers 1.5 to
    2.6 TIMES its height. So Half Moon's widest card was 364px against Full
    Moon's 165. Frank saw it on 2026-12-15. The heights below are solved so
-   the mean area descends: 38.0k, 28.4k, 21.4k, 21.3k, 12.7k, 11.7k. Change
-   a height and re-run that arithmetic rather than eyeballing the column. */
+   the mean area descends, measured at the 1440px maximum: 38.0k, 28.4k,
+   21.4k, 12.4k, 8.0k, 6.7k. Change a height and re-run that arithmetic
+   rather than eyeballing the column -- circle area is pi/4*H^2 and a
+   rectangle's is (.75H)^2*factor.
+   The last three of those figures read 21.3k / 12.7k / 11.7k here until
+   2026-12-16, left behind when Frank asked for Half Moon "much smaller" and
+   Crescent smaller again; the heights moved and the printed numbers did
+   not. The CLAIM was never wrong -- the series still descends, and by a
+   wider margin than it claimed -- which is exactly why nothing caught it.
+   The 41,810 figure above is older still: it predates the .75 rectangle
+   rule, which is the state the inversion was seen in. */
 .spon-tier--new     {--spon-h:clamp(150px,15.3vw,220px);--spon-title:clamp(1.78rem,2.53vw,2.28rem);font-size:clamp(1.22rem,1.48vw,1.36rem)}
 .spon-tier--blue    {--spon-h:clamp(134px,13.2vw,190px);--spon-title:clamp(1.64rem,2.33vw,2.10rem);font-size:clamp(1.16rem,1.39vw,1.28rem)}
 .spon-tier--full    {--spon-h:clamp(118px,11.5vw,165px);--spon-title:clamp(1.52rem,2.16vw,1.94rem);font-size:clamp(1.10rem,1.31vw,1.21rem)}

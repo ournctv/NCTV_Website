@@ -3153,6 +3153,8 @@ SPORT_HIGHLIGHTS = {
  "9DAa0KY-Oi8": "CpfnR7UPCSg",    # Abington Green Wave, Mar. 6, 2023
  "KOzcu1XNaJk": "Dg3cQS3o969",    # North Quincy Raiders, Dec. 12, 2026 -- a "Player to
                                  # Watch" feature, not a game reel; Frank 2026-12-12
+ # Girls Basketball
+ "LtoH0yIhvtM": "DhBh-ZWIsy6",    # Falmouth Academy Mariners, Dec. 15, 2026
  # Girls Lacrosse
  "MouZYCesPl8": "DKfQp0CuXpX",    # Wahconah Warriors, Jun. 2, 2025
  "9SL_8jd7ozw": "DWr0x0JCGre",    # Monomoy Sharks, Apr. 1, 2026
@@ -48553,6 +48555,9 @@ AUCTION_PARTNERS_2026 = [
     ("Wheat",
      "Casual luxury apparel for women and men",
      "https://www.thewheatcollection.com/"),
+    ("White Elephant",
+     "A waterfront hotel on the edge of Nantucket Harbor",
+     "https://www.whiteelephantnantucket.com/"),
     ("Winnetu Oceanside Resort",
      "Oceanside resort in Edgartown on Martha&rsquo;s Vineyard",
      "https://www.winnetu.com/"),
@@ -48788,7 +48793,7 @@ AUCTION_PARTNERS_2025 = [
     ("The Westmoor Club",
      "Private island club: sports, dining, and family programs",
      "https://thewestmoorclub.com/"),
-    ("White Elephant Hotel",
+    ("White Elephant",
      "A waterfront hotel on the edge of Nantucket Harbor",
      "https://www.whiteelephantnantucket.com/"),
     ("Young&rsquo;s Bicycle Shop",
@@ -48826,13 +48831,67 @@ AUCTION_NOTE = (
 # business name, since "Info at ..." would not.
 LINK_PREPOSITION = {"Shop": "at", "Info": "about", "Contact": ""}
 
+def auction_the_order(partners):
+    """File a leading "The" under the next word, without touching anything else.
+
+    The site's convention is label_key()'s -- "The Cranberry Bogs" under C,
+    Frank 2026-10-25 -- and the two auction years had drifted apart: 2025 filed
+    "The Chanticleer" under C while 2026 grouped every "The ..." together under
+    T. Frank asked on 2026-12-17 for the two to agree.
+
+    Only the "The ..." entries move. Every other entry keeps the order it is
+    written in, deliberate hand-filings included: "Nantucket Bookworks" sits
+    under B and "Laurie Richards Pixel Perfect" under P. A blanket sort would
+    undo both, and would also put "Donata Vita" ahead of "D&Ocirc;EN", since
+    casefolding leaves the circumflex sorting after a plain o.
+
+    **Position against the list's sorted spine, not against its neighbours.**
+    Those hand-filings are precisely the entries that break the list's own
+    order, so either naive scan is thrown by one: taking the first entry that
+    sorts after the newcomer stops early at "Nantucket Bookworks", and taking
+    the last that sorts at or before it runs on to "Laurie Richards Pixel
+    Perfect" and drops "The Lynx" into the P region. So the spine -- the
+    longest run of entries that is in label_key order, outliers excluded -- is
+    what the newcomer is measured against, and it lands before the first spine
+    entry that sorts after it.
+    """
+    out = [p for p in partners if not p[0].lower().startswith("the ")]
+    keys = [label_key(p[0]) for p in out]
+    # Longest non-decreasing subsequence of keys: the list's own sorted spine.
+    best = [1] * len(keys)
+    prev = [-1] * len(keys)
+    for i in range(len(keys)):
+        for j in range(i):
+            if keys[j] <= keys[i] and best[j] + 1 > best[i]:
+                best[i], prev[i] = best[j] + 1, j
+    spine = []
+    if keys:
+        i = max(range(len(keys)), key=lambda n: best[n])
+        while i != -1:
+            spine.append(i)
+            i = prev[i]
+        spine.reverse()
+    for partner in partners:
+        if not partner[0].lower().startswith("the "):
+            continue
+        key = label_key(partner[0])
+        at = len(out)
+        for i in spine:
+            if keys[i] > key:
+                at = i
+                break
+        out.insert(at, partner)
+        keys.insert(at, key)
+        spine = [i + 1 if i >= at else i for i in spine]
+    return out
+
 def auction_partner_rows(partners):
     """One row per partner: name, what they sell, and a link out to them.
 
     A partner may carry a fourth field to override the "Shop" link text, for
     one whose page is somewhere to read about them rather than to buy."""
     rows = []
-    for partner in partners:
+    for partner in auction_the_order(partners):
         name, what, url = partner[:3]
         label = partner[3] if len(partner) > 3 else "Shop"
         if not url:
