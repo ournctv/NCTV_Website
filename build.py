@@ -19,7 +19,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "476"
+ASSET_VER = "477"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -2098,6 +2098,13 @@ SPORTS_VIDEOS = {
     , False),
   ],
   "School Yr 26-27": [
+   ("DluZiiTRZJw", "Nantucket Whalers Varsity Boys Basketball Spotlight",
+    "NSC host Patrick Scanlon speaks with Willis Ferreira, entering year 34 coaching basketball at "
+    "Nantucket High School. The Nantucket Whalers Varsity Boys Basketball gets ready for a season "
+    "that saw a lot of offseason change. In fact, during Ferreira&rsquo;s tenure, he hasn&rsquo;t "
+    "seen this much turnover entering a season &mdash; ever. Take a look at the Boys Basketball "
+    "Season Spotlight Preview."
+    , False),
    ("LVuEY91AhWQ", "Nantucket Whalers Boys Basketball vs. Dennis-Yarmouth Dolphins - December 18, 2026",
     "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball squad as they play "
     "their 2026-27 home opener against the Dolphins from over on the Lower Cape.<br><br>Nantucket "
@@ -2479,6 +2486,20 @@ SPORTS_VIDEOS = {
     "YouTube channel as well as on NCTV HD Channel 1072.<br><br>[This is a fixed copy of the "
     "original livestream, which had 856 views.]"
     , False),
+   ("_0JIGKhLBms", "Nantucket Whalers Boys Ice Hockey AT Foxborough Warriors - December 19, 2026",
+    "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
+    "hitting the road for the first time this season as they travel to Norfolk County to take on "
+    "the Warriors from Foxborough.<br><br>The Whalers (0-1) are looking to bounce back from their "
+    "home opener against Quincy/North Quincy, where they were shut out 5-0 despite over 30 saves "
+    "by freshman goalie Titus Southammavong in his varsity debut.<br><br>Likewise, the Warriors "
+    "(0-2) are looking for their first win this young season after falling to Assabet Valley and "
+    "Oliver Ames, who both scored six goals against Foxborough.<br><br>Both of these teams are "
+    "coming off of four-win seasons in 2025-26, though Nantucket had the upper hand in their "
+    "single contest, with the Whalers carrying the day 7-5 in Foxborough back on Jan. "
+    "24.<br><br>Our live coverage begins at 2:15 with the puck drop set for 2:30pm at Rink 1 of "
+    "Foxboro Sports Center, coming to you live both on the NSC YouTube channel as well as on NCTV "
+    "HD Channel 1072."
+    , True),
   ],
  },
  "Girls Lacrosse": {
@@ -4029,6 +4050,37 @@ AWARD_PRESS_RELEASE = (
 )
 
 NEWS = [
+ dict(img="news-hockey-foxborough.webp", date="12/18/26",
+      alt="The Nantucket Sports Connection logo above the word Presents, over the empty ice of a "
+          "floodlit arena, with the Nantucket Whalers W and the Foxborough Warriors helmet either "
+          "side of a hockey puck marked VS. Caption: Off-island coverage! Boys hockey vs. the "
+          "Foxborough Warriors. Live at 2:15 on 12/19",
+      body='The LIVE hockey coverage starts at 2:15pm on Saturday 12/19. To watch, <a '
+           'href="https://youtube.com/live/_0JIGKhLBms" target="_blank" rel="noopener">click '
+           'here</a>. The Nantucket Sports Connection is proud to present this off-island '
+           'coverage of the Whalers Varsity Boys Ice Hockey team as they hit the road for the '
+           'first time this season and travel to Norfolk County to take on the Warriors from '
+           'Foxborough.'),
+
+ dict(img="news-colby-lucas-returns.webp", date="12/17/26",
+      alt="A man in a cap and over-ear headphones smiles beside a young man with curly red hair "
+          "in a navy Nantucket Whalers sweatshirt, holding a microphone marked with the green "
+          "NCTV play button, in front of a pale NCTV banner reading TV 8. Caption: NHS alumnus "
+          "Colby Lucas returns to Nantucket Sports Connection on 12/18",
+      body='The Nantucket Sports Connection is proud to once more hand the mic to Whalers alumnus '
+           'Colby Lucas to provide commentary on the 12/18 boys basketball broadcast @ 4:45pm. To '
+           'watch, <a href="https://youtube.com/live/LVuEY91AhWQ" target="_blank" '
+           'rel="noopener">click here</a>. Colby is back from his first term at the Newhouse '
+           'School of Public Communications at Syracuse University where he is pursuing a degree '
+           'in sports broadcasting. After running play-by-play as well as color commentary and '
+           'sideline interviews for nearly three years as a Nantucket High School student with '
+           'the NSC, Colby will anchor NCTV&rsquo;s coverage of the Whalers Boys Basketball team '
+           'in their home opener for the 2026-27 winter season as they welcome the Dolphins from '
+           'Dennis-Yarmouth High School. This will also be a special moment as Lucas also played '
+           'on the team under Head Coach Willis Ferreira. The Whalers made a playoff run in his '
+           'senior year, defeating Oakmont to open the tournament, before an overtime thriller in '
+           'Swampscott ended their season.'),
+
  dict(img="news-2026-year-in-review.webp", date="12/16/26",
       alt="The white NCTV wordmark beside the green circled play button, with the words 2026 "
           "Year in Review beneath it, on a dark blue field scattered with faint points of light "

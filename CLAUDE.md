@@ -761,11 +761,12 @@ Three things follow, and `sports-spotlight-undated` enforces all three:
 
 - **It is a rule about a kind of video, not about two ids.** The test is the
   word *Spotlight* in the title, so a third one needs no edit to `verify.py`.
-  **There are four now** -- Cross Country, Varsity Golf, Varsity Boys Ice
-  Hockey since 2026-12-12 and Varsity Girls Basketball since 2026-12-16. Frank
-  confirmed on 2026-11-21 that the first two were the only ones, so that line
-  held for three weeks; neither the third nor the fourth needed an edit to
-  `verify.py`, which is the predicate working as designed. The count also sets
+  **There are five now** -- Cross Country, Varsity Golf, Varsity Boys Ice
+  Hockey since 2026-12-12, Varsity Girls Basketball since 2026-12-16 and
+  Varsity Boys Basketball since 2026-12-17. Frank confirmed on 2026-11-21 that
+  the first two were the only ones, so that line held for three weeks; not one
+  of the three that followed needed an edit to `verify.py`, which is the
+  predicate working as designed. The count also sets
   the Sports title-sweep's steady state, which is why that figure moves on its
   own.
   The three `Nantucket by Design: Spotlight on ...` talks on
