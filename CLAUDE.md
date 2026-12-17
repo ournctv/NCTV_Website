@@ -627,36 +627,38 @@ playlist URL, `sport_buttons()` unpacks it as `url`, and it is never emitted
 anywhere. Cross Country and Golf carry `""` because no playlist exists for
 them. Don't go hunting for one, and don't assume a missing URL is a bug.
 
-**Each per-team season list is read in two parts: the game archive first,
-newest-first, then the games still to come, oldest-first.** Frank set this
-scheme on 2026-12-07. The archive leads with the game just played; the schedule
-leads with the next game up. His own worked example: once Dec. 21st has been
-played, Boys Basketball 26-27 reads
+**Every list reads newest at the top, oldest at the bottom** --
+`SPORTS_VIDEOS[sport]["School Yr NN-NN"]`, one year panel per sport, the same
+rule the Civic and School pages use. Frank, 2026-12-17: *"Each video list on the
+Sports Connection page should be ordered from newest (top) to oldest (bottom).
+The only exceptions are the spotlights which should always appear at the top."*
 
-    Dec 21 · Dec 18 · Dec 28 · Jan 6 · Jan 12 · Jan 22 · Jan 29 · Feb 7 · Feb 12
+**A game still to come is dated by its scheduled date and sorts with
+everything else**, so the next fixture sits above the game last played. The
+order lives in the data here, unlike the Civic page, where the renderer
+reverses it.
 
-**This scheme is these lists only** -- `SPORTS_VIDEOS[sport]["School Yr NN-NN"]`,
-one year panel per sport. The Civic and School pages stay newest-first
-throughout.
+**This replaced a two-part scheme, and the replacement was deliberate.** From
+2026-12-07 a season read as the archive newest-first and *then* the games still
+to come oldest-first, so a scheduled game sat below the game just played and
+Frank's worked example ran `Dec 21 · Dec 18 · Dec 28 · Jan 6 · ...`. He saw
+the December 19th hockey game sitting under the December 12th one and asked for
+plain newest-first. He was shown first what that does to his own example --
+the same season now reads `Feb 12 · Feb 7 · ... · Dec 21 · Dec 18`, the
+furthest-away game leading -- and chose it anyway. **Do not restore the old
+scheme from a stale comment or an older backup**; this is his third position on
+the question and a return to his 2026-11-05 one.
 
-The two ends of a season need no special case, which is why this is one rule
-and not two. A season **not yet started** is all schedule and reads purely
-forward; that is what he asked for the same day, reversing his 2026-11-05
-answer, which had deliberately put the furthest-away game at the top of an
-all-upcoming season. A **finished** season has an empty schedule and reads
-purely newest-first, like every other list on the site.
-
-**So a card moves when its game airs.** Flipping a card's `upcoming` flag is
-not enough on its own -- the card must also move to the top of the archive,
-above the game played before it. The order lives in the data here, unlike the
-Civic page.
+**So healing a card is now only flipping `upcoming` to `False`.** The card does
+not move, because its date never changed. Under the old scheme it had to be
+lifted into the archive as well, and that second half no longer exists.
 
 The date comes in five forms -- `September 14, 2026`, `Nov. 7 2024` with no
 comma, `12/28/2021`, `12/22/22`, and one Girls Soccer card reading
 `27 de septiembre de 2025` -- so read the title, not the shape you expect.
-`verify.py`'s `sports-dates-ordered` checks both parts and the split between
-them from the built page, keyed on `SPORT_UPCOMING` rather than on a list of
-season names, so next winter needs no edit.
+`verify.py`'s `sports-dates-ordered` reads the built page and names both cards
+when two are the wrong way round. `card_order()` lost its `forward_marker`
+branch the same day, so one function now serves all three pages.
 
 **A card whose title has no date is dated by `SPORT_CARD_DATES`.** 27 of them
 exist -- the 22-23 Basketball, Hockey and Lacrosse runs, where the title is
@@ -1166,13 +1168,13 @@ Three things about it that are easy to undo by accident:
 - **The cards are stacked in one grid cell** (`grid-area:1/1`), not hidden one
   at a time. That is what makes the box as tall as the longest card, so the
   page below it does not jump every seven seconds. Swap it for `display:none`
-  and the whole page starts hopping. The cost is paid the other way: on the
-  five shorter cards there is empty space between the text and the arrows,
+  and the whole page starts hopping. The cost is paid the other way: on every
+  card but the longest there is empty space between the text and the arrows,
   most noticeable at phone width, where the longest card runs five lines and
   the rest run three. That is the trade, and the still page is worth it.
 - **A card that is not showing is `visibility:hidden`, not just transparent.**
-  Opacity alone would leave six cards' worth of links in the tab order and in
-  a screen reader, five of them invisible.
+  Opacity alone would leave every card's links in the tab order and in a
+  screen reader, all but the current one invisible.
 - **The middle column of the stage is `minmax(0,520px)`, not `auto`.** An
   auto column asks the image for its max-content width, gets the file's
   1080px, takes the whole row, and leaves the two small cards at zero width.

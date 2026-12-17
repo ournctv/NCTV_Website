@@ -774,28 +774,26 @@ def card_dates(name):
     return card_dates._c[name]
 
 
-def card_order(page, fallback=None, table_name=None, undated_ok=None,
-               forward_marker=None):
-    """Every list on one page in its own direction, by the date in each title.
+def card_order(page, fallback=None, table_name=None, undated_ok=None):
+    """Every list on one page newest-first, by the date in each title.
 
-    Newest-first is the default and the rule on the Civic and School pages.
-    `forward_marker` is the one exception, and it applies only to the Sports
-    page's per-team season lists. Given a string, each panel is read in TWO
-    parts, which is the scheme Frank set out on 2026-12-07:
+    ONE rule for all three pages -- Civic, School and Sports. A game still to
+    come is dated by its scheduled date like any other card, so it sorts above
+    the games already played rather than into a second section.
 
-        the game archive first, NEWEST-first -- the game just played at the top
-        then the games still to come, OLDEST-first -- the next one up first
+    This replaced a two-part scheme on 2026-12-17. From 2026-12-07 the Sports
+    page alone read its per-team lists as the archive newest-first and then
+    the games still to come oldest-first, so a scheduled game sat BELOW the
+    game last played; Frank saw the Dec. 19th hockey game under the Dec. 12th
+    one and asked for plain newest-first throughout, with the Spotlights the
+    only exception. He was shown what it does to his own 2026-12-07 worked
+    example -- Dec 21, Dec 18, Dec 28, Jan 6 ... becomes Feb 12 first and
+    Dec 18 last -- and chose it anyway, which is the third position he has
+    taken on this question and a return to his 2026-11-05 one.
 
-    A card is "still to come" when its article carries the marker
-    (SPORT_UPCOMING). So after Dec. 21st the Boys Basketball 26-27 list reads
-    Dec 21, Dec 18, then Dec 28, Jan 6 and on -- his own worked example.
-
-    The two degenerate cases need no special handling and are why this is one
-    rule rather than two. A season not yet started is all "to come" and reads
-    purely forward, which is what he asked for the same day, reversing his
-    2026-11-05 answer that an all-upcoming season should lead with the
-    furthest-away game. A finished season has an empty second part and reads
-    purely newest-first, like every other list on the site.
+    So `upcoming` no longer affects position at all. Flipping the flag when a
+    game airs is now the whole of healing a card: nothing has to move, which
+    is what the old scheme made necessary.
 
     A "list" is one innermost panel -- one year on the Sports page, one
     quarter of one year on the Civic page. Checking the page as a whole would
@@ -819,8 +817,9 @@ def card_order(page, fallback=None, table_name=None, undated_ok=None,
     said on 2026-11-21 must carry no date finer than a school year. Such a
     card is skipped instead of failed. It is deliberately a predicate on the
     title and not a list of ids: the rule is about a kind of video, so a
-    third Spotlight needs no edit here. Skipping is only safe while each one
-    sits alone in its panel, which `sports-spotlight-undated` is what checks.
+    third Spotlight needs no edit here. Skipping is safe because every
+    Spotlight sits at the HEAD of its panel, which `sports-spotlight-undated`
+    is what checks -- a card that is first cannot be out of order.
 
     Equal dates pass. Two meetings on one day is ordinary -- the Select Board
     met twice on Jul. 17th 2024 -- and nothing in the page decides which of
@@ -837,14 +836,13 @@ def card_order(page, fallback=None, table_name=None, undated_ok=None,
         t = re.search(r'<h3 class="watch-episode__title">(.*?)</h3>', m.group(0), re.S)
         v = re.search(r'(?:v=|youtu\.be/|embed/)([A-Za-z0-9_-]{11})', m.group(0))
         buckets[(inner[0], inner[2])].append(
-            (t.group(1) if t else "(no title)", v.group(1) if v else None,
-             bool(forward_marker) and forward_marker in m.group(0)))
+            (t.group(1) if t else "(no title)", v.group(1) if v else None))
     if not buckets:
         return ["%s: no panelled card lists found -- has the markup changed?" % page]
     bad, dateless = [], []
     for (start, label), cards in sorted(buckets.items()):
         dated = []
-        for title, vid, _up in cards:
+        for title, vid in cards:
             d = title_date(title)
             if d is None and fallback is not None:
                 d = fallback.get(vid)
@@ -858,35 +856,14 @@ def card_order(page, fallback=None, table_name=None, undated_ok=None,
                         % (page, label, title[:60], table_name))
                     continue
             if d:
-                dated.append((title, d, _up))
-        def misordered(seq, newest_first, why):
-            for i in range(1, len(seq)):
-                if (seq[i][1] > seq[i - 1][1]) if newest_first \
-                        else (seq[i][1] < seq[i - 1][1]):
-                    bad.append("%s, panel %s: %r sits below %r -- %s"
-                               % (page, label, seq[i][0][:60],
-                                  seq[i - 1][0][:60], why))
-
-        if forward_marker is None:
-            misordered(dated, True, "the list is newest-first by the date in "
-                                    "the title")
-            continue
-        # Sports: the archive, newest-first, then the games still to come,
-        # oldest-first. An aired game below one still to come breaks the split
-        # itself, so say that rather than complaining about a date order.
-        first_up = next((i for i, c in enumerate(dated) if c[2]), len(dated))
-        for title, _d, up in dated[first_up:]:
-            if not up:
-                bad.append("%s, panel %s: %r is a game that has aired but "
-                           "sits below a game still to come -- the archive "
-                           "comes first, then the schedule"
-                           % (page, label, title[:60]))
-        misordered(dated[:first_up], True,
-                   "the game archive is newest-first, the game just played at "
-                   "the top")
-        misordered([c for c in dated[first_up:] if c[2]], False,
-                   "the games still to come are oldest-first, the next one up "
-                   "first")
+                dated.append((title, d))
+        for i in range(1, len(dated)):
+            if dated[i][1] > dated[i - 1][1]:
+                bad.append("%s, panel %s: %r sits below %r -- the list is "
+                           "newest-first by the date in the title, a game "
+                           "still to come included"
+                           % (page, label, dated[i][0][:60],
+                              dated[i - 1][0][:60]))
     return dateless + bad
 
 
@@ -924,22 +901,24 @@ def _():
     return card_order("videos-school.html")
 
 
-@check("sports-dates-ordered", "each Sports season reads game archive newest-first, then games still to come oldest-first")
+@check("sports-dates-ordered", "every Sports season list is newest-first by its titles' dates")
 def _():
     # Here the order really is in the data, so this check and a glance at
-    # SPORTS_VIDEOS agree.
+    # SPORTS_VIDEOS agree. On the Civic and School pages the renderer does the
+    # reversing and only the built page can be trusted; here a card is where
+    # the literal puts it.
     #
-    # Frank set the scheme for these per-team lists on 2026-12-07: the game
-    # archive first, newest-first, then the games still to come, oldest-first.
-    # His worked example -- after Dec. 21st, Boys Basketball reads Dec 21,
-    # Dec 18, then Dec 28 -- is the test case in card_order's docstring.
+    # Frank, 2026-12-17: "Each video list on the Sports Connection page should
+    # be ordered from newest (top) to oldest (bottom). The only exceptions are
+    # the spotlights which should always appear at the top." So a game still
+    # to come sorts by its scheduled date like anything else, and this is now
+    # the same rule the other two pages use -- see card_order, which lost its
+    # two-part branch the same day.
     #
-    # The same day he reversed his 2026-11-05 answer, which had put the
-    # furthest-away game at the top of an all-upcoming season. Both of today's
-    # panels fall out of the one rule: a season not yet started is all
-    # schedule and reads forward, a finished season is all archive and reads
-    # newest-first. So nothing here names a season or a sport, and next winter
-    # needs no edit.
+    # That REPLACED his 2026-12-07 scheme, under which the schedule ran
+    # oldest-first below the archive. Do not restore it from an older comment:
+    # it was reversed knowingly, with his own worked example put in front of
+    # him first.
     #
     # The fallback table makes this total: 27 cards carry no date in the
     # title, and passing SPORT_CARD_DATES both places them and fails on any
@@ -950,8 +929,7 @@ def _():
     # sports-spotlight-undated below.
     return card_order("videos-sports-connection.html",
                       card_dates("SPORT_CARD_DATES"), "SPORT_CARD_DATES",
-                      undated_ok=is_spotlight,
-                      forward_marker=sport_upcoming_text())
+                      undated_ok=is_spotlight)
 
 
 def is_spotlight(title):

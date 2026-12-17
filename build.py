@@ -2105,6 +2105,16 @@ SPORTS_VIDEOS = {
     "seen this much turnover entering a season &mdash; ever. Take a look at the Boys Basketball "
     "Season Spotlight Preview."
     , False),
+   ("dn2KRkGhbaI", "Nantucket Whalers Boys Basketball vs. Cape Cod Academy Seahawks - December 21, 2026",
+    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball team as they play "
+    "some winter vacation hoops against the Seahawks from across the sound.<br><br>Nantucket "
+    "easily handled Cape Cod Academy 70-50 on Jan. 8, continuing a seven-game win streak. CCA last "
+    "won on island 67-65 on Feb. 8, 2022, while the Whalers enjoy a 12-4 advantage over the last "
+    "decade.<br><br>The Seahawks entered the Div. 5 tournament as the #31 seed last year, edging "
+    "out Calvary Chapel in the preliminary round before falling to Hopedale 59-50 in the Round of "
+    "32.<br><br>Live coverage begins at 3:45 pm with the tipoff scheduled for 4:00 from John J. "
+    "O&rsquo;Neill Gymnasium."
+    , True),
    ("LVuEY91AhWQ", "Nantucket Whalers Boys Basketball vs. Dennis-Yarmouth Dolphins - December 18, 2026",
     "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball squad as they play "
     "their 2026-27 home opener against the Dolphins from over on the Lower Cape.<br><br>Nantucket "
@@ -2118,16 +2128,6 @@ SPORTS_VIDEOS = {
     "respectively.<br><br>Our live coverage begins at 4:45pm with tipoff set for 5 from from John "
     "J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
     "NCTV HD Channel 1072."
-    , True),
-   ("dn2KRkGhbaI", "Nantucket Whalers Boys Basketball vs. Cape Cod Academy Seahawks - December 21, 2026",
-    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball team as they play "
-    "some winter vacation hoops against the Seahawks from across the sound.<br><br>Nantucket "
-    "easily handled Cape Cod Academy 70-50 on Jan. 8, continuing a seven-game win streak. CCA last "
-    "won on island 67-65 on Feb. 8, 2022, while the Whalers enjoy a 12-4 advantage over the last "
-    "decade.<br><br>The Seahawks entered the Div. 5 tournament as the #31 seed last year, edging "
-    "out Calvary Chapel in the preliminary round before falling to Hopedale 59-50 in the Round of "
-    "32.<br><br>Live coverage begins at 3:45 pm with the tipoff scheduled for 4:00 from John J. "
-    "O&rsquo;Neill Gymnasium."
     , True),
   ],
  },
@@ -2467,6 +2467,20 @@ SPORTS_VIDEOS = {
     "Whalers Varsity Ice Hockey squad, about the opportunities and challenges facing the team as "
     "they get their 2026-27 season underway."
     , False),
+   ("_0JIGKhLBms", "Nantucket Whalers Boys Ice Hockey AT Foxborough Warriors - December 19, 2026",
+    "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
+    "hitting the road for the first time this season as they travel to Norfolk County to take on "
+    "the Warriors from Foxborough.<br><br>The Whalers (0-1) are looking to bounce back from their "
+    "home opener against Quincy/North Quincy, where they were shut out 5-0 despite over 30 saves "
+    "by freshman goalie Titus Southammavong in his varsity debut.<br><br>Likewise, the Warriors "
+    "(0-2) are looking for their first win this young season after falling to Assabet Valley and "
+    "Oliver Ames, who both scored six goals against Foxborough.<br><br>Both of these teams are "
+    "coming off of four-win seasons in 2025-26, though Nantucket had the upper hand in their "
+    "single contest, with the Whalers carrying the day 7-5 in Foxborough back on Jan. "
+    "24.<br><br>Our live coverage begins at 2:15 with the puck drop set for 2:30pm at Rink 1 of "
+    "Foxboro Sports Center, coming to you live both on the NSC YouTube channel as well as on NCTV "
+    "HD Channel 1072."
+    , True),
    ("KOzcu1XNaJk", "Nantucket Whalers Boys Ice Hockey vs. North Quincy Raiders - December 12, 2026",
     "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
     "taking on the Raiders from North Quincy in their second visit to the island in the modern "
@@ -2486,20 +2500,6 @@ SPORTS_VIDEOS = {
     "YouTube channel as well as on NCTV HD Channel 1072.<br><br>[This is a fixed copy of the "
     "original livestream, which had 856 views.]"
     , False),
-   ("_0JIGKhLBms", "Nantucket Whalers Boys Ice Hockey AT Foxborough Warriors - December 19, 2026",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
-    "hitting the road for the first time this season as they travel to Norfolk County to take on "
-    "the Warriors from Foxborough.<br><br>The Whalers (0-1) are looking to bounce back from their "
-    "home opener against Quincy/North Quincy, where they were shut out 5-0 despite over 30 saves "
-    "by freshman goalie Titus Southammavong in his varsity debut.<br><br>Likewise, the Warriors "
-    "(0-2) are looking for their first win this young season after falling to Assabet Valley and "
-    "Oliver Ames, who both scored six goals against Foxborough.<br><br>Both of these teams are "
-    "coming off of four-win seasons in 2025-26, though Nantucket had the upper hand in their "
-    "single contest, with the Whalers carrying the day 7-5 in Foxborough back on Jan. "
-    "24.<br><br>Our live coverage begins at 2:15 with the puck drop set for 2:30pm at Rink 1 of "
-    "Foxboro Sports Center, coming to you live both on the NSC YouTube channel as well as on NCTV "
-    "HD Channel 1072."
-    , True),
   ],
  },
  "Girls Lacrosse": {
@@ -4055,7 +4055,7 @@ NEWS = [
           "floodlit arena, with the Nantucket Whalers W and the Foxborough Warriors helmet either "
           "side of a hockey puck marked VS. Caption: Off-island coverage! Boys hockey vs. the "
           "Foxborough Warriors. Live at 2:15 on 12/19",
-      body='The LIVE hockey coverage starts at 2:15pm on Saturday 12/19. To watch, <a '
+      body='This LIVE hockey coverage starts at 2:15pm on Saturday 12/19. To watch, <a '
            'href="https://youtube.com/live/_0JIGKhLBms" target="_blank" rel="noopener">click '
            'here</a>. The Nantucket Sports Connection is proud to present this off-island '
            'coverage of the Whalers Varsity Boys Ice Hockey team as they hit the road for the '
