@@ -19,7 +19,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "476"
+ASSET_VER = "477"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -2098,6 +2098,23 @@ SPORTS_VIDEOS = {
     , False),
   ],
   "School Yr 26-27": [
+   ("DluZiiTRZJw", "Nantucket Whalers Varsity Boys Basketball Spotlight",
+    "NSC host Patrick Scanlon speaks with Willis Ferreira, entering year 34 coaching basketball at "
+    "Nantucket High School. The Nantucket Whalers Varsity Boys Basketball gets ready for a season "
+    "that saw a lot of offseason change. In fact, during Ferreira&rsquo;s tenure, he hasn&rsquo;t "
+    "seen this much turnover entering a season &mdash; ever. Take a look at the Boys Basketball "
+    "Season Spotlight Preview."
+    , False),
+   ("dn2KRkGhbaI", "Nantucket Whalers Boys Basketball vs. Cape Cod Academy Seahawks - December 21, 2026",
+    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball team as they play "
+    "some winter vacation hoops against the Seahawks from across the sound.<br><br>Nantucket "
+    "easily handled Cape Cod Academy 70-50 on Jan. 8, continuing a seven-game win streak. CCA last "
+    "won on island 67-65 on Feb. 8, 2022, while the Whalers enjoy a 12-4 advantage over the last "
+    "decade.<br><br>The Seahawks entered the Div. 5 tournament as the #31 seed last year, edging "
+    "out Calvary Chapel in the preliminary round before falling to Hopedale 59-50 in the Round of "
+    "32.<br><br>Live coverage begins at 3:45 pm with the tipoff scheduled for 4:00 from John J. "
+    "O&rsquo;Neill Gymnasium."
+    , True),
    ("LVuEY91AhWQ", "Nantucket Whalers Boys Basketball vs. Dennis-Yarmouth Dolphins - December 18, 2026",
     "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball squad as they play "
     "their 2026-27 home opener against the Dolphins from over on the Lower Cape.<br><br>Nantucket "
@@ -2111,16 +2128,6 @@ SPORTS_VIDEOS = {
     "respectively.<br><br>Our live coverage begins at 4:45pm with tipoff set for 5 from from John "
     "J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
     "NCTV HD Channel 1072."
-    , True),
-   ("dn2KRkGhbaI", "Nantucket Whalers Boys Basketball vs. Cape Cod Academy Seahawks - December 21, 2026",
-    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball team as they play "
-    "some winter vacation hoops against the Seahawks from across the sound.<br><br>Nantucket "
-    "easily handled Cape Cod Academy 70-50 on Jan. 8, continuing a seven-game win streak. CCA last "
-    "won on island 67-65 on Feb. 8, 2022, while the Whalers enjoy a 12-4 advantage over the last "
-    "decade.<br><br>The Seahawks entered the Div. 5 tournament as the #31 seed last year, edging "
-    "out Calvary Chapel in the preliminary round before falling to Hopedale 59-50 in the Round of "
-    "32.<br><br>Live coverage begins at 3:45 pm with the tipoff scheduled for 4:00 from John J. "
-    "O&rsquo;Neill Gymnasium."
     , True),
   ],
  },
@@ -2460,6 +2467,20 @@ SPORTS_VIDEOS = {
     "Whalers Varsity Ice Hockey squad, about the opportunities and challenges facing the team as "
     "they get their 2026-27 season underway."
     , False),
+   ("_0JIGKhLBms", "Nantucket Whalers Boys Ice Hockey AT Foxborough Warriors - December 19, 2026",
+    "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
+    "hitting the road for the first time this season as they travel to Norfolk County to take on "
+    "the Warriors from Foxborough.<br><br>The Whalers (0-1) are looking to bounce back from their "
+    "home opener against Quincy/North Quincy, where they were shut out 5-0 despite over 30 saves "
+    "by freshman goalie Titus Southammavong in his varsity debut.<br><br>Likewise, the Warriors "
+    "(0-2) are looking for their first win this young season after falling to Assabet Valley and "
+    "Oliver Ames, who both scored six goals against Foxborough.<br><br>Both of these teams are "
+    "coming off of four-win seasons in 2025-26, though Nantucket had the upper hand in their "
+    "single contest, with the Whalers carrying the day 7-5 in Foxborough back on Jan. "
+    "24.<br><br>Our live coverage begins at 2:15 with the puck drop set for 2:30pm at Rink 1 of "
+    "Foxboro Sports Center, coming to you live both on the NSC YouTube channel as well as on NCTV "
+    "HD Channel 1072."
+    , True),
    ("KOzcu1XNaJk", "Nantucket Whalers Boys Ice Hockey vs. North Quincy Raiders - December 12, 2026",
     "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
     "taking on the Raiders from North Quincy in their second visit to the island in the modern "
@@ -4029,6 +4050,37 @@ AWARD_PRESS_RELEASE = (
 )
 
 NEWS = [
+ dict(img="news-hockey-foxborough.webp", date="12/18/26",
+      alt="The Nantucket Sports Connection logo above the word Presents, over the empty ice of a "
+          "floodlit arena, with the Nantucket Whalers W and the Foxborough Warriors helmet either "
+          "side of a hockey puck marked VS. Caption: Off-island coverage! Boys hockey vs. the "
+          "Foxborough Warriors. Live at 2:15 on 12/19",
+      body='This LIVE hockey coverage starts at 2:15pm on Saturday 12/19. To watch, <a '
+           'href="https://youtube.com/live/_0JIGKhLBms" target="_blank" rel="noopener">click '
+           'here</a>. The Nantucket Sports Connection is proud to present this off-island '
+           'coverage of the Whalers Varsity Boys Ice Hockey team as they hit the road for the '
+           'first time this season and travel to Norfolk County to take on the Warriors from '
+           'Foxborough.'),
+
+ dict(img="news-colby-lucas-returns.webp", date="12/17/26",
+      alt="A man in a cap and over-ear headphones smiles beside a young man with curly red hair "
+          "in a navy Nantucket Whalers sweatshirt, holding a microphone marked with the green "
+          "NCTV play button, in front of a pale NCTV banner reading TV 8. Caption: NHS alumnus "
+          "Colby Lucas returns to Nantucket Sports Connection on 12/18",
+      body='The Nantucket Sports Connection is proud to once more hand the mic to Whalers alumnus '
+           'Colby Lucas to provide commentary on the 12/18 boys basketball broadcast @ 4:45pm. To '
+           'watch, <a href="https://youtube.com/live/LVuEY91AhWQ" target="_blank" '
+           'rel="noopener">click here</a>. Colby is back from his first term at the Newhouse '
+           'School of Public Communications at Syracuse University where he is pursuing a degree '
+           'in sports broadcasting. After running play-by-play as well as color commentary and '
+           'sideline interviews for nearly three years as a Nantucket High School student with '
+           'the NSC, Colby will anchor NCTV&rsquo;s coverage of the Whalers Boys Basketball team '
+           'in their home opener for the 2026-27 winter season as they welcome the Dolphins from '
+           'Dennis-Yarmouth High School. This will also be a special moment as Lucas also played '
+           'on the team under Head Coach Willis Ferreira. The Whalers made a playoff run in his '
+           'senior year, defeating Oakmont to open the tournament, before an overtime thriller in '
+           'Swampscott ended their season.'),
+
  dict(img="news-2026-year-in-review.webp", date="12/16/26",
       alt="The white NCTV wordmark beside the green circled play button, with the words 2026 "
           "Year in Review beneath it, on a dark blue field scattered with faint points of light "
@@ -7182,7 +7234,8 @@ CIVIC_BOARDS = {
    ("UWKCbpltIDk", "Oct. 19th, 2026 Nantucket Planning Board", 10),
    ("EDVCixMtteg", "Nov. 16th, 2026 Nantucket Planning Board", 11),
    ("hOCx4h4BVxU", "Dec. 14th, 2026 Nantucket Planning Board", 12),
-   ("XieYvwjvVyM", "Dec. 17th, 2026 Nantucket Planning Board", 12),
+   ("iT3I23ZQ9gQ",
+    "Dec. 17th, 2026 Nantucket Planning Board (Special Meeting)", 12),
   ],
  },
  "Select Board": {
@@ -27097,7 +27150,7 @@ CIVIC_AGENDAS = {
   "Information Gathering</li><li>New Biobot Analytics Terms &amp; "
   "Conditions</li></ol></li><li>Date and Time of Next Meeting<ol><li>January 21, 2027, at 4:00 "
   "pm</li></ol></li><li>Adjournment</li></ol>",
- "XieYvwjvVyM":
+ "iT3I23ZQ9gQ":
   "<p>Thursday, December 17, 2026, at 4:00 PM.</p><ol><li>Call to order:</li><li>Approval of the "
   "agenda:</li><li>Public Comment: for items not listed on the agenda</li><li>Zoning Articles "
   "Proposed by Citizens for the Nantucket 2026 Annual Town Meeting:<ol><li>Zoning Bylaw "
@@ -34005,11 +34058,140 @@ CIVIC_DESCRIPTIONS = {
   "Committee has concluded its deliberations and allocated the funding available to it. The next "
   "meeting is set for Tuesday, January 5, 2027.",
  "T_F_APxJA2g":
-  "Video description coming soon.",
+  "The County Commissioners and the Select Board are posted for the same sitting and share one "
+  "broadcast, the county&rsquo;s business first. A deed and access easement for Clay Street is "
+  "removed from the agenda at the start, and the applicant tells the commissioners that the "
+  "easement was voted in November 2023 and that the nature of the present confusion has not been "
+  "explained. A public hearing is opened and closed on the taking by eminent domain of permanent "
+  "easements over the shared driveway at Egan Lane and its layout as a 30-foot public way; no "
+  "damages are awarded, the owners have provided waivers, and the homeowners association keeps "
+  "the fee and maintains the road at its own cost. The commissioners then accept voluntary "
+  "easements for two multi-use path projects &mdash; five of the six private lots needed on "
+  "Somerset Lane, where staff note that the remaining easement may have to be taken to protect "
+  "the project deadline, and both lots on Newtown Road &mdash; and assent to Land Court "
+  "withdrawal petitions for 21 Sherburne Turnpike and 28 Easy Street. A commenter asks that the "
+  "statewide zoning proposal now before the legislature be weighed before the town commits to the "
+  "Somerset work; staff report that a legislative update is expected in January and that holding "
+  "the sewer contract until after town meeting is under consideration.<br><br>Under the Select "
+  "Board&rsquo;s own agenda, the state has approved the addition of 17 units to the town&rsquo;s "
+  "subsidized housing inventory, bringing it to 8.55% against the 10% goal, and Verizon has "
+  "postponed the disconnection of its ISDN PRI and engineered Centrex business services until "
+  "further notice. An information session on the redesigned Department of Public Works facility "
+  "and the Nantucket Hunting Association shooting and archery range is set for January 4, 2027, "
+  "and the board meets next on January 6. Two police dispatchers are recognized from the chair "
+  "for the state 911 department&rsquo;s life saving award, presented on December 10 for their "
+  "response to a medical emergency the previous September. Public comment raises a camera "
+  "contract and its refund, island-wide fire water supply, employee time records, a storm drain "
+  "on North Liberty Street, long-dead downtown street lights, the capital campaign for Our Island "
+  "Home and pedestrian crossings at the rotary. A noise bylaw waiver is granted from the floor so "
+  "the Tom Nevers bike path contractor can begin half an hour early. On pending contracts the "
+  "public works director reports that the three road and path projects were bid back to back and "
+  "came in well under the borrowing approved at town meeting; a request for rounded rather than "
+  "square curbing is answered as a deliberate safety measure beside schools, and not how the "
+  "projects were bid. The board accepts a quitclaim deed for the corner lot at 1 Hatch Circle, "
+  "needed for the Somerset road work, in exchange for future water connections.<br><br>The bulk "
+  "of the meeting is the FY2028 general fund budget presentation. The recommended budget is $180 "
+  "million, up 5% on FY2027, with property taxes supplying about 80% of general fund revenue and "
+  "projected excess levy capacity of zero &mdash; the town is taxing to the maximum Proposition "
+  "2&#189; allows. Balancing it took roughly $3 million in savings: 15 vacant positions left "
+  "unfilled, trimming across 17 departments, consolidations, a 25% increase in enterprise fund "
+  "indirect costs and deferred expense increase requests. Debt service rises from $16.45 million "
+  "to $20.14 million and the school budget to $48.4 million, an increase equal to about three "
+  "quarters of the levy&rsquo;s own growth. A ten-year forecast opens a $3.27 million gap in "
+  "FY2029 widening to $39.35 million by FY2036, with expenses modeled at 5% a year against "
+  "revenue at 3.1%, and the administration recommends serious consideration of an operating "
+  "override for FY2029.<br><br>The board does not take that recommendation up. Members say the "
+  "proceeds of the existing Our Island Home and solid waste overrides should stay with those "
+  "purposes or be left as unused levy capacity rather than diverted to the general fund, question "
+  "the use of free cash for operating expenses, and ask the administration to bring back a budget "
+  "that lives within Proposition 2&#189; before an override is contemplated. Several say every "
+  "transfer, department and position should be examined first, and that voters have just approved "
+  "$228 million in new borrowing. Staff reply that fixed costs are outside the town&rsquo;s "
+  "control, that services already go unprovided for want of staff, and that direction is needed "
+  "on where to reduce. A debt service overview follows: the rate impact of authorized and "
+  "proposed borrowing on the average home, how the 25% residential exemption shifts it, $16.8 "
+  "million of unissued prior authorizations proposed for rescission, the debt exclusions proposed "
+  "for FY2028 for the public works facility and the schools&rsquo; additional central office "
+  "building, and the town&rsquo;s AAA bond rating and 12% debt service target.<br><br>The town "
+  "manager closes with the week&rsquo;s changes to the draft 2027 Annual Town Meeting warrant: a "
+  "tax title article dropped, a Chapter 124 update and the rescission of the non-combustible roof "
+  "chapter added, school bus contracting and several real estate articles still in preparation, "
+  "and the public works barracks ballot question reduced to $1.5 million. A fuller draft is "
+  "expected for January 6.",
  "hFHPHq8rQ8g":
-  "Video description coming soon.",
- "XieYvwjvVyM":
-  "Video description coming soon.",
+  "Thirty-three minutes, and the business is almost all issuance. Two hearings are continued as "
+  "the agenda is accepted &mdash; the Land Bank&rsquo;s Falmouth Avenue relocation to February "
+  "4th, 2027, and 145 Wauwinet Road to January 7th &mdash; leaving three notices of intent, none "
+  "of them opposed. At 3, 5 and 7 Sea Street two partially connected structures behind No. 3 are "
+  "to come down and be replaced by a single building raised to flood-zone standards, with walkway "
+  "connections to the two adjoining properties and subsurface infiltration under the driveway to "
+  "meet redevelopment stormwater standards; groundwater was found in only one of three test pits, "
+  "the site lies only within land subject to coastal storm flowage so no two-foot separation "
+  "applies, and any dewatering is to be coordinated with the commission and the DPW. At 8 Long "
+  "Pond Drive an addition, a second-story deck and a stone patio with pergola add some 350 square "
+  "feet between the 50- and 75-foot buffers and nothing inside fifty feet, offset by native "
+  "replanting of two lawn areas within the 25-foot buffer in excess of the required ratio; the "
+  "chair having flagged that the filing omitted the waiver those plantings need, it is requested "
+  "from the floor on long-term net benefit. The chair recuses from 189 Eel Point Road, the "
+  "removal of a dwelling and the abandonment of its utilities, and hands the gavel over for "
+  "it.<br><br>The resulting orders carry the commission&rsquo;s usual conditions on lighting, "
+  "fertilizer, native species and photographic monitoring, and the Long Pond Drive order is "
+  "amended on the spot to record the waiver and the finding of long-term net benefit. Five minor "
+  "modifications and six certificates of compliance follow, each taken in two or three votes so "
+  "that members can recuse one at a time. Two of the certificates carry continuing pool "
+  "conditions read into the record, among them no draining or discharge within the "
+  "commission&rsquo;s jurisdiction, no chemical treatment between November 1st and May 1st, 48 "
+  "hours&rsquo; notice of a draining, water pumped to a truck and taken to the municipal "
+  "treatment plant, and exterior lighting directed away from the resource area. Staff note that a "
+  "requirement since adopted for new orders cannot be applied back to a certificate of "
+  "compliance. A timely extension request for 113 Hummock Pond Road is granted and the minutes of "
+  "December 3rd approved.<br><br>In other business the chair reports on a monitoring report for "
+  "restoration carried out under an earlier enforcement order, having been by the property "
+  "recently: the planting looks much better than it did, with more growing season needed. The "
+  "Harbor Plan Update Committee reports that the state approved the plan the previous evening, "
+  "after a process meant to take two years and running closer to four. One clean-up meeting on "
+  "minutes is to follow after the new year, and then the plan goes to the Select Board for an "
+  "implementation committee &mdash; where members press two points: that enough of those who "
+  "drafted it should sit on it to carry the reasoning over, the last implementation committee "
+  "having had none of them, and that the plan should be reviewed at five years rather than ten "
+  "given how much has changed while this update was outstanding. Staff raise a new enforcement "
+  "matter at 77 Hummock Pond Road, where a shed and materials moved from the Eel Point Road site "
+  "have been placed at the back of the lot, and which they hope to resolve without a formal "
+  "action. The enforcement items at 21R Madaket Road and 16 Meadow Lane are continued to January "
+  "7th, 2027, and the Baxter Road geotube discussion stays on January 28th.",
+ "iT3I23ZQ9gQ":
+  "A special meeting held as the first public hearing on the citizens&rsquo; zoning articles. The "
+  "hearing on the rear lot subdivision article is opened for procedural purposes only and "
+  "continued to January 7, 2027, the petitioner being unable to attend.<br><br>The zoning map "
+  "amendment at 27 Fairgrounds Road, which would move the property from Residential-10 into "
+  "Commercial Neighborhood, is continued to January 21, 2027 at the applicant&rsquo;s request. "
+  "The applicant explains that a zoning enforcement letter about the parking lot arrived over the "
+  "summer, that the restaurant has stood on the site since 1946 and that everything it does runs "
+  "under special permit, and that the advice of counsel was to seek the district which now "
+  "accommodates larger restaurants. The board asks for a voluntary schedule of use restrictions, "
+  "drafted by that counsel and enforceable by the Select Board if town meeting adopts the change, "
+  "and staff set out how such restrictions have been handled in prior years. Two points are "
+  "pressed: that the island is losing commercial property to housing, so a rezoning ought not "
+  "leave the site free to become purely residential; and that the maximum build-out under "
+  "Commercial Neighborhood, using the previously approved rear lot subdivision, is significantly "
+  "higher than R-10 allows today. Staff explain that an apartment on a lot already in commercial "
+  "use is allowed by right up to four units, and that it is the residential-only case which needs "
+  "a special permit. A member also urges the applicant and the developer next door, who may build "
+  "housing there by right, to settle their differences outside the board&rsquo;s "
+  "hearings.<br><br>The storage container article &mdash; amending the Use Chart from "
+  "&ldquo;N&rdquo; to &ldquo;SP&rdquo; for storage containers in the Commercial Mid Island "
+  "district &mdash; is heard in full. The petitioner&rsquo;s representative explains that "
+  "containers have been permitted by special permit on nearby lots for years while the strip in "
+  "question is not allowed them at all, and that the lot has already been flagged for one. The "
+  "board discusses stacking, screening, color and duration, noting that a trailer tied to an "
+  "active construction site is allowed by right for up to eighteen months, that every application "
+  "is taken on its own merits and must meet the setbacks of the underlying district, and that "
+  "conditions can be attached where a location calls for them. The hearing is closed and the "
+  "article given a positive recommendation, with the two-thirds quantum recorded.<br><br>Staff "
+  "close with the schedule: a draft for the January 7 special meeting will be circulated and "
+  "posted as a packet item, covering the remaining citizen article and several of the "
+  "board&rsquo;s own; the warrant closes around January 20; and the sponsored articles go before "
+  "the Select Board on January 6, which leaves only a small window for substantive changes.",
  "56O5qpUCxPE":
   "Video description coming soon.",
 }
@@ -48555,6 +48737,9 @@ AUCTION_PARTNERS_2026 = [
     ("Wheat",
      "Casual luxury apparel for women and men",
      "https://www.thewheatcollection.com/"),
+    ("White Elephant",
+     "A waterfront hotel on the edge of Nantucket Harbor",
+     "https://www.whiteelephantnantucket.com/"),
     ("Winnetu Oceanside Resort",
      "Oceanside resort in Edgartown on Martha&rsquo;s Vineyard",
      "https://www.winnetu.com/"),
@@ -48790,7 +48975,7 @@ AUCTION_PARTNERS_2025 = [
     ("The Westmoor Club",
      "Private island club: sports, dining, and family programs",
      "https://thewestmoorclub.com/"),
-    ("White Elephant Hotel",
+    ("White Elephant",
      "A waterfront hotel on the edge of Nantucket Harbor",
      "https://www.whiteelephantnantucket.com/"),
     ("Young&rsquo;s Bicycle Shop",
@@ -48828,13 +49013,67 @@ AUCTION_NOTE = (
 # business name, since "Info at ..." would not.
 LINK_PREPOSITION = {"Shop": "at", "Info": "about", "Contact": ""}
 
+def auction_the_order(partners):
+    """File a leading "The" under the next word, without touching anything else.
+
+    The site's convention is label_key()'s -- "The Cranberry Bogs" under C,
+    Frank 2026-10-25 -- and the two auction years had drifted apart: 2025 filed
+    "The Chanticleer" under C while 2026 grouped every "The ..." together under
+    T. Frank asked on 2026-12-17 for the two to agree.
+
+    Only the "The ..." entries move. Every other entry keeps the order it is
+    written in, deliberate hand-filings included: "Nantucket Bookworks" sits
+    under B and "Laurie Richards Pixel Perfect" under P. A blanket sort would
+    undo both, and would also put "Donata Vita" ahead of "D&Ocirc;EN", since
+    casefolding leaves the circumflex sorting after a plain o.
+
+    **Position against the list's sorted spine, not against its neighbours.**
+    Those hand-filings are precisely the entries that break the list's own
+    order, so either naive scan is thrown by one: taking the first entry that
+    sorts after the newcomer stops early at "Nantucket Bookworks", and taking
+    the last that sorts at or before it runs on to "Laurie Richards Pixel
+    Perfect" and drops "The Lynx" into the P region. So the spine -- the
+    longest run of entries that is in label_key order, outliers excluded -- is
+    what the newcomer is measured against, and it lands before the first spine
+    entry that sorts after it.
+    """
+    out = [p for p in partners if not p[0].lower().startswith("the ")]
+    keys = [label_key(p[0]) for p in out]
+    # Longest non-decreasing subsequence of keys: the list's own sorted spine.
+    best = [1] * len(keys)
+    prev = [-1] * len(keys)
+    for i in range(len(keys)):
+        for j in range(i):
+            if keys[j] <= keys[i] and best[j] + 1 > best[i]:
+                best[i], prev[i] = best[j] + 1, j
+    spine = []
+    if keys:
+        i = max(range(len(keys)), key=lambda n: best[n])
+        while i != -1:
+            spine.append(i)
+            i = prev[i]
+        spine.reverse()
+    for partner in partners:
+        if not partner[0].lower().startswith("the "):
+            continue
+        key = label_key(partner[0])
+        at = len(out)
+        for i in spine:
+            if keys[i] > key:
+                at = i
+                break
+        out.insert(at, partner)
+        keys.insert(at, key)
+        spine = [i + 1 if i >= at else i for i in spine]
+    return out
+
 def auction_partner_rows(partners):
     """One row per partner: name, what they sell, and a link out to them.
 
     A partner may carry a fourth field to override the "Shop" link text, for
     one whose page is somewhere to read about them rather than to buy."""
     rows = []
-    for partner in partners:
+    for partner in auction_the_order(partners):
         name, what, url = partner[:3]
         label = partner[3] if len(partner) > 3 else "Shop"
         if not url:

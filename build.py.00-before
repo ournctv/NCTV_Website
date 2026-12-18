@@ -19,7 +19,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "476"
+ASSET_VER = "477"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -2098,6 +2098,23 @@ SPORTS_VIDEOS = {
     , False),
   ],
   "School Yr 26-27": [
+   ("DluZiiTRZJw", "Nantucket Whalers Varsity Boys Basketball Spotlight",
+    "NSC host Patrick Scanlon speaks with Willis Ferreira, entering year 34 coaching basketball at "
+    "Nantucket High School. The Nantucket Whalers Varsity Boys Basketball gets ready for a season "
+    "that saw a lot of offseason change. In fact, during Ferreira&rsquo;s tenure, he hasn&rsquo;t "
+    "seen this much turnover entering a season &mdash; ever. Take a look at the Boys Basketball "
+    "Season Spotlight Preview."
+    , False),
+   ("dn2KRkGhbaI", "Nantucket Whalers Boys Basketball vs. Cape Cod Academy Seahawks - December 21, 2026",
+    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball team as they play "
+    "some winter vacation hoops against the Seahawks from across the sound.<br><br>Nantucket "
+    "easily handled Cape Cod Academy 70-50 on Jan. 8, continuing a seven-game win streak. CCA last "
+    "won on island 67-65 on Feb. 8, 2022, while the Whalers enjoy a 12-4 advantage over the last "
+    "decade.<br><br>The Seahawks entered the Div. 5 tournament as the #31 seed last year, edging "
+    "out Calvary Chapel in the preliminary round before falling to Hopedale 59-50 in the Round of "
+    "32.<br><br>Live coverage begins at 3:45 pm with the tipoff scheduled for 4:00 from John J. "
+    "O&rsquo;Neill Gymnasium."
+    , True),
    ("LVuEY91AhWQ", "Nantucket Whalers Boys Basketball vs. Dennis-Yarmouth Dolphins - December 18, 2026",
     "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball squad as they play "
     "their 2026-27 home opener against the Dolphins from over on the Lower Cape.<br><br>Nantucket "
@@ -2111,16 +2128,6 @@ SPORTS_VIDEOS = {
     "respectively.<br><br>Our live coverage begins at 4:45pm with tipoff set for 5 from from John "
     "J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
     "NCTV HD Channel 1072."
-    , True),
-   ("dn2KRkGhbaI", "Nantucket Whalers Boys Basketball vs. Cape Cod Academy Seahawks - December 21, 2026",
-    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball team as they play "
-    "some winter vacation hoops against the Seahawks from across the sound.<br><br>Nantucket "
-    "easily handled Cape Cod Academy 70-50 on Jan. 8, continuing a seven-game win streak. CCA last "
-    "won on island 67-65 on Feb. 8, 2022, while the Whalers enjoy a 12-4 advantage over the last "
-    "decade.<br><br>The Seahawks entered the Div. 5 tournament as the #31 seed last year, edging "
-    "out Calvary Chapel in the preliminary round before falling to Hopedale 59-50 in the Round of "
-    "32.<br><br>Live coverage begins at 3:45 pm with the tipoff scheduled for 4:00 from John J. "
-    "O&rsquo;Neill Gymnasium."
     , True),
   ],
  },
@@ -2460,6 +2467,20 @@ SPORTS_VIDEOS = {
     "Whalers Varsity Ice Hockey squad, about the opportunities and challenges facing the team as "
     "they get their 2026-27 season underway."
     , False),
+   ("_0JIGKhLBms", "Nantucket Whalers Boys Ice Hockey AT Foxborough Warriors - December 19, 2026",
+    "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
+    "hitting the road for the first time this season as they travel to Norfolk County to take on "
+    "the Warriors from Foxborough.<br><br>The Whalers (0-1) are looking to bounce back from their "
+    "home opener against Quincy/North Quincy, where they were shut out 5-0 despite over 30 saves "
+    "by freshman goalie Titus Southammavong in his varsity debut.<br><br>Likewise, the Warriors "
+    "(0-2) are looking for their first win this young season after falling to Assabet Valley and "
+    "Oliver Ames, who both scored six goals against Foxborough.<br><br>Both of these teams are "
+    "coming off of four-win seasons in 2025-26, though Nantucket had the upper hand in their "
+    "single contest, with the Whalers carrying the day 7-5 in Foxborough back on Jan. "
+    "24.<br><br>Our live coverage begins at 2:15 with the puck drop set for 2:30pm at Rink 1 of "
+    "Foxboro Sports Center, coming to you live both on the NSC YouTube channel as well as on NCTV "
+    "HD Channel 1072."
+    , True),
    ("KOzcu1XNaJk", "Nantucket Whalers Boys Ice Hockey vs. North Quincy Raiders - December 12, 2026",
     "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
     "taking on the Raiders from North Quincy in their second visit to the island in the modern "
@@ -3153,6 +3174,8 @@ SPORT_HIGHLIGHTS = {
  "9DAa0KY-Oi8": "CpfnR7UPCSg",    # Abington Green Wave, Mar. 6, 2023
  "KOzcu1XNaJk": "Dg3cQS3o969",    # North Quincy Raiders, Dec. 12, 2026 -- a "Player to
                                  # Watch" feature, not a game reel; Frank 2026-12-12
+ # Girls Basketball
+ "LtoH0yIhvtM": "DhBh-ZWIsy6",    # Falmouth Academy Mariners, Dec. 15, 2026
  # Girls Lacrosse
  "MouZYCesPl8": "DKfQp0CuXpX",    # Wahconah Warriors, Jun. 2, 2025
  "9SL_8jd7ozw": "DWr0x0JCGre",    # Monomoy Sharks, Apr. 1, 2026
@@ -4027,6 +4050,37 @@ AWARD_PRESS_RELEASE = (
 )
 
 NEWS = [
+ dict(img="news-hockey-foxborough.webp", date="12/18/26",
+      alt="The Nantucket Sports Connection logo above the word Presents, over the empty ice of a "
+          "floodlit arena, with the Nantucket Whalers W and the Foxborough Warriors helmet either "
+          "side of a hockey puck marked VS. Caption: Off-island coverage! Boys hockey vs. the "
+          "Foxborough Warriors. Live at 2:15 on 12/19",
+      body='This LIVE hockey coverage starts at 2:15pm on Saturday 12/19. To watch, <a '
+           'href="https://youtube.com/live/_0JIGKhLBms" target="_blank" rel="noopener">click '
+           'here</a>. The Nantucket Sports Connection is proud to present this off-island '
+           'coverage of the Whalers Varsity Boys Ice Hockey team as they hit the road for the '
+           'first time this season and travel to Norfolk County to take on the Warriors from '
+           'Foxborough.'),
+
+ dict(img="news-colby-lucas-returns.webp", date="12/17/26",
+      alt="A man in a cap and over-ear headphones smiles beside a young man with curly red hair "
+          "in a navy Nantucket Whalers sweatshirt, holding a microphone marked with the green "
+          "NCTV play button, in front of a pale NCTV banner reading TV 8. Caption: NHS alumnus "
+          "Colby Lucas returns to Nantucket Sports Connection on 12/18",
+      body='The Nantucket Sports Connection is proud to once more hand the mic to Whalers alumnus '
+           'Colby Lucas to provide commentary on the 12/18 boys basketball broadcast @ 4:45pm. To '
+           'watch, <a href="https://youtube.com/live/LVuEY91AhWQ" target="_blank" '
+           'rel="noopener">click here</a>. Colby is back from his first term at the Newhouse '
+           'School of Public Communications at Syracuse University where he is pursuing a degree '
+           'in sports broadcasting. After running play-by-play as well as color commentary and '
+           'sideline interviews for nearly three years as a Nantucket High School student with '
+           'the NSC, Colby will anchor NCTV&rsquo;s coverage of the Whalers Boys Basketball team '
+           'in their home opener for the 2026-27 winter season as they welcome the Dolphins from '
+           'Dennis-Yarmouth High School. This will also be a special moment as Lucas also played '
+           'on the team under Head Coach Willis Ferreira. The Whalers made a playoff run in his '
+           'senior year, defeating Oakmont to open the tournament, before an overtime thriller in '
+           'Swampscott ended their season.'),
+
  dict(img="news-2026-year-in-review.webp", date="12/16/26",
       alt="The white NCTV wordmark beside the green circled play button, with the words 2026 "
           "Year in Review beneath it, on a dark blue field scattered with faint points of light "
@@ -48553,6 +48607,9 @@ AUCTION_PARTNERS_2026 = [
     ("Wheat",
      "Casual luxury apparel for women and men",
      "https://www.thewheatcollection.com/"),
+    ("White Elephant",
+     "A waterfront hotel on the edge of Nantucket Harbor",
+     "https://www.whiteelephantnantucket.com/"),
     ("Winnetu Oceanside Resort",
      "Oceanside resort in Edgartown on Martha&rsquo;s Vineyard",
      "https://www.winnetu.com/"),
@@ -48788,7 +48845,7 @@ AUCTION_PARTNERS_2025 = [
     ("The Westmoor Club",
      "Private island club: sports, dining, and family programs",
      "https://thewestmoorclub.com/"),
-    ("White Elephant Hotel",
+    ("White Elephant",
      "A waterfront hotel on the edge of Nantucket Harbor",
      "https://www.whiteelephantnantucket.com/"),
     ("Young&rsquo;s Bicycle Shop",
@@ -48826,13 +48883,67 @@ AUCTION_NOTE = (
 # business name, since "Info at ..." would not.
 LINK_PREPOSITION = {"Shop": "at", "Info": "about", "Contact": ""}
 
+def auction_the_order(partners):
+    """File a leading "The" under the next word, without touching anything else.
+
+    The site's convention is label_key()'s -- "The Cranberry Bogs" under C,
+    Frank 2026-10-25 -- and the two auction years had drifted apart: 2025 filed
+    "The Chanticleer" under C while 2026 grouped every "The ..." together under
+    T. Frank asked on 2026-12-17 for the two to agree.
+
+    Only the "The ..." entries move. Every other entry keeps the order it is
+    written in, deliberate hand-filings included: "Nantucket Bookworks" sits
+    under B and "Laurie Richards Pixel Perfect" under P. A blanket sort would
+    undo both, and would also put "Donata Vita" ahead of "D&Ocirc;EN", since
+    casefolding leaves the circumflex sorting after a plain o.
+
+    **Position against the list's sorted spine, not against its neighbours.**
+    Those hand-filings are precisely the entries that break the list's own
+    order, so either naive scan is thrown by one: taking the first entry that
+    sorts after the newcomer stops early at "Nantucket Bookworks", and taking
+    the last that sorts at or before it runs on to "Laurie Richards Pixel
+    Perfect" and drops "The Lynx" into the P region. So the spine -- the
+    longest run of entries that is in label_key order, outliers excluded -- is
+    what the newcomer is measured against, and it lands before the first spine
+    entry that sorts after it.
+    """
+    out = [p for p in partners if not p[0].lower().startswith("the ")]
+    keys = [label_key(p[0]) for p in out]
+    # Longest non-decreasing subsequence of keys: the list's own sorted spine.
+    best = [1] * len(keys)
+    prev = [-1] * len(keys)
+    for i in range(len(keys)):
+        for j in range(i):
+            if keys[j] <= keys[i] and best[j] + 1 > best[i]:
+                best[i], prev[i] = best[j] + 1, j
+    spine = []
+    if keys:
+        i = max(range(len(keys)), key=lambda n: best[n])
+        while i != -1:
+            spine.append(i)
+            i = prev[i]
+        spine.reverse()
+    for partner in partners:
+        if not partner[0].lower().startswith("the "):
+            continue
+        key = label_key(partner[0])
+        at = len(out)
+        for i in spine:
+            if keys[i] > key:
+                at = i
+                break
+        out.insert(at, partner)
+        keys.insert(at, key)
+        spine = [i + 1 if i >= at else i for i in spine]
+    return out
+
 def auction_partner_rows(partners):
     """One row per partner: name, what they sell, and a link out to them.
 
     A partner may carry a fourth field to override the "Shop" link text, for
     one whose page is somewhere to read about them rather than to buy."""
     rows = []
-    for partner in partners:
+    for partner in auction_the_order(partners):
         name, what, url = partner[:3]
         label = partner[3] if len(partner) > 3 else "Shop"
         if not url:

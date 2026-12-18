@@ -883,6 +883,95 @@ def _():
                       "CIVIC_CARD_DATES")
 
 
+CIVIC_DESC_CEILING = 2800
+TOWN_MEETING_BOARD = "Annual/Special Town Meeting"
+
+
+def town_meeting_ids():
+    """The video ids on the Annual/Special Town Meeting board.
+
+    Read by id and never by title: "Town Meeting" also appears in two Finance
+    Committee titles and three Public Forum ones, so matching the phrase would
+    exempt five cards that the ceiling does govern.
+    """
+    if not hasattr(town_meeting_ids, "_c"):
+        src = open("build.py", encoding="utf-8").read()
+        m = re.search(r'^ "%s": \{.*?^ \},$' % re.escape(TOWN_MEETING_BOARD),
+                      src, re.S | re.M)
+        if not m:
+            raise ValueError("%s not found in CIVIC_BOARDS" % TOWN_MEETING_BOARD)
+        town_meeting_ids._c = set(
+            re.findall(r'\("([A-Za-z0-9_-]{11})",', m.group(0)))
+        if not town_meeting_ids._c:
+            raise ValueError("%s parsed as empty" % TOWN_MEETING_BOARD)
+    return town_meeting_ids._c
+
+
+@check("civic-desc-ceiling",
+       "no Civic TV description runs past %d characters" % CIVIC_DESC_CEILING)
+def _():
+    # Frank's rule of 2026-12-18. The Dec 16 Select Board sitting -- the
+    # County Commissioners and the Select Board in one broadcast, 3h15m, with
+    # a whole FY2028 budget presentation in it -- came out at 5,443 characters
+    # against a page whose previous longest was 2,825. A description three
+    # times its neighbours' length is a house-style break that nothing else
+    # catches: it builds, it renders, and the ten-line clamp hides it.
+    #
+    # It measures the BUILT page, not CIVIC_DESCRIPTIONS, for two reasons.
+    # The literal is not the whole description -- the HDC entries are
+    # HDC_SUMMARY_PREFIX + "..." and gain their lead at build time, which is
+    # also why ast.literal_eval cannot read that dict. And the rendered
+    # paragraph is what a reader actually gets.
+    #
+    # Annual and Special Town Meeting are exempt by Frank's own instruction:
+    # those cards carry the Town's warrant and action summary in the document
+    # overlay rather than a description written here. They hold no
+    # CIVIC_DESCRIPTIONS entry today, so the exemption is doing nothing yet --
+    # it is here so that adding one later does not fail a build.
+    exempt = town_meeting_ids()
+    bad = []
+    for art in re.findall(r'<article class="watch-episode".*?</article>',
+                          pages()["videos-civic.html"], re.S):
+        vid = re.search(r'class="watch-episode__link"[^>]*'
+                        r'href="https://youtu\.be/([A-Za-z0-9_-]{11})', art)
+        desc = re.search(r'<p class="watch-episode__desc">(.*?)</p>', art, re.S)
+        if not vid or not desc:
+            continue
+        if vid.group(1) in exempt:
+            continue
+        n = len(desc.group(1))
+        if n > CIVIC_DESC_CEILING:
+            bad.append("%s runs %d characters, %d over the %d ceiling"
+                       % (vid.group(1), n, n - CIVIC_DESC_CEILING,
+                          CIVIC_DESC_CEILING))
+    return bad
+
+
+@check("newsreel-plays-on-load",
+       "the home carousel ships playing, with a pause button that is not pressed")
+def _():
+    # Frank, 2026-12-18: "The default upon loading should be that the slideshow
+    # plays." The runtime default is `let paused = false` in site.js; this
+    # guards the half of it that lives in the markup, which has to agree --
+    # a button shipped aria-pressed="true" would show the play mark and
+    # announce itself as pressed over a reel that is in fact running.
+    bad = []
+    home = pages()["index.html"]
+    m = re.search(r'<button[^>]*data-newsreel-toggle[^>]*>', home)
+    if not m:
+        return ["index.html has no newsreel pause button"]
+    btn = m.group(0)
+    if 'aria-pressed="false"' not in btn:
+        bad.append("the pause button does not ship aria-pressed=\"false\", "
+                   "so the page claims to load paused")
+    if 'aria-label="Pause the slideshow"' not in btn:
+        bad.append("the pause button does not ship the Pause label")
+    js = open("site.js", encoding="utf-8").read()
+    if not re.search(r"\blet paused = false\b", js):
+        bad.append("site.js no longer starts the newsreel with paused = false")
+    return bad
+
+
 @check("school-dates-descending", "every School Videos list is newest-first by its titles' dates")
 def _():
     # Added 2026-11-05, when Frank had the whole page put newest-first. Until

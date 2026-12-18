@@ -109,8 +109,12 @@ function refreshFooterYear(){
 
 /* ---------- latest NCTV news carousel (home) ----------
    One card showing, the rest stacked behind it under visibility:hidden.
-   It turns itself over every seven seconds, and the arrows and dots below
-   it set the card directly. Anything the visitor does restarts the clock,
+   It turns itself over every fifteen seconds -- the interval comes from
+   data-newsreel-ms and the 7000 below is only a fallback for a reel built
+   without it -- and the arrows and the pause button below it set the card
+   and the clock directly. The dot indicators came off on 2026-12-18; each
+   slide still carries its own "N of M" aria-label, so position is still
+   announced. Anything the visitor does restarts the clock,
    so the card they asked for gets its full turn rather than the remainder
    of the one that was already running. */
 function initNewsreel(){
@@ -118,7 +122,6 @@ function initNewsreel(){
   if(!box) return;
   const slides = [...box.querySelectorAll(".newsreel__slide")];
   const copies = [...box.querySelectorAll(".newsreel__copy")];
-  const dots   = [...box.querySelectorAll(".newsreel__dot")];
   if(slides.length < 2) return;
   // The two small cards either side are one <img> each; their src follows the
   // big card. Both files are already in the browser from the track above.
@@ -133,6 +136,11 @@ function initNewsreel(){
   let at = slides.findIndex(s=>s.classList.contains("is-current"));
   if(at < 0) at = 0;
   let timer = null;
+  // Set only by the pause button. It has to be separate from `timer`, because
+  // the hover, focus and tab-visibility handlers below all call start() when
+  // their hold ends -- without this they would quietly undo an explicit pause
+  // the moment the pointer left the section.
+  let paused = false;
 
   function show(i){
     at = (i + slides.length) % slides.length;
@@ -140,18 +148,13 @@ function initNewsreel(){
     copies.forEach((c,n)=>c.classList.toggle("is-current", n===at));
     if(peeks.prev) peeks.prev.src = art[(at - 1 + slides.length) % slides.length];
     if(peeks.next) peeks.next.src = art[(at + 1) % slides.length];
-    dots.forEach((d,n)=>{
-      d.classList.toggle("is-current", n===at);
-      if(n===at) d.setAttribute("aria-current","true");
-      else       d.removeAttribute("aria-current");
-    });
   }
   function stop(){ if(timer){ clearInterval(timer); timer = null; } }
   function start(){
     stop();
     // Nothing moves on its own for a visitor who has asked for less motion;
-    // the arrows and dots are how they get through the cards.
-    if(still) return;
+    // the arrows are how they get through the cards.
+    if(still || paused) return;
     timer = setInterval(()=>show(at + 1), ms);
   }
   function go(i){ show(i); start(); }
@@ -161,7 +164,26 @@ function initNewsreel(){
      .forEach(el=>el.addEventListener("click", ()=>go(at - 1)));
   box.querySelectorAll("[data-newsreel-next]")
      .forEach(el=>el.addEventListener("click", ()=>go(at + 1)));
-  dots.forEach((d,n)=>d.addEventListener("click", ()=>go(n)));
+
+  // Pause / play. The arrows keep working while paused -- stepping through
+  // the cards by hand is not a request to start the clock again, so go()
+  // leaves the flag alone and its start() falls straight through.
+  const toggle = box.querySelector("[data-newsreel-toggle]");
+  if(toggle){
+    // There is nothing to pause when nothing advances on its own.
+    if(still) toggle.hidden = true;
+    else toggle.addEventListener("click", ()=>{
+      paused = !paused;
+      toggle.setAttribute("aria-pressed", paused ? "true" : "false");
+      toggle.setAttribute("aria-label",
+        paused ? "Play the slideshow" : "Pause the slideshow");
+      // Pressing play starts the clock there and then, even though the
+      // pointer is still over the button and the hover hold would otherwise
+      // keep it stopped: an explicit press is the visitor saying what they
+      // want, and a play button that visibly does nothing is worse.
+      if(paused) stop(); else start();
+    });
+  }
 
   // Hold still while someone is reading a card or reaching for a link in it.
   box.addEventListener("mouseenter", stop);
@@ -170,7 +192,7 @@ function initNewsreel(){
   box.addEventListener("focusout", (e)=>{
     if(!box.contains(e.relatedTarget)) start();
   });
-  // A background tab should not spend seven seconds a card getting through
+  // A background tab should not spend fifteen seconds a card getting through
   // the set where no one can see it happening.
   document.addEventListener("visibilitychange", ()=>{
     if(document.hidden) stop(); else start();

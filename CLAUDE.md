@@ -145,6 +145,55 @@ The drawer carries the bar's colour down the page, so the dropdown inside it
 drops its paper background and its links take `--nav-ink`. On the desktop bar
 the dropdown stays a light card -- that still reads well against the dark.
 
+## The hero's three channel buttons
+
+`index.html` only. "Click to Watch:" and three white cards linking to Civic
+TV, Nantucket Life and Sports Connection, wrapped in `.hero__chips` inside
+`.hero__watch`.
+
+**The three logos are nowhere near the same shape** &mdash; 370x370, 500x425
+and 720x209, so their aspect ratios are 1:1, 1.18:1 and **3.45:1**. Drawn at
+the desktop's 90px logo height they measure 108, 124 and 318px against a
+335px column at 375px, so on a phone they used to stack **three deep**, 348px
+of hero spent on three buttons.
+
+**Below 620px the row is `nowrap` and the chips are left to SHRINK**, which
+is what put all three on one line (Frank, 2026-12-18). Flex shrinks items in
+proportion to their flex-basis, and each chip's basis is its own logo's
+natural width, so the three settle proportional to their aspect ratios and
+the logos land at one height &mdash; measured **50.3px each at 375px,
+spread 0.00**, and 40.6px at 320px.
+
+**Nothing here encodes those ratios, and that is the point.** A logo height
+computed from them &mdash; `(100vw - 92px) / 5.621` &mdash; was the obvious
+alternative and is a number that goes silently wrong the next time an asset
+is re-exported at another shape. The shrink re-solves itself.
+
+Four things it depends on, none optional:
+
+- **The base rule's `max-height:90px` must survive into the phone rule.** It
+  is what makes each chip's basis its logo's *aspect ratio* rather than its
+  *file's pixel width*. Clearing it to `none` was tried: the shrink then
+  followed 370 / 500 / 720 and the logos came out **66, 76 and 37px** tall
+  instead of level.
+- **`min-width:0` on the chip**, or its default `min-width:auto` floors it at
+  its own content width and nothing shrinks at all.
+- **`max-width:100%` and `height:auto` on the image**, so the logo follows
+  the chip down instead of overflowing it.
+- **`height:auto` on the chip**, since the desktop's fixed 108px would leave
+  a 50px logo floating in a 108px card.
+
+**Above 620px `.hero__chips` is `display:contents`**, so the chips are again
+direct flex items of `.hero__watch` and the desktop is exactly what it was
+before the wrapper existed. Making it a real flex row at all widths was tried
+and is **not** equivalent: between about 621 and 780px the block then wraps as
+one unit and pushes the label onto a line of its own, at widths where it used
+to sit beside the first two logos. Frank asked for a phone change only.
+
+Measured at 320, 375, 619, 621, 1024 and 1440: one row below the breakpoint
+with no horizontal overflow, and above it the original 108px cards with 90px
+logos and the label inline.
+
 ## The logo cards, and why their hover is loud
 
 The nonprofit grid (`.partner`, 15 tiles on **two** pages -- Nonprofit Videos
@@ -930,6 +979,36 @@ description — better than captions, but not corroborated. The cross country
 thumbnail's lower third names the runner being interviewed; she stays out, under
 the usual rule. See the naming rules in the video-description notes.
 
+### The Student Crew graphics
+
+`CREW_YEARS` in `build.py` holds one graphic per school year — `(year, file,
+alt)` — behind the same year buttons the archive above it uses. A year listed
+with an empty filename renders a note instead of an empty panel, so a year can
+be reserved before its artwork exists. 25-26 is seven crew members on one
+2000x1200 card; 26-27 is four, and its card is 2000x661.
+
+**Frank's export carries the artwork at the top of a 2000x1200 canvas and
+leaves the rest transparent**, so a year with fewer people arrives with a tall
+empty tail — 539 blank rows on the 26-27 one. **Crop to the content before
+encoding**; he asks for it. Keep the alpha: the card's corners are rounded and
+transparent, and a crop that loses it paints them black. Encode at **q88**,
+which puts the file at 0.091 bytes/px, the same density as the 25-26 card.
+
+**PAVLIN IS SPELLED WITH A V.** The brush face these graphics are lettered in
+draws a V that reads as a U, so both years' artwork appears to say PAULIN. It
+does not. On 2026-12-18 the alt text was "corrected" to match what the picture
+seemed to say and Frank put it back: *"His name is Pavlin. The font on the
+graphic just makes it look like Paulin."* **Do not re-derive these names from
+the pictures** — the usual alt-text discipline of checking the text against the
+full-size frame is what produced the error here, because the frame is the thing
+that is misleading.
+
+The alt text does name the crew, unlike the photo-gallery rule that keeps
+people generic. That is deliberate and it is the placard principle: the
+graphic is NCTV's own published statement of who these students are, with the
+names lettered into it, so reproducing them is reading a caption rather than
+identifying a face.
+
 ## The film-strip banners — cropped, not scaled
 
 Four pages carry a still image rather than a video banner: Civic TV, and
@@ -1119,8 +1198,13 @@ The section sits below Featured Video (Frank moved the video back above it on
 2026-10-30, having first asked for the reel on top) and shows one card at a
 time, centred on the page: a large dated polaroid graphic, with the card before it and the
 card after it shown small on either side, its paragraph centred underneath,
-then a back arrow, a row of dots and a forward arrow. It turns itself over
-every twelve seconds (Frank, 2026-10-30).
+then a back arrow, a pause button and a forward arrow, centred under the
+card and above the paragraph. It turns itself over every **fifteen** seconds — twelve when Frank asked for the
+reel on 2026-10-30, fifteen since he asked on 2026-11-12. The interval is
+`NEWS_INTERVAL_MS`, written into `data-newsreel-ms`, so changing it is an HTML
+change and nothing in site.js or the stylesheet moves with it; site.js keeps a
+7000 fallback for a reel built without the attribute, and that fallback is
+where the stale "seven seconds" in these notes came from.
 
 **The big card is a link**, to wherever its own paragraph's first "click here"
 goes. build.py reads that address back out of the copy rather than keeping a
@@ -1154,8 +1238,8 @@ row and still leave the middle one readable.
 
 **To add an item, put it at the top of `NEWS` in build.py.** The list is in
 newest-first order by the date printed on the graphic itself, and everything
-else counts itself from the list: the dots, the `n of N` labels, which card
-loads eagerly. Nothing in site.js or styles.css needs touching.
+else counts itself from the list: the `n of N` labels and which card loads
+eagerly. Nothing in site.js or styles.css needs touching.
 
 Each item carries that printed date in `date=`, and the paragraph opens with
 it. verify.py parses those six dates and fails if the list is not in
@@ -1167,7 +1251,7 @@ Three things about it that are easy to undo by accident:
 
 - **The cards are stacked in one grid cell** (`grid-area:1/1`), not hidden one
   at a time. That is what makes the box as tall as the longest card, so the
-  page below it does not jump every seven seconds. Swap it for `display:none`
+  page below it does not jump every fifteen seconds. Swap it for `display:none`
   and the whole page starts hopping. The cost is paid the other way: on every
   card but the longest there is empty space between the text and the arrows,
   most noticeable at phone width, where the longest card runs five lines and
@@ -1184,10 +1268,146 @@ Three things about it that are easy to undo by accident:
 
 The clock stops while the pointer is over the section, while the keyboard is
 inside it, and while the tab is in the background. Anything the visitor does —
-an arrow, a dot — restarts the seven seconds from that card, so the card they
-asked for gets a full turn rather than the tail of the one already running. A
-visitor who has asked for reduced motion gets no automatic advance at all; the
-arrows are how they get through the set.
+an arrow — restarts the fifteen seconds from that card, so the card
+they asked for gets a full turn rather than the tail of the one already
+running. A visitor who has asked for reduced motion gets no automatic advance
+at all; the arrows are how they get through the set.
+
+### The pause button
+
+Added 2026-12-18 at Frank's request, as a fourth control after the forward
+arrow. It is a `.newsreel__arrow` like the other two, so the circle, the hover
+lift and the focus ring are theirs and cannot drift; only the icon differs.
+
+**The reel plays on load, and only a press changes that** (Frank, 2026-12-18:
+*"an explicit press should be required to start a pause or return to the play
+setting ... The default upon loading should be that the slideshow plays."*).
+So `paused` starts `false`, the markup ships `aria-pressed="false"` with the
+pause label, and **nothing persists the state** — site.js has no storage at
+all, so a reload returns a visitor who paused to a playing reel. The build-time
+markup and the runtime default have to agree, and `verify.py`'s
+`newsreel-plays-on-load` is what holds them together.
+
+**The flag it sets has to be separate from the timer.** `stop()` and `start()`
+already existed for the hover, focus and tab-visibility holds, and every one of
+those calls `start()` when its hold ends — so pausing by calling `stop()` alone
+would be undone the moment the pointer left the section. `paused` is checked
+inside `start()`, beside the reduced-motion `still`, which is the one place all
+four paths run through. Proved by pausing, firing `mouseleave`, `focusout` and
+`visibilitychange`, and watching the card sit still for 16.5 seconds against a
+15-second interval.
+
+**The arrows and dots keep working while paused**, and do not resume the clock:
+stepping through by hand is not a request to start it again. `go()` calls
+`start()`, which falls straight through on the flag.
+
+**Pressing play starts the clock immediately**, even though the pointer is
+still over the button and the hover hold would otherwise keep it stopped. An
+explicit press is the visitor saying what they want, and a play button that
+visibly does nothing is worse than the small inconsistency.
+
+**Both icons ship in the button and CSS picks one off `aria-pressed`**, so the
+attribute a screen reader reads is the same thing that draws the state and the
+two cannot disagree. site.js swaps the `aria-label` with it — "Pause the
+slideshow" / "Play the slideshow" — rather than leaving one label and relying
+on the pressed state alone. The icons are **filled** where the chevron is
+stroked: two 2.2px-stroked bars read as four hairlines at 22px.
+
+Under `prefers-reduced-motion` site.js **hides the button outright**, there
+being nothing to pause — and that needs **two** CSS rules, both of which were
+missing at first and neither of which announces itself:
+
+- **`.newsreel__arrow--play[hidden]{display:none}`.** `.newsreel__arrow`
+  declares `display:grid`, and an author `display` beats the browser's own
+  `[hidden]{display:none}`, so setting the attribute did nothing at all and
+  the button sat there doing nothing for exactly the visitor it was meant to
+  spare. **Any element given a `display` in this stylesheet needs this line
+  before `.hidden` will work on it.**
+  Hiding it is now all that is needed: with three symmetric buttons, the two
+  arrows left behind still centre on the card by themselves (measured 0.0 off
+  at 1024 with the pause hidden).
+
+### The dots came off, and two rules went with them
+
+Frank, 2026-12-18: *"please delete the tiny circles that represent each
+individual polaroid update."* `.newsreel__dots`, `.newsreel__dot`, their
+`is-current` / `aria-current` wiring in `site.js` and the `data-newsreel-to`
+buttons in `build.py` are all gone. **Position is still announced** — each
+slide carries its own `aria-roledescription="slide" aria-label="N of M"`, so a
+screen reader still says where the reader is; the dots were a second, visual
+copy of that, not the only one.
+
+**Two rules existed solely to serve them and were deleted in the same pass.**
+Neither is worth reinventing, so they are recorded here rather than in the
+stylesheet they have left:
+
+- **`flex-wrap` on `.newsreel__controls`**, a backstop because the dots row
+  grew with the number of live cards: at 375px the row was 335px in a 335px
+  column with seven cards, so an eighth would have run off the screen.
+  Three fixed buttons cannot grow, so there is nothing left to wrap.
+- **A `::before` counterweight**, an empty 52px flex item. Four items — two
+  arrows, the dots and the pause — were asymmetric about the dots, which put
+  them 39px left of the card's own centre line. Three equal buttons are
+  symmetric, so centring the row now centres the buttons, and the
+  counterweight and both of its media queries are gone.
+
+### The controls sit between the card and the paragraph
+
+Frank, 2026-12-18, asked for the three buttons *"centered under the active
+polaroid update (above the descriptions)"* on the desktop and the pause button
+the same way on a phone. **The move is in the markup, not in CSS** —
+`news_section()` emits `{controls}` before `<ul class="newsreel__copies">` —
+so the keyboard reaches the arrows straight after the card instead of after a
+thousand pixels of copy, which a CSS `order` would not have fixed.
+
+**A gap under the card that looks too big is usually the artwork.** Three of
+the 21 news graphics are band-style rather than full-bleed polaroids and carry
+a transparent tail inside their 1080x1300 canvas — 20% on
+`news-hockey-foxborough` and `news-soccer-playoff-medfield`, 12.9% on
+`news-football-south-shore`, against 0.2% on the other eighteen. On a band
+card that reads as about 80px of extra air at 375px. The layout gap is a flat
+24px above the button and 26px below it, measured; **do not tune it against
+whichever card happens to be first**, because the same number would then be
+wrong on the eighteen full-bleed ones.
+
+### The phone layout — arrows on the card, pause under it
+
+Frank, 2026-12-18: *"For mobile devices only, would you please place the left
+button to the left side of the displayed polaroid and the right button to the
+right? The pause/play button should be below and not require scrolling to see
+it."* Below 620px the arrows move onto the card's left and right edges and the
+dots and pause come up directly beneath it, above the paragraph.
+
+**The reason is vertical, and the number is worth knowing.** The paragraphs are
+set at 1.4rem and the cards are stacked in one grid cell, so the copy block is
+as tall as the LONGEST card — **1,183px at 375px wide**, not the "five lines"
+the note above records from when the cards were shorter. That put the controls
+more than 1,300px below the card: on a phone you scrolled past a wall of text
+to reach the arrows, and the pause button was nowhere near the thing it pauses.
+
+**`.newsreel__controls` takes `display:contents`**, so its four children become
+grid items of `.newsreel` itself and can be placed one by one. No markup
+changed and the desktop row is untouched. Three things depend on that:
+
+- **The row's own `gap` and `margin-top` stop applying**, so the pause button
+  carries its own `margin-top:24px`.
+- **The arrows share the stage's grid cell** rather than being positioned over
+  it, so they centre on the card's own height whatever that is, and they come
+  after it in the DOM so they paint on top without a `z-index` fight.
+
+**The arrows overlay the card, and that is the trade.** They keep 52px, which
+is the touch target; the card is only 335px wide at 375px, so putting them
+beside it would mean shrinking the polaroid to about 215px. What makes a
+paper-coloured button read against the polaroid's own white frame is the
+**shadow**, not the 1px sand border — drop it and they disappear at the edges.
+
+**The pause button is centred by the track sizing, not by a margin.** It sits
+in the `auto` middle column of the `1fr auto 1fr` grid, so it keeps the card's
+own centre line whatever the arrows are; a margin would have to be re-derived
+the moment a button changed width. Measured at 375x812 and at 320x667, the
+smallest phone worth testing: no horizontal overflow, the button dead centre
+on the card at both, and its bottom edge **413px below the top of the card**
+at 320 — comfortably on screen without scrolling, which was the request.
 
 The podcast card's link is a second short URL for the **same** Google
 appointment schedule `BOOK_PODCAST` on the Create page points at: both
@@ -1229,7 +1449,11 @@ instead and it lands below the carousel.
 The copy is Frank's, including the postal address — **`9 Bayberry Court`, not
 `9A`**, which he corrected the same day — and **`Insta360`**, which replaced his
 own first `Insta 360 Luna`. `FUNDRAISER_RAISED` and `FUNDRAISER_GOAL` are plain
-integers, 2935 against 3900, and the bar's width is computed from them: 75.26%.
+integers and the bar's width is computed from them, so **raising the total is
+one integer and nothing else** — not the bar, not the sentence under it, not
+the `aria-valuenow` or the `aria-valuetext`, all of which are derived. **Read
+both figures from `build.py`**; the raised total has moved three times already
+and a number written here goes stale the next time Frank banks a cheque.
 
 **The Stripe address is read out of `NAV`, never written a second time.** It was
 already the Donate nav item, and `FUNDRAISER_DONATE_URL` picks it back out with
@@ -1349,14 +1573,17 @@ Two details worth keeping:
 
 - **`@keyframes fundraiser-fill` has only a `from`.** The browser uses the
   element's own underlying value as the implicit final frame, so the bar
-  animates from 0 to the inline `width:75.26%` **without the stylesheet knowing
-  the number**. `75.26` appears nowhere in `styles.css`, and it must not.
+  animates from 0 to the inline `width:NN.NN%` **without the stylesheet knowing
+  the number**. The percentage appears nowhere in `styles.css`, and it must
+  not — that is what lets the total change without touching the CSS.
 - **It animates `width`, not `transform:scaleX`.** The bar's caps are fully
   rounded, and scaleX squashes the cap into a flat ellipse for the length of the
   animation.
 
-The measured end state is 75.09% against the inline 75.26% — a 1.3px rounding
-the bar showed before any animation existed, not a defect of this one.
+**The bar lands a fraction short of its own inline width** — measured 75.09%
+against an inline 75.26% when the total was $2,935. That is a 1.3px rounding
+the bar showed before any animation existed, not a defect of this one, and it
+scales with whatever the figures are.
 
 The site's `prefers-reduced-motion` block carries
 `*,*::before,*::after{animation:none!important}`, so the jiggle and the bar fill
@@ -1570,6 +1797,45 @@ year.
 The year and quarter buttons are not reversed — they stay oldest-left, by
 request. Nantucket Government 101 is not a meeting list and keeps its own
 order.
+
+### A Civic TV description stops at 2,800 characters
+
+Frank's rule of 2026-12-18. **No description on `videos-civic.html` may run
+past 2,800 characters**, and `verify.py`'s `civic-desc-ceiling` fails the build
+on one that does.
+
+**Annual and Special Town Meeting are exempt**, by his own instruction: those
+cards carry the Town's warrant and action summary in the document overlay
+rather than a description written here, so their length is not ours to set.
+They hold no `CIVIC_DESCRIPTIONS` entry at all today — the exemption exists so
+that adding one later does not fail a build.
+
+Three things about it:
+
+- **The exemption is by video id, read out of `CIVIC_BOARDS`, never by title.**
+  "Town Meeting" also appears in two Finance Committee titles (the 2022 info
+  session and technical amendments) and three Public Forum ones, so matching
+  the phrase would exempt five cards the ceiling does govern. Proved by
+  padding `U8OzJKiZ5tE` past the ceiling and watching it fail.
+- **The check measures the BUILT page, not `CIVIC_DESCRIPTIONS`.** The literal
+  is not the whole description — the HDC entries are `HDC_SUMMARY_PREFIX +
+  "..."` and gain their lead at build time, which is also why
+  `ast.literal_eval` cannot read that dict — and the rendered paragraph is what
+  a reader gets.
+- **The clamp is not a substitute.** Every description is cut to ten lines
+  behind "Click to See More", so an overlong one looks exactly like a correct
+  one on the page. That is why this is a check and not a note.
+
+What prompted it: the December 16, 2026 Select Board card. The County
+Commissioners and the Select Board were posted for one sitting, 3h15m, with a
+whole FY2028 budget presentation in it, and the description came out at 5,443
+characters against a page whose previous longest was 2,825. Four descriptions
+were over the line when the rule went in and all four were trimmed; the
+longest on the page now is that one, at 2,798.
+
+**A long meeting is not a licence to run long.** Compress — the county
+business to a few sentences, the routine votes to one each — and spend the
+room on what the meeting was actually about.
 
 ### Adding another custom partner page
 
