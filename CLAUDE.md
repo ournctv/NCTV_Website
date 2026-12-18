@@ -1363,8 +1363,9 @@ thousand pixels of copy, which a CSS `order` would not have fixed.
 **A gap under the card that looks too big is usually the artwork.** Three of
 the 21 news graphics are band-style rather than full-bleed polaroids and carry
 a transparent tail inside their 1080x1300 canvas — 20% on
-`news-hockey-foxborough` and `news-soccer-playoff-medfield`, 12.9% on
-`news-football-south-shore`, against 0.2% on the other eighteen. On a band
+`news-hockey-foxborough`, which is live, and on `news-soccer-playoff-medfield`
+and `news-football-south-shore`, which have both expired off the carousel and
+are named here only as measurements — against 0.2% on the other eighteen. On a band
 card that reads as about 80px of extra air at 375px. The layout gap is a flat
 24px above the button and 26px below it, measured; **do not tune it against
 whichever card happens to be first**, because the same number would then be
@@ -2272,6 +2273,25 @@ Elle has no such export, so `#2A4463` is a choice.
 shadow: on the 32 white cards they are decoration, on these three they are what
 makes the card an object rather than a hole. **Do not take the ring off.**
 
+### Two legacy captions, not one flag
+
+A sponsor tuple's fourth field is `False`, `True`, or a caption of its own.
+`True` prints **Original Legacy**, which 21 of the 35 cards carry; a string is
+printed as given. **The two titles are different things** -- `NMF_LEGACY_NOTE`,
+which is Frank's own wording at the foot of the section, says Original Legacy
+is the three-year commitment made at the festival's inception and **Legacy**
+the same commitment made at any time since. So this is a second caption, not a
+second flag, and a card that earns the plain title gets the string rather than
+a `True` that would misstate when the commitment was made.
+
+The Copper Rose and Shorepoint Advisory Group are the first two, both in
+Crescent Moon (Frank, 2026-12-18). Nothing in CSS knew about the wording --
+`.spon-legacy` sets the mono face, the caps and the colour and says nothing
+about length -- so this needed no stylesheet change and `ASSET_VER` did not
+move. Measured at 375, 1024 and 1440: one line everywhere, and on a visual row
+the short caption keeps the same baseline as the long ones, because the
+centring margin makes every card reserve `--spon-h` whatever its own height is.
+
 ### Everything scales from three numbers per tier
 
 `.spon-tier--X` sets `--spon-h` (card height), `--spon-title` (the tier name)
@@ -2325,17 +2345,36 @@ The structure is still a list of **groups** rather than a flat list of tiers,
 because the renderer counts the type ladder across groups and a second heading
 may come back.
 
-Two things that are easy to undo:
+**The asterisk is gone from both the heading and the note** (Frank,
+2026-12-18). It was a footnote marker pairing the two, which is why it sat at
+the end of one and the start of the other, and with a single heading left there
+was nothing for it to disambiguate -- the note already names the title it
+explains. He asked first for it to move to the front of the heading, then to
+come off entirely; **do not restore it** from the pattern, and note that the
+business-donor note beside it never carried one.
 
-- **"Suellen Ward and John Copenhaver" is ONE entry, not two.** The renderer
-  joins a tier's names with commas, so a couple given as a couple has to stay a
-  single string or the page lists them separately.
+Three things that are easy to undo:
+
+- **A couple given as a couple is ONE entry, not two.** The renderer joins a
+  tier's names with commas, so "Suellen Ward &amp; John Copenhaver" has to stay
+  a single string or the page lists them separately. **Both couples on the wall
+  are joined with an ampersand.** That one read "and" until Frank changed it on
+  2026-12-18, the day after "Lisa &amp; Michael Getter" went in with "&" -- so
+  the two forms that briefly sat side by side are not a precedent for mixing
+  them. The Civic TV agendas spell the Getters "Michael &amp; Lisa Getter";
+  that is the Town's own posting, reproduced verbatim as always, and is not a
+  third form to reconcile.
+- **A tier's names are in Frank's order, not sorted.** The $5,000 tier reads
+  alphabetically by chance and the $500 one does not read alphabetically at
+  all, so there is no rule to restore -- a name added to a tier goes on the
+  end unless he says where.
 - **`rank` counts every rung, rendered or not.** An empty tier renders nothing
   at all rather than a heading over empty space, and still consumes its rung so
   the sizes below it do not shift up.
 
 **Both notes are Frank's wording**, with only the typography normalised -- he
-opened each with a closing curly quote and the site's quotes are entities. They
+opened each with a closing curly quote and the site's quotes are entities --
+and, in the donor one, the leading asterisk he asked to have removed. They
 are italicised in CSS and **not** wrapped in `<em>`, which would give a screen
 reader vocal stress for a whole paragraph; same reason book titles on the Book
 Festival page are `<cite>`.

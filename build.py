@@ -47041,7 +47041,7 @@ NMF_SPONSOR_TIERS = [
    False, "circle", 0, 0.707, 0.707, 119, 119),
   ("copper-rose", "The Copper Rose",
    "https://thecopperrosenantucket.com/",
-   False, "rect", 2.42, 0, 0, 238, 98),
+   "Legacy", "rect", 2.42, 0, 0, 238, 98),
   ("daybreak", "DayBreak Nantucket",
    "https://daybreaknantucket.com/",
    False, "rect", 2.6, 0, 0, 291, 98),
@@ -47050,7 +47050,7 @@ NMF_SPONSOR_TIERS = [
    False, "circle", 0, 0.7, 0.714, 118, 120),
   ("shorepoint", "Shorepoint Advisory Group",
    "https://shorepointadvisorygroup.com/",
-   False, "rect", 2.6, 0, 0, 300, 81),
+   "Legacy", "rect", 2.6, 0, 0, 300, 81),
   ("bycasendra", "ByCasendra massage and artistry",
    "https://bycasendra.massagetherapy.com/",
    False, "rect", 2.6, 0, 0, 300, 45),
@@ -47110,7 +47110,7 @@ NMF_LEGACY_NOTE = (
     "&ldquo;Legacy&rdquo;.")
 
 NMF_DONOR_NOTE = (
-    "*&ldquo;Legacy Original Founder Society&rdquo; is a title for donors who "
+    "&ldquo;Legacy Original Founder Society&rdquo; is a title for donors who "
     "made a 5 year financial commitment at the inception of NEW Moon Fest. "
     "Generous individuals who make this commitment anytime may earn the title "
     "of &ldquo;Legacy Sponsors&rdquo;.")
@@ -47118,23 +47118,30 @@ NMF_DONOR_NOTE = (
 # ONE heading over all five tiers. It was two until 2026-12-15, when Frank
 # asked for the text "Star Contributors" to be removed; that heading had
 # carried "Up to $499" alone, so taking it away leaves every tier under
-# "Legacy Original Founder Society*". The structure is still a LIST of
+# "Legacy Original Founder Society". Frank took the asterisk off both the
+# heading and the note under the tiers on 2026-12-18 -- it was a footnote
+# marker pairing the two, and with one heading left there is nothing for
+# it to disambiguate. The structure is still a LIST of
 # groups rather than a single list of tiers, because the renderer counts
 # the type ladder across groups and a second heading may come back.
 #
-# "Suellen Ward and John Copenhaver" is ONE donor entry, not two: the
-# renderer joins a tier's entries with commas, so a couple given as a
-# couple has to stay a single string or the page lists them separately.
+# A couple given as a couple is ONE donor entry, not two: the renderer joins
+# a tier's entries with commas, so "Suellen Ward &amp; John Copenhaver" has to
+# stay a single string or the page lists them separately. Both couples on the
+# wall are joined with an ampersand -- that one was spelled with "and" until
+# Frank changed it on 2026-12-18, the day after the Getters went in with "&".
+# The names inside a tier are in his order, not sorted.
 NMF_DONOR_GROUPS = [
-    ("Legacy Original Founder Society*", [
+    ("Legacy Original Founder Society", [
         ("$15,000 &ndash; $19,999", ["Karen Keelan"]),
-        ("$10,000 &ndash; $14,999", ["Lisa Soeder"]),
-        ("$5,000 &ndash; $9,999",   ["Jill Karp", "Lisa Getter", "Stephanie Serra"]),
-        ("$500 &ndash; $4,999",     ["Suellen Ward and John Copenhaver",
+        ("$10,000 &ndash; $14,999", ["Lisa Soeder",
+                                     "Lisa &amp; Michael Getter"]),
+        ("$5,000 &ndash; $9,999",   ["Jill Karp", "Stephanie Serra"]),
+        ("$500 &ndash; $4,999",     ["Suellen Ward &amp; John Copenhaver",
                                      "Judy Greenberg Seinfeld", "Maria Roach",
                                      "Donna Elle", "Karen Bloomfield",
                                      "Kathy Stevens"]),
-        ("Up to $499",              ["Margaret Thompson"]),
+        ("Up to $499",              ["Margret Thompson"]),
     ]),
 ]
 
@@ -47154,8 +47161,15 @@ def nmf_sponsor_card(sp):
     if slug in NMF_SPONSOR_CARD_BG:
         st.append("--spon-bg:%s" % NMF_SPONSOR_CARD_BG[slug])
     style = ' style="%s"' % ";".join(st) if st else ""
-    cap = ('\n        <span class="spon-legacy">Original Legacy</span>'
-           if legacy else "")
+    # The legacy field is False, True or a caption of its own. True means
+    # "Original Legacy", the 3-year commitment made at the festival's
+    # inception, which is what 21 of the cards carry. A string is printed as
+    # given, which is how "Legacy" -- NMF_LEGACY_NOTE's title for the same
+    # commitment made at any time -- reaches Copper Rose and Shorepoint
+    # (Frank, 2026-12-18). The two titles are different things, so this is a
+    # second caption rather than a second flag.
+    cap = ('\n        <span class="spon-legacy">%s</span>'
+           % ("Original Legacy" if legacy is True else legacy)) if legacy else ""
     return (
         '      <li class="spon-item">\n'
         '        <a class="spon-card spon-card--%s" href="%s" target="_blank"'
