@@ -19,7 +19,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "477"
+ASSET_VER = "481"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -3317,10 +3317,17 @@ def signup_inner():
 # archive above it uses. The crew photo used to run down the right side of this
 # page as a tall sliver; it came out on 2026-10-12 and returned here, a year at
 # a time. A year with no graphic yet shows a note rather than an empty panel.
+#
+# PAVLIN IS SPELLED WITH A V. The brush face the graphics are lettered in draws
+# a V that reads as a U, so both years' artwork looks like it says PAULIN. It
+# does not -- Frank confirmed the spelling on 2026-12-18, after the alt text was
+# "corrected" to match the artwork and had to be put back. Do not re-derive
+# these names from the pictures.
 CREW_YEARS = [
  ("School Yr 25-26", "nsc-crew-25-26.webp",
   "NSC Student Crew &mdash; Adriana, Annie, Ashley, Aspen, Colby, Pavlin, and Santiago"),
- ("School Yr 26-27", "", ""),
+ ("School Yr 26-27", "nsc-crew-26-27.webp",
+  "NSC Student Crew &mdash; Lola, Ian, Pavlin, and Santiago"),
 ]
 def crew_inner():
     btns = "\n".join(
@@ -3888,7 +3895,7 @@ FUNDRAISER_DONATE_URL = next(
 # 2026-12-14 and he corrected it to 9, so all four now agree -- the site had it
 # right. Do not reintroduce the A.
 FUNDRAISER_PAYEE = ["Nantucket Community Television", "9 Bayberry Court", "Nantucket, MA 02554"]
-FUNDRAISER_RAISED = 3435
+FUNDRAISER_RAISED = 3735
 FUNDRAISER_GOAL = 3900
 FUNDRAISER_DONORS_HEAD = "Thank you to those that have contributed!"
 # Frank's order, which is not alphabetical -- left as supplied.
@@ -3906,6 +3913,8 @@ FUNDRAISER_DONORS = [
  "Patrick Kenny",
  "Lisa Getter",
  "Marsha Egan",
+ "John Eboli",
+ "Mark Lucas and Sarah Holton-Roth",
 ]
 
 # The festival's FilmFreeway page. NMF_SUBMIT_URL further down the file holds
@@ -4060,7 +4069,8 @@ NEWS = [
            'here</a>. The Nantucket Sports Connection is proud to present this off-island '
            'coverage of the Whalers Varsity Boys Ice Hockey team as they hit the road for the '
            'first time this season and travel to Norfolk County to take on the Warriors from '
-           'Foxborough.'),
+           'Foxborough. On the mic will be OG NSC broadcaster Chris Morris as he visits from '
+           'his new home in Maine. You won&rsquo;t want to miss this one!'),
 
  dict(img="news-colby-lucas-returns.webp", date="12/17/26",
       alt="A man in a cap and over-ear headphones smiles beside a young man with curly red hair "
@@ -4468,7 +4478,7 @@ def news_section():
         '\n        <div class="press-doc" id="%s">%s</div>' % d
         for d in (item.get("doc") for item in items) if d)
     store = '\n      <div class="news-docs" hidden>%s\n      </div>' % docs if docs else ""
-    slides, copies, dots = [], [], []
+    slides, copies = [], []
     for i, item in enumerate(items):
         first = (i == 0)
         # The first card is on screen the moment the page paints, so it is the
@@ -4478,7 +4488,6 @@ def news_section():
         # off, every other card stays invisible and this one reads as a plain
         # picture and paragraph rather than the section collapsing to nothing.
         cur = " is-current" if first else ""
-        at = ' aria-current="true"' if first else ""
         label = str(i + 1) + " of " + str(n)
         # The card itself goes where its copy's first "click here" goes.
         # Reading it back out of the copy is deliberate: change the link in
@@ -4510,13 +4519,21 @@ def news_section():
             '            <p><span class="newsreel__date">' + item["date"] + '</span>'
             ' &mdash; ' + item["body"] + '</p>\n'
             '          </li>')
-        dots.append(
-            '            <button type="button" class="newsreel__dot' + cur + '"\n'
-            '                    data-newsreel-to="' + str(i) + '"' + at + '\n'
-            '                    aria-label="Show item ' + label + '"></button>')
     chev = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" '
             'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
             'stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>')
+    # Both icons ship in the button and CSS shows one, keyed on aria-pressed,
+    # so the state lives in the attribute a screen reader already reads and
+    # site.js never builds markup. Filled, not stroked like the chevron: two
+    # 2.2px-stroked bars read as four hairlines at 22px.
+    pause_icon = ('<svg class="newsreel__ico newsreel__ico--pause" '
+                  'viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'
+                  '<rect x="6" y="5" width="4" height="14" rx="1.3"/>'
+                  '<rect x="14" y="5" width="4" height="14" rx="1.3"/></svg>')
+    play_icon = ('<svg class="newsreel__ico newsreel__ico--play" '
+                 'viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'
+                 '<path d="M8 5.2a1 1 0 011.5-.87l9 6.8a1 1 0 010 1.74l-9 6.8A1 1 0 '
+                 '018 18.8z"/></svg>')
 
     # The two small cards either side are ONE <img> each, whose src site.js
     # swaps as the big card changes -- not six more copies of the markup. The
@@ -4563,9 +4580,9 @@ def news_section():
         controls = f"""        <div class="newsreel__controls">
           <button type="button" class="newsreel__arrow newsreel__arrow--prev"
                   data-newsreel-prev aria-label="Previous item">{chev}</button>
-          <div class="newsreel__dots">
-{nl.join(dots)}
-          </div>
+          <button type="button" class="newsreel__arrow newsreel__arrow--play"
+                  data-newsreel-toggle aria-pressed="false"
+                  aria-label="Pause the slideshow">{pause_icon}{play_icon}</button>
           <button type="button" class="newsreel__arrow newsreel__arrow--next"
                   data-newsreel-next aria-label="Next item">{chev}</button>
         </div>
@@ -4585,10 +4602,10 @@ def news_section():
 {nl.join(slides)}
           </ul>
 {peek_next}        </div>
-        <ul class="newsreel__copies">
+{controls}        <ul class="newsreel__copies">
 {nl.join(copies)}
         </ul>
-{controls}      </div>{store}
+      </div>{store}
     </div>
   </section>
 """
@@ -4624,12 +4641,14 @@ home_body = f"""<main>
         government to citizens, and students to hands-on learning.</p>
       <div class="hero__watch">
         <span class="hero__watch-label">Click to Watch:</span>
-        <a class="hero-chip" href="videos-civic.html" aria-label="Nantucket Civic TV">
-          <img src="assets/Nantucket_Civic_Television_Logo_4.webp?v={ASSET_VER}" alt="Nantucket Civic Television"></a>
-        <a class="hero-chip" href="videos-nantucket-life.html" aria-label="Nantucket Life">
-          <img src="assets/nantucket-life.webp" alt="Nantucket Life"></a>
-        <a class="hero-chip" href="videos-sports-connection.html" aria-label="Nantucket Sports Connection">
-          <img src="assets/sports-connection.webp" alt="Nantucket Sports Connection"></a>
+        <div class="hero__chips">
+          <a class="hero-chip" href="videos-civic.html" aria-label="Nantucket Civic TV">
+            <img src="assets/Nantucket_Civic_Television_Logo_4.webp?v={ASSET_VER}" alt="Nantucket Civic Television"></a>
+          <a class="hero-chip" href="videos-nantucket-life.html" aria-label="Nantucket Life">
+            <img src="assets/nantucket-life.webp" alt="Nantucket Life"></a>
+          <a class="hero-chip" href="videos-sports-connection.html" aria-label="Nantucket Sports Connection">
+            <img src="assets/sports-connection.webp" alt="Nantucket Sports Connection"></a>
+        </div>
       </div>
     </div>
   </section>
@@ -5327,7 +5346,6 @@ CIVIC_BOARDS = {
    ("PHNa9pkgGfg", "Sep. 17th, 2026 Nantucket Board of Health", 9),
    ("H2eZEov95CM", "Oct. 15th, 2026 Nantucket Board of Health", 10),
    ("VbVDQ1ScJkc", "Nov. 19th, 2026 Nantucket Board of Health", 11),
-   ("56O5qpUCxPE", "Dec. 17th, 2026 Nantucket Board of Health", 12),
   ],
  },
  "Conservation Commission": {
@@ -7234,7 +7252,8 @@ CIVIC_BOARDS = {
    ("UWKCbpltIDk", "Oct. 19th, 2026 Nantucket Planning Board", 10),
    ("EDVCixMtteg", "Nov. 16th, 2026 Nantucket Planning Board", 11),
    ("hOCx4h4BVxU", "Dec. 14th, 2026 Nantucket Planning Board", 12),
-   ("XieYvwjvVyM", "Dec. 17th, 2026 Nantucket Planning Board", 12),
+   ("iT3I23ZQ9gQ",
+    "Dec. 17th, 2026 Nantucket Planning Board (Special Meeting)", 12),
   ],
  },
  "Select Board": {
@@ -27131,25 +27150,7 @@ CIVIC_AGENDAS = {
   "Articles</li><li>Discussion of 2027 Annual Town Meeting Citizen Warrant "
   "Articles</li><li>Committee Reports</li><li>Other Business</li><li>Date of Next Meeting &ndash; "
   "Tuesday, January 5, 2027 @ 4:00 PM (hybrid)</li><li>Adjournment</li></ol>",
- "56O5qpUCxPE":
-  "<p>Thursday, December 17, 2026 at 4:00 PM.</p><ol><li>Call to Order</li><li>Establishment of "
-  "Quorum</li><li>Acceptance of Agenda</li><li>Announcements<ol><li>This Board of Health meeting "
-  "is being audio and video recorded.</li></ol></li><li>Update on Public Comment Questions from "
-  "Previous Board of Health Meetings</li><li>Public Comment*</li><li>New "
-  "Business**</li><li>Director&rsquo;s Report***<ol><li>Measles vaccination recommendations for "
-  "travel to areas with measles outbreaks</li><li>AGS ECHO Alpha-Gal Syndrome course for "
-  "healthcare providers</li></ol></li><li>PFAS<ol><li>Announcement of Nantucket Land &amp; Water "
-  "Council&rsquo;s PFAS Well Testing Reimbursement Program</li><li>Environmental Contamination "
-  "Administrator Update</li></ol></li><li>Variance Requests<ol><li>83 Squam Road&mdash;Variance "
-  "request from Board of Health Regulation Chapter 327-2 requiring a soil absorption system to be "
-  "located more than 100 feet from a wetland.</li></ol></li><li>Other Action Items<ol><li>29 "
-  "South Cambridge St- Release of ACO (Administrative Consent Order) Funds</li><li>72 Arkansas "
-  "Ave &ndash; Septic Loan Request for property location in Madaket Harbor "
-  "Watershed</li></ol></li><li>Discussion Items<ol><li>Progress Update: Somerset Sewer Needs Area "
-  "Information Gathering</li><li>New Biobot Analytics Terms &amp; "
-  "Conditions</li></ol></li><li>Date and Time of Next Meeting<ol><li>January 21, 2027, at 4:00 "
-  "pm</li></ol></li><li>Adjournment</li></ol>",
- "XieYvwjvVyM":
+ "iT3I23ZQ9gQ":
   "<p>Thursday, December 17, 2026, at 4:00 PM.</p><ol><li>Call to order:</li><li>Approval of the "
   "agenda:</li><li>Public Comment: for items not listed on the agenda</li><li>Zoning Articles "
   "Proposed by Citizens for the Nantucket 2026 Annual Town Meeting:<ol><li>Zoning Bylaw "
@@ -33927,36 +33928,36 @@ CIVIC_DESCRIPTIONS = {
   "their $12 million replacement moved up to FY29. Rates and charges slip to January, which moves "
   "the public hearing to February.",
  "eqWGPcMC_vg":
-  "Fifty-one minutes of Select Board business, after which the Nantucket Regional Transit Authority "
-  "advisory board convenes in the same room and the recording runs on through it. Most of the "
+  "Fifty-one minutes of Select Board business, after which the Nantucket Regional Transit "
+  "Authority advisory board convenes in the same room and the recording runs on. Most of the "
   "evening is a cost update on the proposed Department of Public Works facility. Two firms "
   "estimated the revised sixty percent design plans blind and came in 1.7 percent apart, and the "
   "reconciled total is $53 million &mdash; $33.3 million for the primary building, $13.1 million "
-  "for site work and utilities, $3.3 million for Industry Road and Shadbush Road improvements, $1.3 "
-  "million for the salt shed &mdash; with $3.6 million more for design, owner&rsquo;s project "
-  "management and closeout, and a contingency of 5.67 percent. Rooftop solar is dropped now that "
-  "incentives have fallen away, which makes all-electric systems the better life cycle choice, and "
-  "geothermal was set aside over the risk of pipes reaching groundwater. No add alternates are "
-  "carried. The building has been cut by fifty-seven percent but the site only by twenty, because "
-  "the vehicles still have to be stored. The Historic District Commission approved the primary "
-  "building, salt shed and hardscaping without revisions; a public information meeting follows in "
-  "January, then the environmental filing. Much of the discussion is about whether bidding will be "
-  "competitive, and whether housing for a contractor&rsquo;s crew can be mentioned in a bid without "
-  "the state objecting.<br><br>Earlier the board hears that the state has added seventeen "
-  "affordable units to the island&rsquo;s subsidized housing inventory, approves an alternate seat "
-  "on the Sign Advisory Council after a meeting was lost for want of a quorum, and refunds a sewer "
-  "connection permit fee paid for the covenant lot at 11A Equator Drive. One member asks that the "
-  "board&rsquo;s financial policies be reaffirmed, including a general fund debt service target of "
-  "no more than twelve percent, and that departmental budget reviews be run on the model of the "
-  "capital program, warning that debt obligations and shrinking excess levy capacity are narrowing "
-  "the town&rsquo;s choices. Work at Our Island Home began eight days earlier, with "
-  "pre-construction surveys of two neighboring Sherburne Commons cottages recorded against any "
+  "for site work and utilities, $3.3 million for Industry and Shadbush Road improvements, $1.3 "
+  "million for the salt shed &mdash; plus $3.6 million for design, owner&rsquo;s project "
+  "management and closeout, and a 5.67 percent contingency. Rooftop solar is dropped now that "
+  "incentives have fallen away, which makes all-electric systems the better life cycle choice; "
+  "geothermal was set aside over the risk of pipes reaching groundwater. The building has been "
+  "cut by fifty-seven percent but the site only by twenty, because the vehicles still have to be "
+  "stored. The Historic District Commission approved the primary building, salt shed and "
+  "hardscaping without revisions; a public information meeting follows in January, then the "
+  "environmental filing. Much of the discussion is whether bidding will be competitive, and "
+  "whether housing for a contractor&rsquo;s crew can be mentioned in a bid without the state "
+  "objecting.<br><br>Earlier the board hears that the state has added seventeen affordable units "
+  "to the island&rsquo;s subsidized housing inventory, approves an alternate seat on the Sign "
+  "Advisory Council after a meeting was lost for want of a quorum, and refunds a sewer connection "
+  "permit fee paid for the covenant lot at 11A Equator Drive. One member asks that the "
+  "board&rsquo;s financial policies be reaffirmed, including a general fund debt service target "
+  "of no more than twelve percent, and that departmental budget reviews be run on the model of "
+  "the capital program, warning that debt obligations and shrinking excess levy capacity are "
+  "narrowing the town&rsquo;s choices. Work at Our Island Home began eight days earlier, with "
+  "pre-construction surveys of two neighboring Sherburne Commons cottages recorded against a "
   "later dispute about vibration.<br><br>The transit authority then ends the second airport-route "
   "bus it had been deviating for students since September, the schools now running their own "
   "service; hears that the Greenhound building renovation needs Historic District Commission "
-  "approval for a roof, a door and windows before work can start, its funding already in place; and "
-  "is told ridership is up ten percent, at 344,000 rides from July through November against an "
-  "estimate of 550,000 for the year. The maintenance facility design contract is expected to be "
+  "approval for a roof, a door and windows before work can start, its funding already in place; "
+  "and is told ridership is up ten percent, at 344,000 rides from July through November against a "
+  "550,000 estimate for the year. The maintenance facility design contract is expected to be "
   "awarded the following week.",
  "9IJPb8_kuZE":
   "Twenty-two minutes, and one of the two hearings carried over from November is actually heard. "
@@ -34057,13 +34058,97 @@ CIVIC_DESCRIPTIONS = {
   "Committee has concluded its deliberations and allocated the funding available to it. The next "
   "meeting is set for Tuesday, January 5, 2027.",
  "T_F_APxJA2g":
-  "Video description coming soon.",
+  "The County Commissioners and the Select Board are posted for the same sitting and share one "
+  "broadcast, the county&rsquo;s business first. A deed and access easement for Clay Street comes "
+  "off the agenda, the applicant saying it was voted in November 2023 and the confusion never "
+  "explained. A public hearing is opened and closed on the taking by eminent domain of easements "
+  "over the shared driveway at Egan Lane and its layout as a 30-foot public way, no damages "
+  "awarded. The commissioners accept voluntary easements for two multi-use path projects &mdash; "
+  "five of the six private lots needed on Somerset Lane, the sixth possibly to be taken, and both "
+  "on Newtown Road &mdash; and assent to Land Court withdrawal petitions for 21 Sherburne "
+  "Turnpike and 28 Easy Street.<br><br>The Select Board hears that the state has added 17 units "
+  "to the town&rsquo;s subsidized housing inventory, taking it to 8.55% against the 10% goal, and "
+  "recognizes two police dispatchers for a state 911 life saving award. It grants a noise bylaw "
+  "waiver so the Tom Nevers bike path contractor can begin half an hour early, hears that the "
+  "three road and path projects were bid back to back and came in well under the borrowing town "
+  "meeting approved, and accepts a quitclaim deed for a corner lot at 1 Hatch Circle. Public "
+  "comment raises a camera contract, fire water supply, employee time records, dead street "
+  "lights, the capital campaign for Our Island Home and crossings at the rotary.<br><br>The bulk "
+  "of the meeting is the FY2028 general fund budget presentation. The recommended budget is $180 "
+  "million, up 5% on FY2027, with property taxes supplying about 80% of general fund revenue and "
+  "excess levy capacity projected at zero: the town is taxing to the maximum Proposition 2&#189; "
+  "allows. Balancing it took roughly $3 million in savings &mdash; 15 vacant positions left "
+  "unfilled, trimming across 17 departments, consolidations and deferred expense increase "
+  "requests. Debt service rises to $20.14 million and the school budget to $48.4 million. A "
+  "ten-year forecast opens a $3.27 million gap in FY2029 widening to $39.35 million by FY2036, "
+  "and the administration recommends serious consideration of an operating override.<br><br>The "
+  "board does not take that up. Members say the proceeds of the existing Our Island Home and "
+  "solid waste overrides should stay with those purposes or be left as unused levy capacity, "
+  "question the use of free cash for operating costs, and ask for a budget that lives within "
+  "Proposition 2&#189; first, every transfer, department and position examined. Staff reply that "
+  "fixed costs are outside the town&rsquo;s control and that direction is needed on where to "
+  "reduce. A debt service overview follows, and the town manager closes with the week&rsquo;s "
+  "changes to the draft 2027 Town Meeting warrant.",
  "hFHPHq8rQ8g":
-  "Video description coming soon.",
- "XieYvwjvVyM":
-  "Video description coming soon.",
- "56O5qpUCxPE":
-  "Video description coming soon.",
+  "Thirty-three minutes, and the business is almost all issuance. Two hearings are continued as "
+  "the agenda is accepted &mdash; the Land Bank&rsquo;s Falmouth Avenue relocation to February "
+  "4th, 2027, and 145 Wauwinet Road to January 7th &mdash; leaving three notices of intent, none "
+  "of them opposed. At 3, 5 and 7 Sea Street two partially connected structures behind No. 3 are "
+  "to come down and be replaced by a single building raised to flood-zone standards, with walkway "
+  "connections to the two adjoining properties and subsurface infiltration under the driveway to "
+  "meet redevelopment stormwater standards; groundwater was found in only one of three test pits, "
+  "and any dewatering is to be coordinated with the commission and the DPW. At 8 Long Pond Drive "
+  "an addition, a second-story deck and a stone patio with pergola add some 350 square feet "
+  "between the 50- and 75-foot buffers and nothing inside fifty feet, offset by native replanting "
+  "of two lawn areas within the 25-foot buffer in excess of the required ratio; the chair having "
+  "flagged that the filing omitted the waiver those plantings need, it is requested from the "
+  "floor on long-term net benefit. The chair recuses from 189 Eel Point Road, the removal of a "
+  "dwelling and the abandonment of its utilities, and hands the gavel over for it.<br><br>The "
+  "resulting orders carry the commission&rsquo;s usual conditions on lighting, fertilizer, native "
+  "species and photographic monitoring, and the Long Pond Drive order is amended on the spot to "
+  "record the waiver and the finding. Five minor modifications and six certificates of compliance "
+  "follow, each taken in two or three votes so that members can recuse one at a time; two of the "
+  "certificates carry continuing pool conditions read into the record, among them no draining or "
+  "discharge within the commission&rsquo;s jurisdiction and no chemical treatment between "
+  "November 1st and May 1st. An extension for 113 Hummock Pond Road is granted and the minutes of "
+  "December 3rd approved.<br><br>In other business the chair reports that restoration planting "
+  "carried out under an earlier enforcement order looks much better than it did, with more "
+  "growing season needed. The Harbor Plan Update Committee reports that the state approved the "
+  "plan the previous evening, after a process meant to take two years and running closer to four; "
+  "it goes next to the Select Board for an implementation committee, where members press that "
+  "enough of those who drafted it should sit on it and that it be reviewed at five years rather "
+  "than ten. Staff raise a new enforcement matter at 77 Hummock Pond Road, and the items at 21R "
+  "Madaket Road and 16 Meadow Lane are continued to January 7th, 2027.",
+ "iT3I23ZQ9gQ":
+  "A special meeting held as the first public hearing on the citizens&rsquo; zoning articles. The "
+  "hearing on the rear lot subdivision article is opened for procedural purposes only and "
+  "continued to January 7, 2027, the petitioner being unable to attend.<br><br>The zoning map "
+  "amendment at 27 Fairgrounds Road, which would move the property from Residential-10 into "
+  "Commercial Neighborhood, is continued to January 21, 2027 at the applicant&rsquo;s request. "
+  "The applicant explains that a zoning enforcement letter about the parking lot arrived over the "
+  "summer, that the restaurant has stood on the site since 1946 and runs everything it does under "
+  "special permit, and that counsel advised seeking the district which now accommodates larger "
+  "restaurants. The board asks for a voluntary schedule of use restrictions, drafted by that "
+  "counsel and enforceable by the Select Board if town meeting adopts the change, and staff set "
+  "out how such restrictions have been handled before. Two points are pressed: that the island is "
+  "losing commercial property to housing, so a rezoning ought not leave the site free to become "
+  "purely residential; and that the maximum build-out under Commercial Neighborhood, with the "
+  "approved rear lot subdivision, is significantly higher than R-10 allows today. Staff explain "
+  "that an apartment on a lot already in commercial use is allowed by right up to four units, and "
+  "that it is the residential-only case which needs a special permit.<br><br>The storage "
+  "container article &mdash; amending the Use Chart from &ldquo;N&rdquo; to &ldquo;SP&rdquo; for "
+  "storage containers in the Commercial Mid Island district &mdash; is heard in full. The "
+  "petitioner&rsquo;s representative says containers have been permitted by special permit on "
+  "nearby lots for years while the strip in question is not allowed them at all, and that the lot "
+  "has already been flagged for one. The board discusses stacking, screening, color and duration, "
+  "noting that a trailer tied to an active construction site is allowed by right for up to "
+  "eighteen months, that every application is taken on its own merits and must meet the "
+  "underlying district&rsquo;s setbacks, and that conditions can be attached where a location "
+  "calls for them. The hearing is closed and the article given a positive "
+  "recommendation.<br><br>Staff close with the schedule: a draft for the January 7 special "
+  "meeting will be posted as a packet item; the warrant closes around January 20; and the "
+  "sponsored articles go before the Select Board on January 6, leaving only a small window for "
+  "substantive changes.",
 }
 
 
@@ -46956,7 +47041,7 @@ NMF_SPONSOR_TIERS = [
    False, "circle", 0, 0.707, 0.707, 119, 119),
   ("copper-rose", "The Copper Rose",
    "https://thecopperrosenantucket.com/",
-   False, "rect", 2.42, 0, 0, 238, 98),
+   "Legacy", "rect", 2.42, 0, 0, 238, 98),
   ("daybreak", "DayBreak Nantucket",
    "https://daybreaknantucket.com/",
    False, "rect", 2.6, 0, 0, 291, 98),
@@ -46965,7 +47050,7 @@ NMF_SPONSOR_TIERS = [
    False, "circle", 0, 0.7, 0.714, 118, 120),
   ("shorepoint", "Shorepoint Advisory Group",
    "https://shorepointadvisorygroup.com/",
-   False, "rect", 2.6, 0, 0, 300, 81),
+   "Legacy", "rect", 2.6, 0, 0, 300, 81),
   ("bycasendra", "ByCasendra massage and artistry",
    "https://bycasendra.massagetherapy.com/",
    False, "rect", 2.6, 0, 0, 300, 45),
@@ -47025,7 +47110,7 @@ NMF_LEGACY_NOTE = (
     "&ldquo;Legacy&rdquo;.")
 
 NMF_DONOR_NOTE = (
-    "*&ldquo;Legacy Original Founder Society&rdquo; is a title for donors who "
+    "&ldquo;Legacy Original Founder Society&rdquo; is a title for donors who "
     "made a 5 year financial commitment at the inception of NEW Moon Fest. "
     "Generous individuals who make this commitment anytime may earn the title "
     "of &ldquo;Legacy Sponsors&rdquo;.")
@@ -47033,23 +47118,30 @@ NMF_DONOR_NOTE = (
 # ONE heading over all five tiers. It was two until 2026-12-15, when Frank
 # asked for the text "Star Contributors" to be removed; that heading had
 # carried "Up to $499" alone, so taking it away leaves every tier under
-# "Legacy Original Founder Society*". The structure is still a LIST of
+# "Legacy Original Founder Society". Frank took the asterisk off both the
+# heading and the note under the tiers on 2026-12-18 -- it was a footnote
+# marker pairing the two, and with one heading left there is nothing for
+# it to disambiguate. The structure is still a LIST of
 # groups rather than a single list of tiers, because the renderer counts
 # the type ladder across groups and a second heading may come back.
 #
-# "Suellen Ward and John Copenhaver" is ONE donor entry, not two: the
-# renderer joins a tier's entries with commas, so a couple given as a
-# couple has to stay a single string or the page lists them separately.
+# A couple given as a couple is ONE donor entry, not two: the renderer joins
+# a tier's entries with commas, so "Suellen Ward &amp; John Copenhaver" has to
+# stay a single string or the page lists them separately. Both couples on the
+# wall are joined with an ampersand -- that one was spelled with "and" until
+# Frank changed it on 2026-12-18, the day after the Getters went in with "&".
+# The names inside a tier are in his order, not sorted.
 NMF_DONOR_GROUPS = [
-    ("Legacy Original Founder Society*", [
+    ("Legacy Original Founder Society", [
         ("$15,000 &ndash; $19,999", ["Karen Keelan"]),
-        ("$10,000 &ndash; $14,999", ["Lisa Soeder"]),
-        ("$5,000 &ndash; $9,999",   ["Jill Karp", "Lisa Getter", "Stephanie Serra"]),
-        ("$500 &ndash; $4,999",     ["Suellen Ward and John Copenhaver",
+        ("$10,000 &ndash; $14,999", ["Lisa Soeder",
+                                     "Lisa &amp; Michael Getter"]),
+        ("$5,000 &ndash; $9,999",   ["Jill Karp", "Stephanie Serra"]),
+        ("$500 &ndash; $4,999",     ["Suellen Ward &amp; John Copenhaver",
                                      "Judy Greenberg Seinfeld", "Maria Roach",
                                      "Donna Elle", "Karen Bloomfield",
                                      "Kathy Stevens"]),
-        ("Up to $499",              ["Margaret Thompson"]),
+        ("Up to $499",              ["Margret Thompson"]),
     ]),
 ]
 
@@ -47069,8 +47161,15 @@ def nmf_sponsor_card(sp):
     if slug in NMF_SPONSOR_CARD_BG:
         st.append("--spon-bg:%s" % NMF_SPONSOR_CARD_BG[slug])
     style = ' style="%s"' % ";".join(st) if st else ""
-    cap = ('\n        <span class="spon-legacy">Original Legacy</span>'
-           if legacy else "")
+    # The legacy field is False, True or a caption of its own. True means
+    # "Original Legacy", the 3-year commitment made at the festival's
+    # inception, which is what 21 of the cards carry. A string is printed as
+    # given, which is how "Legacy" -- NMF_LEGACY_NOTE's title for the same
+    # commitment made at any time -- reaches Copper Rose and Shorepoint
+    # (Frank, 2026-12-18). The two titles are different things, so this is a
+    # second caption rather than a second flag.
+    cap = ('\n        <span class="spon-legacy">%s</span>'
+           % ("Original Legacy" if legacy is True else legacy)) if legacy else ""
     return (
         '      <li class="spon-item">\n'
         '        <a class="spon-card spon-card--%s" href="%s" target="_blank"'
@@ -68429,6 +68528,41 @@ CPS_PULSE = {
   "for the Milestone Rotary &mdash; a second lane, Ticcoma Way extended to Lovers Lane and a "
   "connection to Old South Road &mdash; and on the question of how much more of the island there "
   "would then be to maintain, and then on a reel of bloopers."),
+ ("Yo3RREp47Ec", "Episode 11, Dec. 18th, 2026",
+  "The top story is Netflix&rsquo;s decision not to make a second season of <cite>The Perfect "
+  "Couple</cite>, the mystery series filmed around Nantucket, which would have been based on Elin "
+  "Hilderbrand&rsquo;s <cite>Swan Song</cite>; Peacock has renewed <cite>The Five-Star "
+  "Weekend</cite> for a second season after its first became a hit. The Steamship Authority is "
+  "having trouble finding a buyer for the MV Governor, a 1954 ferry now used mostly as a backup "
+  "boat: nobody met the $25,000 minimum asking price before the December 8th deadline, a broker "
+  "is to be hired, and the alternatives discussed are selling it for parts or sinking it as an "
+  "artificial reef. The boat was bought in 1997 for $1, and its next major maintenance check, due "
+  "in 2028, could be costly. The authority has also disclosed that the MV Woods Hole suffered "
+  "major damage hitting a channel marker near Hyannis on November 23rd, with extremely low tides "
+  "and operator error both playing a part; repairs are put at about $32,500 and the ferry has "
+  "been out of service since, with the work scheduled for January. The sports desk reports that "
+  "Cyrus Peirce boys and girls basketball played their first regular-season games on Thursday, "
+  "with the scores to come next week, and covers the Celtics beating San Antonio 94&ndash;84 to "
+  "win the Emirates NBA Cup with Jayson Tatum named tournament MVP, the Patriots&rsquo; "
+  "10&ndash;9 home loss to the Vikings before traveling to Kansas City on Monday night, and the "
+  "college football playoff opening tonight with Indiana against BYU. A special report gives the "
+  "standings and recent results in the Dominican Republic&rsquo;s winter baseball league, where "
+  "the Estrellas Orientales lead at 28&ndash;16. Announcements include the school&rsquo;s sixth "
+  "annual holiday elf hunt in the library on Monday morning. The entertainment report marks a "
+  "&ldquo;Doomsday weekend&rdquo; at the Dreamland, with <cite>Dune Part Three</cite> and "
+  "<cite>Avengers: Doomsday</cite> both playing and a screening of <cite>The Polar Express</cite> "
+  "with a visit from Santa, and runs through the Festival of Trees at the Whaling Museum until "
+  "December 31st, Teens on Ice and weekend public skating at the rink, and the fairgrounds&rsquo; "
+  "final Christmas concert on Saturday evening. A storytelling segment closes the month&rsquo;s "
+  "theme with a comic account of Santa Claus, and next month&rsquo;s theme is given as coming of "
+  "age. The forecast is light rain and the low 40s today, a chilly and partly cloudy Saturday and "
+  "sunshine on Sunday. In state news, Massachusetts lawmakers have sent the governor a bill "
+  "banning student cell phone use throughout the school day from next September and limiting "
+  "social media use for children under 14; the island already has a bell-to-bell policy using "
+  "Yondr pouches, and a survey found nine in ten Nantucket teachers noticing fewer phone "
+  "distractions and better classroom learning. The episode closes on rising COVID-19 cases in "
+  "Massachusetts as a new variant spreads, with more than 1,100 positive tests in the last week "
+  "of November, and on this being the last broadcast of 2026."),
  ],
 }
 
