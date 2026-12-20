@@ -19,7 +19,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "481"
+ASSET_VER = "482"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -2485,7 +2485,7 @@ SPORTS_VIDEOS = {
     "24.<br><br>Our live coverage begins at 2:15 with the puck drop set for 2:30pm at Rink 1 of "
     "Foxboro Sports Center, coming to you live both on the NSC YouTube channel as well as on NCTV "
     "HD Channel 1072."
-    , True),
+    , False),
    ("KOzcu1XNaJk", "Nantucket Whalers Boys Ice Hockey vs. North Quincy Raiders - December 12, 2026",
     "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
     "taking on the Raiders from North Quincy in their second visit to the island in the modern "
@@ -3332,7 +3332,7 @@ CREW_YEARS = [
  ("School Yr 25-26", "nsc-crew-25-26.webp",
   "NSC Student Crew &mdash; Adriana, Annie, Ashley, Aspen, Colby, Pavlin, and Santiago"),
  ("School Yr 26-27", "nsc-crew-26-27.webp",
-  "NSC Student Crew &mdash; Lola, Ian, Pavlin, and Santiago"),
+  "NSC Student Crew &mdash; Ava, Ian, Leslie, Lola, Pavlin, and Santiago"),
 ]
 def crew_inner():
     btns = "\n".join(
@@ -5907,20 +5907,13 @@ CIVIC_BOARDS = {
    ("FNun5_w9wzc", "Apr. 25th, 2018 Nantucket Historic District Commission Work Group", 4),
    ("Td_7_pDZleI", "Apr. 26th, 2018 Nantucket Historic District Commission", 4),
    ("drGoiGQOVgc", "May 1st, 2018 Nantucket Historic District Commission", 5),
-   ("mVzNiB5RsWc",
-    "May 2nd, 2018 Nantucket Historic District Commission Organizational Focus Committee", 5),
    ("IepgcTxgMsk", "May 2nd, 2018 Nantucket Historic District Commission (Organizational)", 5),
    ("Sh1lkk3MlZU", "May 8th, 2018 Nantucket Historic District Commission", 5),
-   ("SeQ_R-1pKRw", "May 9th, 2018 Nantucket Historic District Commission Organizational", 5),
    ("JmxZ1TYd1c4", "May 9th, 2018 Nantucket Historic District Commission (Organizational)", 5),
    ("dQpDLsxQozA", "May 15th, 2018 Nantucket Historic District Commission", 5),
-   ("aG9T1FNY5DU",
-    "May 16th, 2018 Nantucket Historic District Commission Organizational Focus Committee", 5),
    ("UmsOrDl6uXg", "May 16th, 2018 Nantucket Historic District Commission (Organizational)", 5),
    ("6aQeP0iYzQc", "May 22nd, 2018 Nantucket Historic District Commission", 5),
-   ("AhxX7hM4LP8", "May 23rd, 2018 Nantucket Historic District Commission Organizational", 5),
    ("tuDyJGgHPOk", "May 23rd, 2018 Nantucket Historic District Commission (Organizational)", 5),
-   ("oHPveO8hGmQ", "May 29th, 2018 Nantucket Historic District Commission", 5),
    ("KDJNBKyq2Qw", "May 29th, 2018 Nantucket Historic District Commission", 5),
    ("CEV8IZFER2E", "May 31st, 2018 Nantucket Historic District Commission", 5),
    ("qHMucnq9eSE", "Jun. 5th, 2018 Nantucket Historic District Commission", 6),

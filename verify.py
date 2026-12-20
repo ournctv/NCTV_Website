@@ -972,6 +972,105 @@ def _():
     return bad
 
 
+@check("news-pin-nodate-until",
+       "a pinned news card is first, prints no date if asked, and states its removal day")
+def _():
+    # Three NEWS fields went in together on 2026-12-20, for the holiday-closure
+    # card: pin= (first, and no age test), nodate= (the paragraph does not open
+    # with the posting date) and until= (the day the card comes off).
+    #
+    # Each of the three is invisible when it silently stops working. A pin that
+    # no longer sorts leaves the card wherever the list puts it; a nodate that
+    # stops being read puts a date back at the head of a notice Frank asked to
+    # be dateless; an until that is not written into the markup leaves the
+    # browser nothing to act on, and the card then sits on the live site until
+    # somebody rebuilds -- which over this particular span is 1/4/27, because
+    # the office is shut.
+    import datetime as _dt
+    bad = []
+    src = open("build.py", encoding="utf-8").read()
+    m = re.search(r"^NEWS = \[.*?^\]", src, re.S | re.M)
+    if not m:
+        return ["NEWS list not found in build.py"]
+    block = m.group(0)
+    home = pages()["index.html"]
+
+    if "kept.sort(key=lambda it: 0 if it.get(\"pin\") else 1)" not in src:
+        bad.append("news_live() no longer sorts pinned cards to the front, so "
+                   "pin= has stopped meaning FIRST")
+
+    # Every entry's fields, in list order, so the pinned one can be located.
+    entries = re.findall(r'dict\(img="([^"]+)"(.*?)\n\s*body=', block, re.S)
+    pinned = [(img, rest) for img, rest in entries if "pin=True" in rest]
+    for img, rest in pinned:
+        if "until=" not in rest:
+            bad.append("%s is pinned but carries no until=, and a pinned card "
+                       "never expires by itself" % img)
+        # A pinned card has to be the one the page opens on -- but only while
+        # it is still ON the page. Once its until= day arrives the build drops
+        # it and the entry keeps its pin=True, which is correct and must not
+        # fail every build from that day until Frank takes the entry out. This
+        # branch is why: it fired on exactly that state when the dates were
+        # tested forward on 2026-12-20.
+        if ('src="assets/' + img) in home:
+            first = re.search(r'<li class="newsreel__slide is-current".*?src="assets/([^"?]+)',
+                              home, re.S)
+            if first and first.group(1) != img:
+                bad.append("%s is pinned and live but index.html opens on %s"
+                           % (img, first.group(1)))
+
+    for img, rest in entries:
+        um = re.search(r'until="(\d{1,2})/(\d{1,2})/(\d{2})"', rest)
+        if um:
+            iso = "20%s-%02d-%02d" % (um.group(3), int(um.group(1)), int(um.group(2)))
+            live = ('src="assets/' + img) in home
+            if live and home.count('data-news-until="%s"' % iso) < 2:
+                bad.append("%s has until=%s but index.html does not carry "
+                           'data-news-until="%s" on both its slide and its copy, '
+                           "so the browser cannot remove it from a page built "
+                           "earlier" % (img, um.group(0), iso))
+            # A card already past its day must not be on the page at all.
+            gone = _dt.date(2000 + int(um.group(3)), int(um.group(1)), int(um.group(2)))
+            if live and _dt.date.today() >= gone:
+                bad.append("%s is past its until= date (%s) and is still on "
+                           "index.html" % (img, gone))
+        if "nodate=True" in rest and ('src="assets/' + img) in home:
+            # Find this card's own copy and check it opens on the body text.
+            idx = [e[0] for e in entries].index(img)
+            copies = re.findall(r'<li class="newsreel__copy[^"]*"[^>]*>\s*<p>(.{0,30})',
+                                home, re.S)
+            order = re.findall(r'<li class="newsreel__slide[^"]*"[^>]*>.*?src="assets/([^"?]+)',
+                               home, re.S)
+            if img in order:
+                pos = order.index(img)
+                if pos < len(copies) and 'class="newsreel__date"' in copies[pos]:
+                    bad.append("%s is nodate=True but its paragraph still opens "
+                               "with the posting date" % img)
+
+        # nolink=True must actually keep the picture out of an <a>. The card
+        # takes its link from the FIRST href in its own paragraph, so a nolink
+        # that stopped being read would not fail loudly -- the picture would
+        # just quietly start sending readers to whatever that first link is.
+        if "nolink=True" in rest and ('src="assets/' + img) in home:
+            slide = re.search(
+                r'<li class="newsreel__slide[^"]*"[^>]*>(?:(?!</li>).)*?src="assets/'
+                + re.escape(img), home, re.S)
+            if slide and "newsreel__link" in slide.group(0):
+                bad.append("%s is nolink=True but its picture is still wrapped "
+                           "in a link" % img)
+
+    js = open("site.js", encoding="utf-8").read()
+    if "function initNewsExpiry" not in js:
+        bad.append("site.js has no initNewsExpiry(), so a card with until= "
+                   "survives on a page built before its day")
+    else:
+        order = js.index("initNewsExpiry();"), js.index("initNewsreel();")
+        if order[0] > order[1]:
+            bad.append("initNewsExpiry() runs AFTER initNewsreel(); the reel "
+                       "would be wired to a card that is about to be removed")
+    return bad
+
+
 @check("school-dates-descending", "every School Videos list is newest-first by its titles' dates")
 def _():
     # Added 2026-11-05, when Frank had the whole page put newest-first. Until

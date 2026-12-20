@@ -985,14 +985,39 @@ the usual rule. See the naming rules in the video-description notes.
 alt)` — behind the same year buttons the archive above it uses. A year listed
 with an empty filename renders a note instead of an empty panel, so a year can
 be reserved before its artwork exists. 25-26 is seven crew members on one
-2000x1200 card; 26-27 is four, and its card is 2000x661.
+2000x1200 card; 26-27 is **six since 2026-12-20**, on a 2000x1200 card of its
+own. It was four on a 2000x661 card until that day, when Frank replaced it —
+Ava and Leslie joined the four who were already on it.
 
-**Frank's export carries the artwork at the top of a 2000x1200 canvas and
-leaves the rest transparent**, so a year with fewer people arrives with a tall
-empty tail — 539 blank rows on the 26-27 one. **Crop to the content before
-encoding**; he asks for it. Keep the alpha: the card's corners are rounded and
-transparent, and a crop that loses it paints them black. Encode at **q88**,
-which puts the file at 0.091 bytes/px, the same density as the 25-26 card.
+**The source is Frank's own PNG, not the chat attachment.** Both years are
+exported to `~/My Drive/Website/Sports/Sports Student Crew/`, as
+`Student Crew <year>_2.png`. The file he attaches to the message is a WebP the
+app re-encoded from it, so encoding from the attachment is a second lossy pass
+for nothing. Look in that folder first and match it to the attachment by
+downscaled pixel distance — 0.59 mean per channel on the 26-27 swap, which is
+what one WebP pass costs.
+
+**Frank's export MAY carry the artwork at the top of a 2000x1200 canvas and
+leave the rest transparent**, so a year with fewer people can arrive with a
+tall empty tail — 539 blank rows on the four-person 26-27 one. **Measure the
+alpha before cropping, and do not assume either way**: the six-person
+replacement fills the whole canvas and needed no crop at all, and cropping to
+the alpha bbox is a no-op on it rather than a mistake. Keep the alpha: the
+card's corners are rounded and transparent, and a crop that loses it paints
+them black.
+
+**Encode at q88.** The density that comes out follows the artwork and is not a
+target to hit: the seven-person card lands at 0.0913 bytes/px and the
+six-person one at 0.0796, at the same quality and with the same fidelity
+(mean per-channel error 1.52 against the PNG either way). The compression
+method is not the explanation — method 4 and method 6 differ by 3% here. A
+card that compresses lighter than its neighbour is a flatter picture, not an
+under-encode.
+
+**Both cards render at 1.87x on a 1440px window** — 1072px wide from a 2000px
+file — which is under the site's 2x rule and is a known, accepted shortfall
+rather than something a swap introduced. It is 5.97x at 375px. Check it after
+a swap only to confirm the number has not got worse.
 
 **PAVLIN IS SPELLED WITH A V.** The brush face these graphics are lettered in
 draws a V that reads as a U, so both years' artwork appears to say PAULIN. It
@@ -1235,6 +1260,59 @@ to go that way; they carry `tabindex="-1"` and `aria-hidden="true"`, so the
 keyboard and a screen reader get the arrows instead of being offered the same
 move twice. They drop away below 900px, where three cards cannot share the
 row and still leave the middle one readable.
+
+### Four fields that override the ordinary card
+
+A `NEWS` entry normally needs `img`, `date`, `alt` and `body`, and the fourteen-day
+rule and the list order do the rest. Four fields change that, and the
+holiday-closure card of 2026-12-20 carries all four.
+
+- **`pin=True` means FIRST, and it means no age test.** Frank: *"please pin it
+  so that it remains the first update that appears on the homepage."* Position
+  would otherwise just be the entry's place in `NEWS`, so a card he added the
+  next day with a newer date would displace it and the pin would quietly stop
+  doing the thing it was set for. `news_live()` sorts pinned cards to the front
+  with a **stable** sort, so everything unpinned keeps the list's own order.
+- **`until="MM/DD/YY"` is the day the card comes off, and it BEATS `pin`.**
+  Without it a pinned card never expires at all &mdash; that is what pinning
+  means &mdash; so **a pin with no `until` is a card nobody will remember to
+  take down**, and `verify.py` fails on one. The card is gone **on** that date,
+  not after it: *"On 1/3/27 starts, please remove this update."*
+- **`nodate=True` drops the date from the head of the paragraph.** Frank:
+  *"please do not show a date as the first text in this description. This
+  breaks protocol. Please keep the posting date hidden."* **`date=` is still
+  required and still carries the real day** &mdash; it is what orders the list
+  and what `news-dates-descending` reads. `nodate=` governs the paragraph only.
+
+- **`nolink=True` keeps the picture a plain picture.** The card normally links
+  to wherever the **first** `href` in its own paragraph goes, which is read
+  back out of the copy rather than stored twice. That is right for a card whose
+  copy is about one video and wrong for a notice that happens to mention two:
+  on the holiday card the picture would have sent a reader from *the office is
+  shut* to a basketball broadcast. Frank asked for it off. The paragraph's own
+  links are untouched, and with no `<a>` around it the picture also loses the
+  hover lift and the pointer cursor, which is the honest signal.
+
+**`until=` is enforced in two places, and both are needed** &mdash; the same
+arrangement the fundraiser block uses, for the same reason. `news_live()` drops
+the card at **build** time, which covers an ordinary day. `initNewsExpiry()` in
+`site.js` removes it in the **browser** from a page that was built earlier,
+which is what actually fires here: the holiday card is due off on 1/3/27 and
+**the office is shut until 1/4**, so there is no build on the day it is meant
+to go.
+
+That function runs **before `initNewsreel()`**, which reads its slides and
+copies out of the DOM &mdash; so by the time the reel is wired the card is
+simply not there and every index, label and peek describes what is really
+left. It restates the `N of M` labels and promotes a new `is-current`, because
+both were baked in by `build.py` against the longer list. Doing any of this
+after the reel is wired would mean re-indexing a running carousel instead.
+
+**A pinned card that has passed its `until` day is a normal state, not a
+fault.** The build drops it and the entry keeps `pin=True` until Frank takes it
+out, so `verify.py`'s "pinned card is first" assertion only applies while the
+card is still on the page. It was written the other way first and would have
+failed every build from 1/3/27 onward.
 
 **To add an item, put it at the top of `NEWS` in build.py.** The list is in
 newest-first order by the date printed on the graphic itself, and everything

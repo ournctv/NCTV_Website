@@ -19,7 +19,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "481"
+ASSET_VER = "482"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -2118,17 +2118,22 @@ SPORTS_VIDEOS = {
    ("LVuEY91AhWQ", "Nantucket Whalers Boys Basketball vs. Dennis-Yarmouth Dolphins - December 18, 2026",
     "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball squad as they play "
     "their 2026-27 home opener against the Dolphins from over on the Lower Cape.<br><br>Nantucket "
-    "comes off a banner 2025-26 season with a 70% win rate, losing only one game at home to "
-    "achieve a 14-6 record and bagging a 71-53 win in their first MIAA Division 3 appearance "
-    "against Oakmont; they fell 67-61 to Swampscott in the Round of 32 after scoring a "
-    "buzzer-beater to force overtime.<br><br>The Whalers swept last year&rsquo;s series against "
-    "Dennis-Yarmouth by a combined score of 149-85, and are 10-4 in head-to-head play since 2019. "
-    "The Dolphins went 7-12 and sat out the tourney last year; while qualifying for the Div. 3 "
-    "playoffs in 2024 &amp; 2025, they fell in their first game to Tantasqua and Medway, "
-    "respectively.<br><br>Our live coverage begins at 4:45pm with tipoff set for 5 from from John "
-    "J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
+    "emerges from a banner 2025-26 season with a 70% win rate, losing only one game at home to "
+    "achieve a 14-6 record and bagging a 71-53 win in their first MIAA Division 3 tournament "
+    "appearance against Oakmont; they fell 67-61 to Swampscott in the Round of 32 after scoring a "
+    "buzzer-beater to force overtime.<br><br>This new Whalers squad (short an unprecedented 12 "
+    "players from last year due to nine graduations and three transfers) comes home 0-2 after a "
+    "bitter 67-65 loss to Nauset last week, followed by a 71-36 shellacking administered by "
+    "Falmouth on Tuesday. Coach Willis Ferreira, entering his 15th year at the helm, looks to "
+    "right the ship against the 1-1 Dolphins, who likewise fell to Nauset on Wednesday, though "
+    "they did manage a 45-43 upset over Carver to start their season on Monday.<br><br>The Whalers "
+    "swept last year&rsquo;s series against Dennis-Yarmouth by a combined score of 149-85, and are "
+    "10-4 in head-to-head play since 2019. The Dolphins went 7-12 and sat out the tourney last "
+    "year; while qualifying for the Div. 3 playoffs in 2024 &amp; 2025, they fell in their first "
+    "game to Tantasqua and Medway, respectively.<br><br>Our live coverage begins at 4:45pm with "
+    "tipoff set for 5 from from John J. O&rsquo;Neill Gymnasium, coming to you live both on the "
+    "NSC YouTube channel as well as on NCTV HD Channel 1072."
+    , False),
   ],
  },
  "Girls Hockey": {
@@ -3327,7 +3332,7 @@ CREW_YEARS = [
  ("School Yr 25-26", "nsc-crew-25-26.webp",
   "NSC Student Crew &mdash; Adriana, Annie, Ashley, Aspen, Colby, Pavlin, and Santiago"),
  ("School Yr 26-27", "nsc-crew-26-27.webp",
-  "NSC Student Crew &mdash; Lola, Ian, Pavlin, and Santiago"),
+  "NSC Student Crew &mdash; Ava, Ian, Leslie, Lola, Pavlin, and Santiago"),
 ]
 def crew_inner():
     btns = "\n".join(
@@ -5902,20 +5907,13 @@ CIVIC_BOARDS = {
    ("FNun5_w9wzc", "Apr. 25th, 2018 Nantucket Historic District Commission Work Group", 4),
    ("Td_7_pDZleI", "Apr. 26th, 2018 Nantucket Historic District Commission", 4),
    ("drGoiGQOVgc", "May 1st, 2018 Nantucket Historic District Commission", 5),
-   ("mVzNiB5RsWc",
-    "May 2nd, 2018 Nantucket Historic District Commission Organizational Focus Committee", 5),
    ("IepgcTxgMsk", "May 2nd, 2018 Nantucket Historic District Commission (Organizational)", 5),
    ("Sh1lkk3MlZU", "May 8th, 2018 Nantucket Historic District Commission", 5),
-   ("SeQ_R-1pKRw", "May 9th, 2018 Nantucket Historic District Commission Organizational", 5),
    ("JmxZ1TYd1c4", "May 9th, 2018 Nantucket Historic District Commission (Organizational)", 5),
    ("dQpDLsxQozA", "May 15th, 2018 Nantucket Historic District Commission", 5),
-   ("aG9T1FNY5DU",
-    "May 16th, 2018 Nantucket Historic District Commission Organizational Focus Committee", 5),
    ("UmsOrDl6uXg", "May 16th, 2018 Nantucket Historic District Commission (Organizational)", 5),
    ("6aQeP0iYzQc", "May 22nd, 2018 Nantucket Historic District Commission", 5),
-   ("AhxX7hM4LP8", "May 23rd, 2018 Nantucket Historic District Commission Organizational", 5),
    ("tuDyJGgHPOk", "May 23rd, 2018 Nantucket Historic District Commission (Organizational)", 5),
-   ("oHPveO8hGmQ", "May 29th, 2018 Nantucket Historic District Commission", 5),
    ("KDJNBKyq2Qw", "May 29th, 2018 Nantucket Historic District Commission", 5),
    ("CEV8IZFER2E", "May 31st, 2018 Nantucket Historic District Commission", 5),
    ("qHMucnq9eSE", "Jun. 5th, 2018 Nantucket Historic District Commission", 6),

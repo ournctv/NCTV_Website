@@ -19,7 +19,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "481"
+ASSET_VER = "483"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -2485,7 +2485,7 @@ SPORTS_VIDEOS = {
     "24.<br><br>Our live coverage begins at 2:15 with the puck drop set for 2:30pm at Rink 1 of "
     "Foxboro Sports Center, coming to you live both on the NSC YouTube channel as well as on NCTV "
     "HD Channel 1072."
-    , True),
+    , False),
    ("KOzcu1XNaJk", "Nantucket Whalers Boys Ice Hockey vs. North Quincy Raiders - December 12, 2026",
     "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
     "taking on the Raiders from North Quincy in their second visit to the island in the modern "
@@ -3332,7 +3332,7 @@ CREW_YEARS = [
  ("School Yr 25-26", "nsc-crew-25-26.webp",
   "NSC Student Crew &mdash; Adriana, Annie, Ashley, Aspen, Colby, Pavlin, and Santiago"),
  ("School Yr 26-27", "nsc-crew-26-27.webp",
-  "NSC Student Crew &mdash; Lola, Ian, Pavlin, and Santiago"),
+  "NSC Student Crew &mdash; Ava, Ian, Leslie, Lola, Pavlin, and Santiago"),
 ]
 def crew_inner():
     btns = "\n".join(
@@ -4064,6 +4064,25 @@ AWARD_PRESS_RELEASE = (
 )
 
 NEWS = [
+ # Pinned first and dateless, both at Frank's request, 2026-12-20: "please do
+ # not show a date as the first text in this description ... please pin it so
+ # that it remains the first update ... from today through 1/2/27. On 1/3/27
+ # starts, please remove this update." until= is that last sentence, and it
+ # beats the pin; nodate= is the first. date= is still 12/20/26 because the
+ # list is ordered by it and news-dates-descending reads it.
+ dict(img="news-holiday-closure.webp", date="12/20/26",
+      pin=True, nodate=True, nolink=True, until="01/03/27",
+      alt="NCTV will be closed for the holidays, 12/24/26 to 1/1/27. "
+          "We will re-open on 1/4/27. We wish you a very happy holidays!",
+      body="NCTV&rsquo;s offices will be closed <strong>from Thursday, 12/24/26 "
+           "to Friday, 1/1/27.</strong> This closure will not affect our TV channels nor "
+           "our LIVE broadcast of the Boys Basketball vs. Westport game on "
+           "12/28/26 @ 2:30pm (<a href=\"https://www.youtube.com/watch?v=kAQueAJz7eE\" "
+           "target=\"_blank\" rel=\"noopener\">click here</a> to watch) nor our "
+           "LIVE broadcast of the Boys Hockey vs. Plymouth game on 1/2/27 "
+           "@ 2pm (<a href=\"https://www.youtube.com/watch?v=yB2ALlvworI\" "
+           "target=\"_blank\" rel=\"noopener\">click here</a> to watch). Our "
+           "offices will reopen on Monday, 1/4/27."),
  dict(img="news-hockey-foxborough.webp", date="12/18/26",
       alt="The Nantucket Sports Connection logo above the word Presents, over the empty ice of a "
           "floodlit arena, with the Nantucket Whalers W and the Foxborough Warriors helmet either "
@@ -4381,6 +4400,26 @@ def news_live(today=None):
             print("  news: hiding %s (%s, hide=True)"
                   % (item["img"], item["date"]))
             continue
+        # until= is a removal DATE and it beats pin=, so a pinned card still
+        # comes off on the day Frank named rather than standing there until
+        # somebody remembers the flag. It is written out as its own field
+        # instead of being left to the age test below, because a reader of
+        # the entry can then see the day the card goes without adding
+        # NEWS_MAX_AGE_DAYS to date= in their head. The card is gone ON that
+        # date, not after it: Frank, 2026-12-20, "On 1/3/27 starts, please
+        # remove this update."
+        if item.get("until"):
+            try:
+                gone = datetime.datetime.strptime(item["until"], "%m/%d/%y").date()
+            except ValueError:
+                print("  news: KEEPING %s -- cannot read its until %r"
+                      % (item["img"], item["until"]))
+                kept.append(item)
+                continue
+            if today >= gone:
+                print("  news: dropping %s (until=%s has arrived)"
+                      % (item["img"], item["until"]))
+                continue
         if item.get("pin"):
             print("  news: pinning %s (%s, pin=True, no age test)"
                   % (item["img"], item["date"]))
@@ -4399,6 +4438,13 @@ def news_live(today=None):
                   % (item["img"], item["date"], age))
         else:
             kept.append(item)
+    # pin= also puts the card FIRST, which is what Frank means by pinning one:
+    # "please pin it so that it remains the first update that appears on the
+    # homepage" (2026-12-20). Position would otherwise be its place in NEWS,
+    # so a card added later with a newer date would displace it and the pin
+    # would quietly stop doing the thing it was set for. sort() is stable, so
+    # every unpinned card keeps the order the list gives it.
+    kept.sort(key=lambda it: 0 if it.get("pin") else 1)
     return kept
 
 
@@ -4504,7 +4550,14 @@ def news_section():
         # second "click here" opens the press release over the page, and the
         # picture should go to the video, which is the first link in its
         # copy.
-        href = re.search(r'href="([^"]+)"', item["body"])
+        # nolink=True keeps the picture a plain picture even though the copy
+        # has links in it. Frank, 2026-12-20: "please make sure this polaroid
+        # update photo does not link to anything." Without it the card would
+        # take the FIRST href in its paragraph, which on the holiday card is
+        # one of two game broadcasts -- so the picture would send a reader to
+        # a basketball stream from a notice about the office being shut.
+        href = (None if item.get("nolink")
+                else re.search(r'href="([^"]+)"', item["body"]))
         img = ('<img class="newsreel__img"\n'
                '                   src="assets/' + item["img"] + '?v=' + ASSET_VER + '"\n'
                '                   width="1080" height="1300"' + load + '\n'
@@ -4514,15 +4567,34 @@ def news_section():
                    '                 target="_blank" rel="noopener">\n'
                    '                ' + img + '\n'
                    '              </a>')
+        # A card carrying until= states it in the markup as well, in ISO, so
+        # initNewsExpiry() can take it off a page that was BUILT EARLIER. The
+        # build-time drop above is not enough on its own: Frank's offices are
+        # shut from 12/24 to 1/4, so nobody will rebuild on the day this card
+        # is due to go. Same two-sided arrangement as the fundraiser block.
+        gone = ""
+        if item.get("until"):
+            try:
+                gone = ' data-news-until="%s"' % (
+                    datetime.datetime.strptime(item["until"], "%m/%d/%y")
+                    .date().isoformat())
+            except ValueError:
+                gone = ""
+        # A card may print NO date. Frank, 2026-12-20: "please do not show a
+        # date as the first text in this description ... keep the posting date
+        # hidden." date= still carries the day, because it is what orders the
+        # list and what news-dates-descending reads -- nodate= governs the
+        # paragraph only, never the ordering.
+        lead = ("" if item.get("nodate") else
+                '<span class="newsreel__date">' + item["date"] + '</span> &mdash; ')
         slides.append(
-            '            <li class="newsreel__slide' + cur + '" role="group"\n'
+            '            <li class="newsreel__slide' + cur + '" role="group"' + gone + '\n'
             '                aria-roledescription="slide" aria-label="' + label + '">\n'
             '              ' + img + '\n'
             '            </li>')
         copies.append(
-            '          <li class="newsreel__copy' + cur + '">\n'
-            '            <p><span class="newsreel__date">' + item["date"] + '</span>'
-            ' &mdash; ' + item["body"] + '</p>\n'
+            '          <li class="newsreel__copy' + cur + '"' + gone + '>\n'
+            '            <p>' + lead + item["body"] + '</p>\n'
             '          </li>')
     chev = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" '
             'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '

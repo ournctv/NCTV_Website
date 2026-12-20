@@ -100,6 +100,57 @@ function initFundraiserDeadline(){
   if(el.textContent !== text) el.textContent = text;
 }
 
+/* ---------- a news card with a removal date ----------
+   The carousel's own fourteen-day expiry runs at BUILD time, which is enough
+   for an ordinary card: the site is rebuilt most days, so one leaves within a
+   day of its date. It is not enough for a card whose removal day Frank has
+   named, because the day he named can fall while nobody is building -- the
+   holiday-closure card is due off on 1/3/27 and the office is shut until the
+   4th. So a card carrying until= states it in the markup too and this takes
+   it off a page that was built earlier, the same two-sided arrangement
+   initFundraiserDeadline() uses on the campaign block.
+
+   It runs BEFORE initNewsreel(), which reads its slides and copies out of the
+   DOM -- so by the time the reel is wired the card is simply not there and
+   every index, label and peek describes what is really left. Doing it
+   afterwards would mean re-indexing a running reel instead. */
+function initNewsExpiry(){
+  const dated = [...document.querySelectorAll("[data-news-until]")];
+  if(!dated.length) return;
+  let today;
+  try{
+    const parts = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",
+      year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    const get = t => parts.find(p => p.type === t).value;
+    today = get("year") + "-" + get("month") + "-" + get("day");
+  }catch(e){ return; }
+  // Both sides compare two UTC midnights built from two date strings, so a
+  // DST boundary inside the span cannot move the answer by a day.
+  const now = Date.parse(today + "T00:00:00Z");
+  if(!isFinite(now)) return;
+  let dropped = false;
+  dated.forEach(el => {
+    const until = el.getAttribute("data-news-until");
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(until)) return;
+    const gone = Date.parse(until + "T00:00:00Z");
+    // Gone ON the day, not after it -- "On 1/3/27 starts, please remove".
+    if(isFinite(gone) && now >= gone){ el.remove(); dropped = true; }
+  });
+  if(!dropped) return;
+  const box = document.querySelector("[data-newsreel]");
+  if(!box) return;
+  const slides = [...box.querySelectorAll(".newsreel__slide")];
+  const copies = [...box.querySelectorAll(".newsreel__copy")];
+  // The "N of M" labels and is-current were baked in by build.py against the
+  // longer list, so both have to be restated or the reel announces positions
+  // that no longer exist and may start on nothing at all.
+  slides.forEach((s, i) => s.setAttribute("aria-label", (i + 1) + " of " + slides.length));
+  if(slides.length && !slides.some(s => s.classList.contains("is-current"))){
+    slides[0].classList.add("is-current");
+    if(copies.length) copies[0].classList.add("is-current");
+  }
+}
+
 function refreshFooterYear(){
   const el = document.getElementById("footer-year");
   if(!el) return;
@@ -1081,6 +1132,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(nav) wireNav(nav);
   refreshFooterYear();
   initFundraiserDeadline();
+  initNewsExpiry();
   initNewsreel();
   initAuxSponsors();
   initReveal();

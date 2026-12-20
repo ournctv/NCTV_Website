@@ -19,7 +19,9 @@ What it checks
 --------------
 Every `2026-MM-DD` in the live docs that is ATTRIBUTED to a decision -- "Frank
 asked", "Frank's rule of", "at the site owner's request", "(Frank, DATE)" and
-the like -- must have a `**MM-DD -- ` entry in DECISIONS.md.
+the like -- must have an entry in DECISIONS.md, written either as
+`**MM-DD -- headline.**` or as a `## MM-DD -- headline` heading. Both forms are
+in the file; the entry's shape is not the thing being checked.
 
 A bare date is NOT enough to trigger it. "measured 2026-12-09" and "the block
 was 40 on 2026-12-07" are observations, not decisions, and demanding an entry
@@ -90,7 +92,12 @@ def main():
     verbose = "--verbose" in sys.argv
     with open(DECISIONS, encoding="utf-8") as fh:
         dec = fh.read()
-    have = set(re.findall(r"^\*\*(\d{2})-(\d{2}) ", dec, re.M))
+    # Two entry forms are in the file and both count: the dominant
+    # `**MM-DD -- headline.**` and the `## MM-DD -- headline` heading that the
+    # 12-18 entries use. Matching only the first reported 12-19 as unrecorded on
+    # 2026-12-19 when its entry was written as a heading -- a false alarm about
+    # presentation, which is the fastest way to get a check switched off.
+    have = set(re.findall(r"^(?:\*\*|## )(\d{2})-(\d{2}) ", dec, re.M))
 
     found = {}
     for path in SOURCES:
@@ -122,7 +129,8 @@ def main():
               % (mo, da, ", ".join(sorted(found[(mo, da)]))))
     print("")
     print("Write each one up in DECISIONS.md, in its month's section, in date")
-    print("order, as **MM-DD " + u"—" + " headline.** Say what was decided, quote Frank's")
+    print("order, as **MM-DD " + u"—" + " headline.** (a `## MM-DD` heading also")
+    print("counts). Say what was decided, quote Frank's")
     print("own words where they are the point, and name what it replaced or")
     print("reversed. Do not satisfy this check with a stub: a date with no")
     print("reasoning behind it is worse than an absent one, because the next")
