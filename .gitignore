@@ -11,6 +11,16 @@
 # build.py.bak_desc8 and build.py.bak2025agendas spellings.
 *.bak*
 
+# Run snapshots. PROTOCOLS section 6 keeps one restore point per protocol leg,
+# made by  cp build.py "build.py.$1"  -- build.py.00-before, build.py.01-after-SC,
+# build.py.04-final-b and so on. None of them carries a literal ".bak", so the
+# rule above never matched them and 92 reached GitHub: 494 MB, and the live site
+# served build.py.00-before as a 5.7 MB download until 2026-12-22. Adding the
+# rule does not untrack what is already committed -- that needs git rm --cached.
+# The helper only ever copies build.py; if it is ever pointed at another file,
+# add that name here too.
+build.py.*
+
 # Full-resolution originals. Kept so the WebP files in assets/ can be
 # regenerated at a different size later. Too large to publish, and the site
 # never loads them. image-originals/ normally sits outside this folder; it is
