@@ -21,6 +21,7 @@ script rather than a look.
 
 import ast
 import collections
+import datetime
 import math
 import os
 import re
@@ -773,28 +774,26 @@ def card_dates(name):
     return card_dates._c[name]
 
 
-def card_order(page, fallback=None, table_name=None, undated_ok=None,
-               forward_marker=None):
-    """Every list on one page in its own direction, by the date in each title.
+def card_order(page, fallback=None, table_name=None, undated_ok=None):
+    """Every list on one page newest-first, by the date in each title.
 
-    Newest-first is the default and the rule on the Civic and School pages.
-    `forward_marker` is the one exception, and it applies only to the Sports
-    page's per-team season lists. Given a string, each panel is read in TWO
-    parts, which is the scheme Frank set out on 2026-12-07:
+    ONE rule for all three pages -- Civic, School and Sports. A game still to
+    come is dated by its scheduled date like any other card, so it sorts above
+    the games already played rather than into a second section.
 
-        the game archive first, NEWEST-first -- the game just played at the top
-        then the games still to come, OLDEST-first -- the next one up first
+    This replaced a two-part scheme on 2026-12-17. From 2026-12-07 the Sports
+    page alone read its per-team lists as the archive newest-first and then
+    the games still to come oldest-first, so a scheduled game sat BELOW the
+    game last played; Frank saw the Dec. 19th hockey game under the Dec. 12th
+    one and asked for plain newest-first throughout, with the Spotlights the
+    only exception. He was shown what it does to his own 2026-12-07 worked
+    example -- Dec 21, Dec 18, Dec 28, Jan 6 ... becomes Feb 12 first and
+    Dec 18 last -- and chose it anyway, which is the third position he has
+    taken on this question and a return to his 2026-11-05 one.
 
-    A card is "still to come" when its article carries the marker
-    (SPORT_UPCOMING). So after Dec. 21st the Boys Basketball 26-27 list reads
-    Dec 21, Dec 18, then Dec 28, Jan 6 and on -- his own worked example.
-
-    The two degenerate cases need no special handling and are why this is one
-    rule rather than two. A season not yet started is all "to come" and reads
-    purely forward, which is what he asked for the same day, reversing his
-    2026-11-05 answer that an all-upcoming season should lead with the
-    furthest-away game. A finished season has an empty second part and reads
-    purely newest-first, like every other list on the site.
+    So `upcoming` no longer affects position at all. Flipping the flag when a
+    game airs is now the whole of healing a card: nothing has to move, which
+    is what the old scheme made necessary.
 
     A "list" is one innermost panel -- one year on the Sports page, one
     quarter of one year on the Civic page. Checking the page as a whole would
@@ -818,8 +817,9 @@ def card_order(page, fallback=None, table_name=None, undated_ok=None,
     said on 2026-11-21 must carry no date finer than a school year. Such a
     card is skipped instead of failed. It is deliberately a predicate on the
     title and not a list of ids: the rule is about a kind of video, so a
-    third Spotlight needs no edit here. Skipping is only safe while each one
-    sits alone in its panel, which `sports-spotlight-undated` is what checks.
+    third Spotlight needs no edit here. Skipping is safe because every
+    Spotlight sits at the HEAD of its panel, which `sports-spotlight-undated`
+    is what checks -- a card that is first cannot be out of order.
 
     Equal dates pass. Two meetings on one day is ordinary -- the Select Board
     met twice on Jul. 17th 2024 -- and nothing in the page decides which of
@@ -836,14 +836,13 @@ def card_order(page, fallback=None, table_name=None, undated_ok=None,
         t = re.search(r'<h3 class="watch-episode__title">(.*?)</h3>', m.group(0), re.S)
         v = re.search(r'(?:v=|youtu\.be/|embed/)([A-Za-z0-9_-]{11})', m.group(0))
         buckets[(inner[0], inner[2])].append(
-            (t.group(1) if t else "(no title)", v.group(1) if v else None,
-             bool(forward_marker) and forward_marker in m.group(0)))
+            (t.group(1) if t else "(no title)", v.group(1) if v else None))
     if not buckets:
         return ["%s: no panelled card lists found -- has the markup changed?" % page]
     bad, dateless = [], []
     for (start, label), cards in sorted(buckets.items()):
         dated = []
-        for title, vid, _up in cards:
+        for title, vid in cards:
             d = title_date(title)
             if d is None and fallback is not None:
                 d = fallback.get(vid)
@@ -857,35 +856,14 @@ def card_order(page, fallback=None, table_name=None, undated_ok=None,
                         % (page, label, title[:60], table_name))
                     continue
             if d:
-                dated.append((title, d, _up))
-        def misordered(seq, newest_first, why):
-            for i in range(1, len(seq)):
-                if (seq[i][1] > seq[i - 1][1]) if newest_first \
-                        else (seq[i][1] < seq[i - 1][1]):
-                    bad.append("%s, panel %s: %r sits below %r -- %s"
-                               % (page, label, seq[i][0][:60],
-                                  seq[i - 1][0][:60], why))
-
-        if forward_marker is None:
-            misordered(dated, True, "the list is newest-first by the date in "
-                                    "the title")
-            continue
-        # Sports: the archive, newest-first, then the games still to come,
-        # oldest-first. An aired game below one still to come breaks the split
-        # itself, so say that rather than complaining about a date order.
-        first_up = next((i for i, c in enumerate(dated) if c[2]), len(dated))
-        for title, _d, up in dated[first_up:]:
-            if not up:
-                bad.append("%s, panel %s: %r is a game that has aired but "
-                           "sits below a game still to come -- the archive "
-                           "comes first, then the schedule"
-                           % (page, label, title[:60]))
-        misordered(dated[:first_up], True,
-                   "the game archive is newest-first, the game just played at "
-                   "the top")
-        misordered([c for c in dated[first_up:] if c[2]], False,
-                   "the games still to come are oldest-first, the next one up "
-                   "first")
+                dated.append((title, d))
+        for i in range(1, len(dated)):
+            if dated[i][1] > dated[i - 1][1]:
+                bad.append("%s, panel %s: %r sits below %r -- the list is "
+                           "newest-first by the date in the title, a game "
+                           "still to come included"
+                           % (page, label, dated[i][0][:60],
+                              dated[i - 1][0][:60]))
     return dateless + bad
 
 
@@ -903,6 +881,194 @@ def _():
     # on any undated card missing from it.
     return card_order("videos-civic.html", card_dates("CIVIC_CARD_DATES"),
                       "CIVIC_CARD_DATES")
+
+
+CIVIC_DESC_CEILING = 2800
+TOWN_MEETING_BOARD = "Annual/Special Town Meeting"
+
+
+def town_meeting_ids():
+    """The video ids on the Annual/Special Town Meeting board.
+
+    Read by id and never by title: "Town Meeting" also appears in two Finance
+    Committee titles and three Public Forum ones, so matching the phrase would
+    exempt five cards that the ceiling does govern.
+    """
+    if not hasattr(town_meeting_ids, "_c"):
+        src = open("build.py", encoding="utf-8").read()
+        m = re.search(r'^ "%s": \{.*?^ \},$' % re.escape(TOWN_MEETING_BOARD),
+                      src, re.S | re.M)
+        if not m:
+            raise ValueError("%s not found in CIVIC_BOARDS" % TOWN_MEETING_BOARD)
+        town_meeting_ids._c = set(
+            re.findall(r'\("([A-Za-z0-9_-]{11})",', m.group(0)))
+        if not town_meeting_ids._c:
+            raise ValueError("%s parsed as empty" % TOWN_MEETING_BOARD)
+    return town_meeting_ids._c
+
+
+@check("civic-desc-ceiling",
+       "no Civic TV description runs past %d characters" % CIVIC_DESC_CEILING)
+def _():
+    # Frank's rule of 2026-12-18. The Dec 16 Select Board sitting -- the
+    # County Commissioners and the Select Board in one broadcast, 3h15m, with
+    # a whole FY2028 budget presentation in it -- came out at 5,443 characters
+    # against a page whose previous longest was 2,825. A description three
+    # times its neighbours' length is a house-style break that nothing else
+    # catches: it builds, it renders, and the ten-line clamp hides it.
+    #
+    # It measures the BUILT page, not CIVIC_DESCRIPTIONS, for two reasons.
+    # The literal is not the whole description -- the HDC entries are
+    # HDC_SUMMARY_PREFIX + "..." and gain their lead at build time, which is
+    # also why ast.literal_eval cannot read that dict. And the rendered
+    # paragraph is what a reader actually gets.
+    #
+    # Annual and Special Town Meeting are exempt by Frank's own instruction:
+    # those cards carry the Town's warrant and action summary in the document
+    # overlay rather than a description written here. They hold no
+    # CIVIC_DESCRIPTIONS entry today, so the exemption is doing nothing yet --
+    # it is here so that adding one later does not fail a build.
+    exempt = town_meeting_ids()
+    bad = []
+    for art in re.findall(r'<article class="watch-episode".*?</article>',
+                          pages()["videos-civic.html"], re.S):
+        vid = re.search(r'class="watch-episode__link"[^>]*'
+                        r'href="https://youtu\.be/([A-Za-z0-9_-]{11})', art)
+        desc = re.search(r'<p class="watch-episode__desc">(.*?)</p>', art, re.S)
+        if not vid or not desc:
+            continue
+        if vid.group(1) in exempt:
+            continue
+        n = len(desc.group(1))
+        if n > CIVIC_DESC_CEILING:
+            bad.append("%s runs %d characters, %d over the %d ceiling"
+                       % (vid.group(1), n, n - CIVIC_DESC_CEILING,
+                          CIVIC_DESC_CEILING))
+    return bad
+
+
+@check("newsreel-plays-on-load",
+       "the home carousel ships playing, with a pause button that is not pressed")
+def _():
+    # Frank, 2026-12-18: "The default upon loading should be that the slideshow
+    # plays." The runtime default is `let paused = false` in site.js; this
+    # guards the half of it that lives in the markup, which has to agree --
+    # a button shipped aria-pressed="true" would show the play mark and
+    # announce itself as pressed over a reel that is in fact running.
+    bad = []
+    home = pages()["index.html"]
+    m = re.search(r'<button[^>]*data-newsreel-toggle[^>]*>', home)
+    if not m:
+        return ["index.html has no newsreel pause button"]
+    btn = m.group(0)
+    if 'aria-pressed="false"' not in btn:
+        bad.append("the pause button does not ship aria-pressed=\"false\", "
+                   "so the page claims to load paused")
+    if 'aria-label="Pause the slideshow"' not in btn:
+        bad.append("the pause button does not ship the Pause label")
+    js = open("site.js", encoding="utf-8").read()
+    if not re.search(r"\blet paused = false\b", js):
+        bad.append("site.js no longer starts the newsreel with paused = false")
+    return bad
+
+
+@check("news-pin-nodate-until",
+       "a pinned news card is first, prints no date if asked, and states its removal day")
+def _():
+    # Three NEWS fields went in together on 2026-12-20, for the holiday-closure
+    # card: pin= (first, and no age test), nodate= (the paragraph does not open
+    # with the posting date) and until= (the day the card comes off).
+    #
+    # Each of the three is invisible when it silently stops working. A pin that
+    # no longer sorts leaves the card wherever the list puts it; a nodate that
+    # stops being read puts a date back at the head of a notice Frank asked to
+    # be dateless; an until that is not written into the markup leaves the
+    # browser nothing to act on, and the card then sits on the live site until
+    # somebody rebuilds -- which over this particular span is 1/4/27, because
+    # the office is shut.
+    import datetime as _dt
+    bad = []
+    src = open("build.py", encoding="utf-8").read()
+    m = re.search(r"^NEWS = \[.*?^\]", src, re.S | re.M)
+    if not m:
+        return ["NEWS list not found in build.py"]
+    block = m.group(0)
+    home = pages()["index.html"]
+
+    if "kept.sort(key=lambda it: 0 if it.get(\"pin\") else 1)" not in src:
+        bad.append("news_live() no longer sorts pinned cards to the front, so "
+                   "pin= has stopped meaning FIRST")
+
+    # Every entry's fields, in list order, so the pinned one can be located.
+    entries = re.findall(r'dict\(img="([^"]+)"(.*?)\n\s*body=', block, re.S)
+    pinned = [(img, rest) for img, rest in entries if "pin=True" in rest]
+    for img, rest in pinned:
+        if "until=" not in rest:
+            bad.append("%s is pinned but carries no until=, and a pinned card "
+                       "never expires by itself" % img)
+        # A pinned card has to be the one the page opens on -- but only while
+        # it is still ON the page. Once its until= day arrives the build drops
+        # it and the entry keeps its pin=True, which is correct and must not
+        # fail every build from that day until Frank takes the entry out. This
+        # branch is why: it fired on exactly that state when the dates were
+        # tested forward on 2026-12-20.
+        if ('src="assets/' + img) in home:
+            first = re.search(r'<li class="newsreel__slide is-current".*?src="assets/([^"?]+)',
+                              home, re.S)
+            if first and first.group(1) != img:
+                bad.append("%s is pinned and live but index.html opens on %s"
+                           % (img, first.group(1)))
+
+    for img, rest in entries:
+        um = re.search(r'until="(\d{1,2})/(\d{1,2})/(\d{2})"', rest)
+        if um:
+            iso = "20%s-%02d-%02d" % (um.group(3), int(um.group(1)), int(um.group(2)))
+            live = ('src="assets/' + img) in home
+            if live and home.count('data-news-until="%s"' % iso) < 2:
+                bad.append("%s has until=%s but index.html does not carry "
+                           'data-news-until="%s" on both its slide and its copy, '
+                           "so the browser cannot remove it from a page built "
+                           "earlier" % (img, um.group(0), iso))
+            # A card already past its day must not be on the page at all.
+            gone = _dt.date(2000 + int(um.group(3)), int(um.group(1)), int(um.group(2)))
+            if live and _dt.date.today() >= gone:
+                bad.append("%s is past its until= date (%s) and is still on "
+                           "index.html" % (img, gone))
+        if "nodate=True" in rest and ('src="assets/' + img) in home:
+            # Find this card's own copy and check it opens on the body text.
+            idx = [e[0] for e in entries].index(img)
+            copies = re.findall(r'<li class="newsreel__copy[^"]*"[^>]*>\s*<p>(.{0,30})',
+                                home, re.S)
+            order = re.findall(r'<li class="newsreel__slide[^"]*"[^>]*>.*?src="assets/([^"?]+)',
+                               home, re.S)
+            if img in order:
+                pos = order.index(img)
+                if pos < len(copies) and 'class="newsreel__date"' in copies[pos]:
+                    bad.append("%s is nodate=True but its paragraph still opens "
+                               "with the posting date" % img)
+
+        # nolink=True must actually keep the picture out of an <a>. The card
+        # takes its link from the FIRST href in its own paragraph, so a nolink
+        # that stopped being read would not fail loudly -- the picture would
+        # just quietly start sending readers to whatever that first link is.
+        if "nolink=True" in rest and ('src="assets/' + img) in home:
+            slide = re.search(
+                r'<li class="newsreel__slide[^"]*"[^>]*>(?:(?!</li>).)*?src="assets/'
+                + re.escape(img), home, re.S)
+            if slide and "newsreel__link" in slide.group(0):
+                bad.append("%s is nolink=True but its picture is still wrapped "
+                           "in a link" % img)
+
+    js = open("site.js", encoding="utf-8").read()
+    if "function initNewsExpiry" not in js:
+        bad.append("site.js has no initNewsExpiry(), so a card with until= "
+                   "survives on a page built before its day")
+    else:
+        order = js.index("initNewsExpiry();"), js.index("initNewsreel();")
+        if order[0] > order[1]:
+            bad.append("initNewsExpiry() runs AFTER initNewsreel(); the reel "
+                       "would be wired to a card that is about to be removed")
+    return bad
 
 
 @check("school-dates-descending", "every School Videos list is newest-first by its titles' dates")
@@ -923,22 +1089,24 @@ def _():
     return card_order("videos-school.html")
 
 
-@check("sports-dates-ordered", "each Sports season reads game archive newest-first, then games still to come oldest-first")
+@check("sports-dates-ordered", "every Sports season list is newest-first by its titles' dates")
 def _():
     # Here the order really is in the data, so this check and a glance at
-    # SPORTS_VIDEOS agree.
+    # SPORTS_VIDEOS agree. On the Civic and School pages the renderer does the
+    # reversing and only the built page can be trusted; here a card is where
+    # the literal puts it.
     #
-    # Frank set the scheme for these per-team lists on 2026-12-07: the game
-    # archive first, newest-first, then the games still to come, oldest-first.
-    # His worked example -- after Dec. 21st, Boys Basketball reads Dec 21,
-    # Dec 18, then Dec 28 -- is the test case in card_order's docstring.
+    # Frank, 2026-12-17: "Each video list on the Sports Connection page should
+    # be ordered from newest (top) to oldest (bottom). The only exceptions are
+    # the spotlights which should always appear at the top." So a game still
+    # to come sorts by its scheduled date like anything else, and this is now
+    # the same rule the other two pages use -- see card_order, which lost its
+    # two-part branch the same day.
     #
-    # The same day he reversed his 2026-11-05 answer, which had put the
-    # furthest-away game at the top of an all-upcoming season. Both of today's
-    # panels fall out of the one rule: a season not yet started is all
-    # schedule and reads forward, a finished season is all archive and reads
-    # newest-first. So nothing here names a season or a sport, and next winter
-    # needs no edit.
+    # That REPLACED his 2026-12-07 scheme, under which the schedule ran
+    # oldest-first below the archive. Do not restore it from an older comment:
+    # it was reversed knowingly, with his own worked example put in front of
+    # him first.
     #
     # The fallback table makes this total: 27 cards carry no date in the
     # title, and passing SPORT_CARD_DATES both places them and fails on any
@@ -949,8 +1117,7 @@ def _():
     # sports-spotlight-undated below.
     return card_order("videos-sports-connection.html",
                       card_dates("SPORT_CARD_DATES"), "SPORT_CARD_DATES",
-                      undated_ok=is_spotlight,
-                      forward_marker=sport_upcoming_text())
+                      undated_ok=is_spotlight)
 
 
 def is_spotlight(title):
@@ -985,11 +1152,19 @@ def _():
     #     but a date put there to satisfy a checker is still a date the site
     #     associates with the video, and the next reader would take it for a
     #     fact. This is the check that would have caught the easy wrong fix.
-    #  3. Each Spotlight sits ALONE in its panel. That is what makes it safe
-    #     for sports-dates-ordered to skip them: a single card cannot be
-    #     out of order. Add a second card to Cross Country or Golf and this
-    #     fails, which is the signal to decide how an undated feature sorts
-    #     against dated games BEFORE the page quietly picks for you.
+    #  3. Every Spotlight sits at the HEAD of its panel, above every dated
+    #     card. That is what makes it safe for sports-dates-ordered to skip
+    #     them: a card that is first cannot be out of order, however the
+    #     cards under it are dated.
+    #
+    #     This was "sits ALONE in its panel" until 2026-12-12, which was a
+    #     placeholder for a decision nobody had had to make yet. Then a third
+    #     Spotlight arrived -- Varsity Boys Ice Hockey -- for a panel that
+    #     already held a dated game, and Frank settled it: "Since it doesn't
+    #     have a specific game date, please make it the top hockey video for
+    #     the 2026-2027 school year." So an undated feature sorts above the
+    #     fixtures, and the check now enforces the position rather than
+    #     forbidding the company.
     out = []
     h = pages()["videos-sports-connection.html"]
     spans = panel_spans(h, ("year-panel", "quarter-panel"))
@@ -1019,15 +1194,20 @@ def _():
                 out.append("panel %s: %r is in SPORT_CARD_DATES -- a Spotlight "
                            "is undated on purpose, so it needs no sort date "
                            "and must not be given one" % (label, title[:60]))
-        if spots and len(cards) > 1:
-            out.append("panel %s: %d Spotlight card(s) share the panel with %d "
-                       "other card(s) -- sports-dates-ordered skips an "
-                       "undated Spotlight, which is only safe while it sits "
-                       "alone" % (label, len(spots), len(cards) - len(spots)))
+        if spots and len(cards) > len(spots):
+            lead = [t for t, _v in cards[:len(spots)]]
+            trailing = [t for t in (t for t, _v in cards) if is_spotlight(t)
+                        and t not in lead]
+            if trailing:
+                out.append("panel %s: Spotlight %r sits below a dated card -- an "
+                           "undated Spotlight goes at the TOP of its panel "
+                           "(Frank, 2026-12-12), which is what lets "
+                           "sports-dates-ordered skip it"
+                           % (label, trailing[0][:60]))
     if not seen:
         out.append("no Spotlight cards found on the Sports page -- there are "
-                   "two (Cross Country and Varsity Golf); has a title been "
-                   "reworded?")
+                   "three (Cross Country, Varsity Golf and Varsity Boys Ice "
+                   "Hockey); has a title been reworded?")
     return out
 
 
@@ -1124,6 +1304,74 @@ def _():
         if name != page and sentence in html:
             bad.append("%s says %r, and only the Sports Connection page should"
                        % (name, sentence))
+    return bad
+
+
+@check("sports-upcoming-window",
+       "no upcoming game is carded more than 7 calendar days ahead of today")
+def _():
+    # Frank's rule, 2026-12-11: "only displays upcoming videos that will take
+    # place within 7 days from an execution of Update_SC." Step 1(c) cards every
+    # scheduled stream inside that window and step 4 removes one that has fallen
+    # outside it; this is the check that the page reflects both.
+    #
+    # SEVEN CALENDAR DAYS, not 168 hours. Frank chose calendar days so that a
+    # game does not drop out because a run happened at 12:20 rather than at
+    # 17:00, so the comparison is on dates and a game late on the seventh day
+    # passes. On 2026-12-11 that kept Boys Basketball at 16:45 on the 18th,
+    # which a strict 7x24 window would have thrown out.
+    #
+    # ONLY THE FORWARD EDGE IS CHECKED, and that is a decision, not an
+    # omission. A scheduled card can only ever move TOWARD the window as time
+    # passes, so the forward edge cannot fail merely because nobody has run
+    # Update_SC lately -- it fails when a run carded something it should not
+    # have, or when NSC rescheduled a game later. The backward edge behaves the
+    # opposite way: a game that aired yesterday leaves a card dated in the past
+    # and still flagged upcoming until the next sweep heals it, so checking it
+    # would fail the build on an ordinary un-refreshed site and block work with
+    # nothing to do with Sports. Healing is step 4's, and sports-upcoming-lead
+    # already proves the flags and the page agree.
+    #
+    # The date comes from the TITLE, because that is the only date the repo
+    # holds -- release_timestamp lives on YouTube and is not stored here. Step 4
+    # re-syncs a scheduled card's title to release_date on every run, so in a
+    # maintained state the two agree. They can disagree between runs, which is
+    # exactly what txPt6UGEmeY did (titled October 20 for a stream scheduled
+    # November 2), so the message says to read release_date before acting and
+    # never to delete on the title alone.
+    today = datetime.date.today()
+    edge = today + datetime.timedelta(days=7)
+    bad = []
+    for sport, years in sports_videos().items():
+        for year, cards in years.items():
+            for vid, title, _desc, up in cards:
+                if not up:
+                    continue
+                ymd = title_date(title)
+                if ymd is None:
+                    bad.append("%s (%s, %s) is flagged upcoming but its title "
+                               "carries no date, so the 7-day window cannot be "
+                               "tested on it -- an upcoming card is a scheduled "
+                               "game and should print the date NSC scheduled"
+                               % (vid, sport, year))
+                    continue
+                try:
+                    when = datetime.date(*ymd)
+                except ValueError:
+                    bad.append("%s (%s, %s) is flagged upcoming and its title "
+                               "parses to the impossible date %r"
+                               % (vid, sport, year, ymd))
+                    continue
+                if when > edge:
+                    bad.append("%s (%s, %s) is flagged upcoming and dated %s, "
+                               "%d day(s) past the window edge %s (today %s "
+                               "plus 7 calendar days) -- read the stream's "
+                               "release_date first, then remove the card and "
+                               "archive its tuple the way Update_SC step 4 "
+                               "says; it goes back when the game is a week out"
+                               % (vid, sport, year, when.isoformat(),
+                                  (when - edge).days, edge.isoformat(),
+                                  today.isoformat()))
     return bad
 
 

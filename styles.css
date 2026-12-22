@@ -352,6 +352,50 @@ p{margin:0 0 1.1em}
   transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .hero-chip img{max-height:90px;max-width:300px;width:auto;height:auto;object-fit:contain;display:block}
 .hero-chip:hover{transform:translateY(-4px);box-shadow:0 18px 34px -14px rgba(0,0,0,.65)}
+/* The three channel buttons are wrapped in .hero__chips, which is what lets
+   the phone rule below hold all three on one line while the "Click to Watch:"
+   label keeps a line of its own.
+
+   Above the breakpoint the wrapper is display:contents, so the chips are once
+   again direct flex items of .hero__watch and the desktop layout is exactly
+   what it was before the wrapper existed -- Frank asked for a phone change
+   only. Making it a real flex row here instead was tried and is NOT
+   equivalent: between about 621 and 780px the whole block then wraps as one
+   unit, which pushes the label onto a line of its own at widths where it used
+   to sit beside the first two logos. */
+.hero__chips{display:contents}
+/* Frank, 2026-12-18: all three on one row on a phone. They cannot be sized by
+   one shared height, because the logos' aspect ratios are 1:1, 1.18:1 and
+   3.45:1 -- at 375px they measure 108, 124 and 318 against a 335px column and
+   stack three deep.
+
+   So the row is nowrap and the chips are left to SHRINK. Flex shrinks items in
+   proportion to their flex-basis, and each chip's basis is its own logo's
+   natural width, so the three come out proportional to their aspect ratios and
+   the logos all land at very nearly one height (measured 49.2, 50.0 and 50.8 at
+   375px). Nothing here encodes those ratios: swap a logo for one of another
+   shape and the row re-solves itself. A height computed from the ratios would
+   have been one number to get wrong every time an asset changed.
+
+   Three things this needs, none of them optional:
+   - min-width:0, or each chip's default min-width:auto floors it at its own
+     content width and nothing shrinks at all.
+   - max-width:100% and height:auto on the image, so the logo follows the chip
+     down instead of overflowing it.
+   - the base rule's max-height:90px must SURVIVE. It is what makes each
+     chip's flex-basis its logo's aspect ratio rather than its file's pixel
+     width, and the three files are not one density -- 370x370, 500x425 and
+     720x209. Clearing it to none was tried: the shrink then followed 370 /
+     500 / 720 and the logos landed at 66, 76 and 37px tall instead of level.
+   - height:auto on the chip, since the 108px of the desktop rule would leave
+     a 50px logo floating in a 108px card.
+   align-items:stretch keeps all three cards the same height as the tallest,
+   which is what the fixed height did on the desktop. */
+@media (max-width:620px){
+  .hero__chips{display:flex;flex-wrap:nowrap;align-items:stretch;gap:8px;width:100%}
+  .hero-chip{min-width:0;height:auto;padding:6px;border-radius:12px}
+  .hero-chip img{max-width:100%;height:auto}
+}
 
 /* video hero banner for channel pages (reuses hero media/fallback/scrim) */
 .vhero{position:relative;min-height:min(58vh,540px);display:flex;align-items:flex-end;
@@ -1061,11 +1105,13 @@ th[aria-sort="descending"] .shows__sort::after{opacity:1}
    rather than being held to a reading measure the way body copy is. */
 .shorts-notice__text,.newsreel__signup,.nmf-submit-notice{margin:0;font-family:var(--mono);
   font-size:20px;line-height:1.65;color:var(--green-deep)}
-.shorts-notice__text a,.newsreel__signup a,.nmf-submit-notice a{color:var(--green-deep);text-decoration:underline;
+.shorts-notice__text a,.newsreel__signup a,.nmf-submit-notice a,
+.fundraiser__give a{color:var(--green-deep);text-decoration:underline;
   text-underline-offset:2px}
 .shorts-notice__text a:hover,.shorts-notice__text a:focus-visible,
 .newsreel__signup a:hover,.newsreel__signup a:focus-visible,
-.nmf-submit-notice a:hover,.nmf-submit-notice a:focus-visible{color:var(--ink)}
+.nmf-submit-notice a:hover,.nmf-submit-notice a:focus-visible,
+.fundraiser__give a:hover,.fundraiser__give a:focus-visible{color:var(--ink)}
 /* 37px is 4px plus one 33px line of the notice: Frank asked on 2026-10-29
    for a clear line of space between it and the intro paragraph above. */
 [data-page="events-shorts-fest.html"] .section.shorts-notice{padding-block:24px 10px}
@@ -1101,6 +1147,7 @@ th[aria-sort="descending"] .shows__sort::after{opacity:1}
 .nmf-photos .section__head,
 .nmf-team .section__head,
 .nmf-women .section__head,
+.nmf-featured .section__head,
 .nmf-auction .section__head{margin-bottom:clamp(10px,1.6vw,18px)}
 /* Meet the Team's eyebrow is an <h2>, not the <span> every other section title
    is, so that its role labels can be <h3> without skipping a heading level.
@@ -1114,10 +1161,14 @@ th[aria-sort="descending"] .shows__sort::after{opacity:1}
    move -- 2026-11-08.
 
    Notable Nantucket Women joined it the same day, for the same reason: its
-   eyebrow is an <h2> so that each woman's name can be an <h3>. Add a third
-   section with a heading eyebrow and it belongs on this list too. */
+   eyebrow is an <h2> so that each woman's name can be an <h3>. Featured
+   Videos joined on 2026-12-15 when Frank asked for it behind a "Watch Now"
+   subtitle, for the same reason again -- every card title in it is an <h3>.
+   Add another section with a heading eyebrow and it belongs here too. */
 .nmf-team .section__head .eyebrow,
-.nmf-women .section__head .eyebrow{margin-top:0}
+.nmf-women .section__head .eyebrow,
+.nmf-featured .section__head .eyebrow,
+.nmf-sponsors2026 .section__head .eyebrow{margin-top:0}
 /* Three New Moon headings set at the collapsible summary's size rather than
    the section heading's -- Frank, 2026-10-25, taking "See the latest New Moon
    updates." as the measure. The clamp is copied from .pastsel__year>summary
@@ -2182,12 +2233,274 @@ a.cfn-funds__mark:focus-visible img{transform:scale(1.09)}
    under it. This rule comes after that one, so it wins on margin. */
 .newsreel__signup{margin-bottom:calc(clamp(20px,2.6vw,32px) + 10px)}
 /* Every news card has aged out, so the reel and the label under this sentence
-   are not written at all, and that bottom gap has nothing left to lead to.
-   Zero it and the section's own bottom padding becomes the whole gap, exactly
-   as in every other section. news_section() puts .home-news--bare on the
-   section only in that case -- see NEWS_MAX_AGE_DAYS in build.py. Specificity
-   0,2,0 beats the rule above, and it sits after it as well. */
-.home-news--bare .newsreel__signup{margin-bottom:0}
+   are not written at all. The gap is KEPT anyway, which it was not before
+   2026-12-14: the fundraiser block now follows the sentence in both of
+   news_section()'s paths, so there is always something under it to lead to.
+   Zeroing it here would jam the sentence against the fundraiser's top edge in
+   exactly the case nobody looks at. There is deliberately NO rule here now --
+   an empty declaration block reads as a mistake and would confuse verify.py's
+   selector splitting. If the fundraiser is ever removed, put back
+   `.home-news--bare .newsreel__signup{margin-bottom:0}`. */
+
+/* ----------------------------------------------------------------------
+   MEMBER EQUIPMENT FUNDRAISER
+   Under the mailing-list sentence on the home page (Frank, 2026-12-14).
+
+   It sits inside the news section's own .wrap, so it needs no width of its
+   own. Three stacked blocks: the photo and the copy as a row, the progress
+   bar, then the donor roll.
+
+   The bar's fill is an inline width written by fundraiser_section() from
+   FUNDRAISER_RAISED and FUNDRAISER_GOAL -- the same way the sponsor
+   hotspots carry theirs. Nothing here hard-codes a percentage, so updating
+   the total is one integer in build.py and no CSS at all.
+   ---------------------------------------------------------------------- */
+.fundraiser{background:var(--paper);border:1px solid var(--sand);border-radius:16px;
+  padding:clamp(20px,2.6vw,30px);margin:0 0 clamp(28px,3.4vw,42px)}
+/* Photo left, title and summary right. The photo takes a fixed flex basis
+   rather than a percentage so the copy beside it keeps a readable measure at
+   every desktop width; it is capped at 520px, which is half the file's 1040px
+   and so exactly 2x density. */
+.fundraiser__top{display:flex;gap:clamp(18px,2.4vw,28px);align-items:flex-start}
+/* 560px, and the file is 1120 wide to match -- the photo earns its width by
+   being the thing that sets the row's height. At 520 the copy beside it ran
+   about 30px past the bottom of the picture and the postal address hung off
+   the end of it; at 560 the two columns finish within a few pixels of each
+   other. Change one of these two numbers and you must change the other, or
+   the image stops being 2x: it is re-encoded from the original in
+   image-originals/, which is 1600 wide and so has the room. */
+.fundraiser__img{flex:0 2 560px;min-width:0;width:100%;max-width:560px;
+  height:auto;border-radius:12px;display:block}
+/* 380px, not 300: that is what the copy needs to read, and the basis is what
+   decides who gives way when the row runs short. With 300 here and shrink 1
+   on both, the picture kept the room and the text was squeezed to 287px at a
+   1000px window -- 173px of copy hanging past the bottom of the photo. The
+   photo now shrinks at twice the rate (flex:0 2) and yields first. */
+.fundraiser__intro{flex:1 1 380px;min-width:0}
+/* Not inside a .section__head, so this does NOT pick up the 1.4rem subtitle
+   rule -- it is the block's own title and is set larger deliberately.
+
+   It spans the WHOLE card, above the photo and the copy both, rather than
+   sitting in the right-hand column (Frank, 2026-12-14). In the column it cost
+   that column two lines, which was enough to push the postal address below
+   the bottom of the photo; across the top it costs one and the copy beside
+   the picture starts higher. */
+/* Only the spacing lives here. The lettering is shared with the donors
+   heading, further down this file -- see .fundraiser__title,.fundraiser__donors-head.
+   Font-size is NOT set here on purpose: a size in this rule would be beaten by
+   the shared one below it anyway, equal specificity and later position, which
+   is the trap this stylesheet has sprung twice before. */
+.fundraiser__title{margin:0 0 clamp(20px,2.6vw,32px)}
+.fundraiser__summary{margin:0;color:var(--ink-soft);line-height:1.6}
+/* The two donation paragraphs under the summary. They share the summary's
+   colour and measure; only the gaps are theirs. The link inside .__give takes
+   its green from the .newsreel__signup rule further up, which it is ON rather
+   than copied from -- a{color:inherit} site-wide means an unstyled link here
+   would read as plain text and nobody would know to click it. */
+.fundraiser__give{margin:clamp(14px,1.8vw,20px) 0 0;color:var(--ink-soft);line-height:1.6}
+/* The payee block is the one place on this card where the line breaks carry
+   meaning, so it keeps the <br>s rather than being set as running text. */
+.fundraiser__address{margin:.6em 0 0;color:var(--ink);line-height:1.5}
+/* The two end labels sit on the bar's own line, so the track takes the slack
+   with flex:1 and the labels never wrap -- $3,900 breaking across two lines
+   would drag the bar out of alignment with it. */
+.fundraiser__progress{display:flex;align-items:center;
+  gap:clamp(10px,1.4vw,16px);margin:clamp(22px,2.8vw,32px) 0 0}
+.fundraiser__end{font-family:var(--mono);font-size:clamp(.95rem,1.1vw,1.1rem);
+  color:var(--ink-soft);white-space:nowrap}
+.fundraiser__track{flex:1 1 auto;height:22px;background:var(--fog);
+  border:1px solid var(--sand);border-radius:999px;overflow:hidden}
+.fundraiser__fill{height:100%;background:var(--green);border-radius:999px}
+/* The fill grows from nothing when the section scrolls into view.
+
+   It animates WIDTH, not transform:scaleX. scaleX is the cheaper property and
+   the usual advice, but this bar has fully rounded caps: scaled from nearly
+   zero, the right-hand cap squashes into a flat ellipse and springs round as
+   it grows. Animating the width keeps the cap a half-circle the whole way.
+   It is one small box, so the per-frame layout costs nothing worth saving.
+
+   The keyframes give only a `from`. With no `to`, the browser uses the
+   element's own underlying width as the final frame -- which is the inline
+   style build.py writes from FUNDRAISER_RAISED and FUNDRAISER_GOAL. So the
+   percentage stays in build.py alone and this rule never has to know it.
+
+   Hung off .in rather than page load, because the bar is below the fold: on
+   load it would fill while nobody could see it and be sitting there finished
+   by the time it was scrolled to. .in is added by initReveal()'s observer as
+   the section arrives, and it unobserves after, so this plays once.
+
+   With JavaScript off, .in is never added, the animation never runs, and the
+   inline width stands on its own. Under prefers-reduced-motion the global
+   block at the foot of this file drops the animation and the bar is simply
+   full -- and initReveal() adds .in to everything up front in that case, so
+   nothing is left invisible. */
+@keyframes fundraiser-fill{from{width:0}}
+.fundraiser.in .fundraiser__fill{animation:fundraiser-fill 1.15s var(--ease) .18s both}
+/* The bar alone shows a proportion but never the figure. This line is the
+   only place the amount raised is written for a sighted reader; the track's
+   aria-valuetext carries the same sentence for a screen reader. */
+.fundraiser__raised{margin:10px 0 0;text-align:center;font-family:var(--mono);
+  font-size:clamp(.95rem,1.1vw,1.1rem);color:var(--green-deep)}
+/* Header left, names right, divided from the bar by the same hairline the
+   card rows use. The names are a grid rather than a flex wrap so the columns
+   line up down the block instead of raggedly following each name's width. */
+.fundraiser__donors{display:flex;gap:clamp(18px,2.4vw,30px);align-items:stretch;
+  margin:clamp(24px,3vw,34px) 0 0;padding-top:clamp(18px,2.4vw,26px);
+  border-top:1px solid var(--sand)}
+/* The thank-you, set to match the stickers beside it (Frank, 2026-12-14).
+   It is big enough to fill its own column rather than sitting in two lines
+   over 122px of nothing, which is what it did at 24px.
+
+   GREY ON PURPOSE, and asked for: five coloured chips plus a sixth colour
+   here would have been one too many, so the lettering is charcoal with a
+   flat grey drop behind it -- the comic-lettering trick, a hard offset with
+   no blur. Both are neutral, so nothing competes with the names.
+
+   The size is a clamp, not a measured fit. The column's height is set by the
+   number of donors, so any figure tuned to thirteen names would be wrong at
+   fourteen; align-items:stretch plus centring means the slack splits above
+   and below instead of pooling underneath, at any length. */
+/* The cartoon lettering, shared by the section's two headings -- Frank asked
+   on 2026-12-14 for the campaign title to be set the way the donors heading
+   is. One rule for both, rather than a second copy of the same numbers, so
+   restyling one restyles the other. That is the arrangement .newsreel__signup
+   has with the Shorts Fest notice, and .person__name with .person__email.
+
+   The TILT is deliberately not in here. It belongs to the donors heading
+   alone -- Frank asked on 2026-12-14 for the title to sit completely level.
+   It reads differently on the two: the donors heading is a short stack in a
+   narrow column, where a slant looks hand-placed, while the title runs the
+   width of the card, where the same angle lifts its far end about 34px and
+   reads as a line that has slipped rather than one that was set that way. */
+.fundraiser__title,.fundraiser__donors-head{font-weight:700;
+  font-variation-settings:"opsz" 144;
+  /* THE MAX IS WHAT KEEPS THE TITLE ON ONE LINE -- Frank, 2026-12-15.
+     At the old 2.75rem the title set at 43.2px from 1440px up and the
+     sentence measured 1015px against the 1010px the card gives it: it
+     wrapped by FIVE pixels. 2.6rem is 41.6px, which measures 977px and
+     leaves 33px of slack -- enough that a different font rendering, or
+     Safari against Chromium, cannot tip it back over. The 3vw middle and
+     the 1.85rem floor are untouched, so nothing below about 1390px moves,
+     and a phone still wraps it, which it must at 375px.
+     RE-MEASURE THIS IF THE WORDING CHANGES. The count only ever shrinks
+     ("17 Days" to "1 Day"), so the title is at its longest today; a longer
+     tail than "Left for NCTV&rsquo;s Equipment Fundraising Campaign!"
+     would need a smaller max again. The donors heading shares this rule
+     and moves with it by 1.6px, which is the selector list working as
+     intended rather than a side effect to scope away. */
+  font-size:clamp(1.85rem,3vw,2.6rem);line-height:1.06;
+  letter-spacing:-.015em;color:#1F242B;
+  text-shadow:3px 3px 0 #C9CDD3}
+.fundraiser__donors-head{flex:0 1 300px;margin:0;align-self:center;
+  transform:rotate(-1.8deg);transform-origin:left center}
+.fundraiser__donor-list{flex:1 1 320px;margin:0;padding:0;list-style:none;
+  display:flex;flex-wrap:wrap;gap:clamp(9px,1.1vw,13px)}
+/* The donors as STICKERS -- Frank, 2026-12-14: "a cartoon aesthetic and pop".
+   Each name is a tinted pill in its own colour, bordered, tilted a degree or
+   two and sitting on a hard offset shadow, with an emoji in front of it.
+
+   They wrap as a flow rather than filling a grid, which is why each chip hugs
+   its own name: a sticker that stretched to a column width would read as a
+   button, and nothing here is clickable.
+
+   They DO jiggle on hover -- Frank asked for it on 2026-12-14, overruling the
+   note that used to sit here saying they deliberately had no hover state. The
+   reasoning behind that note still stands and is the reason the jiggle is the
+   whole effect: it wobbles and settles, with no colour change, no underline
+   and no cursor change, so it reads as the stickers being bumped rather than
+   as something offering to be clicked.
+
+   EVERY COLOUR IS MEASURED, and measured against the TINT IT SITS ON rather
+   than against the card -- that is the background the text actually has. All
+   five clear 5:1 there (5.04:1 at the worst, the terracotta) and about 6:1
+   against --paper. Three of them failed at their first value and were
+   darkened until they passed; if these are ever re-toned, re-measure on the
+   tint, not on --paper, or the chips will quietly fall under 4.5:1.
+
+   The emoji is generated content with an empty alt (`/ ""`), so a screen
+   reader announces the name alone rather than "party popper" before every
+   one. The list is still a <ul>, so the count is still announced once. */
+.fundraiser__donor{display:inline-flex;align-items:center;gap:.42em;
+  background:var(--donor-bg,#EEE);color:var(--donor,var(--ink));
+  border:2px solid currentColor;border-radius:999px;
+  padding:.26em .82em .32em;
+  font-family:var(--serif);font-weight:700;font-variation-settings:"opsz" 144;
+  font-size:clamp(1.02rem,1.18vw,1.16rem);line-height:1.3;
+  box-shadow:2.5px 2.5px 0 currentColor;
+  position:relative;transform:rotate(var(--tilt,0deg))}
+.fundraiser__donor::before{content:var(--donor-mark,"\2B50") / "";
+  font-family:initial;font-weight:400;font-size:.92em;line-height:1}
+/* Hand-placed rather than aligned: three tilts over a cycle of three, against
+   a colour cycle of five, so a chip's angle and its colour do not repeat
+   together until the fifteenth name. */
+.fundraiser__donor:nth-child(3n+1){--tilt:-1.6deg}
+.fundraiser__donor:nth-child(3n+2){--tilt:1.3deg}
+.fundraiser__donor:nth-child(3n+3){--tilt:-.5deg}
+.fundraiser__donor--c1{--donor:#226E35;--donor-bg:#E0EBE3;--donor-mark:"\1F31F"}
+.fundraiser__donor--c2{--donor:#0C6B78;--donor-bg:#DDEDEF;--donor-mark:"\1F44F"}
+.fundraiser__donor--c3{--donor:#815A00;--donor-bg:#F1EADB;--donor-mark:"\2728"}
+.fundraiser__donor--c4{--donor:#A93E27;--donor-bg:#F5E5E1;--donor-mark:"\1F389"}
+.fundraiser__donor--c5{--donor:#7A4A86;--donor-bg:#ECE6EE;--donor-mark:"\1F4AB"}
+/* The hover jiggle. Each keyframe rebuilds the chip's OWN tilt with calc()
+   rather than rotating from zero -- a keyframe that set a bare rotate() would
+   throw away the --tilt that makes the stickers look hand-placed, so every
+   chip would snap upright for half a second and then drop back. z-index lifts
+   the one being bumped above its neighbours, which is the same thing the logo
+   cards need: a chip that grows without it gets painted over along the edge
+   where it meets the next one.
+
+   It plays once per hover rather than looping, and it is behind (hover:hover)
+   so a touch screen, where there is no hover to leave, cannot strand a chip
+   mid-wobble. The global prefers-reduced-motion block near the foot of this
+   file carries animation:none!important on everything, so a visitor who asks
+   for less motion keeps the stickers and loses only the movement. */
+@keyframes donor-jiggle{
+  0%  {transform:rotate(var(--tilt,0deg))                scale(1)}
+  22% {transform:rotate(calc(var(--tilt,0deg) - 5deg))   scale(1.07)}
+  45% {transform:rotate(calc(var(--tilt,0deg) + 4.5deg)) scale(1.07)}
+  68% {transform:rotate(calc(var(--tilt,0deg) - 2.5deg)) scale(1.04)}
+  85% {transform:rotate(calc(var(--tilt,0deg) + 1.5deg)) scale(1.02)}
+  100%{transform:rotate(var(--tilt,0deg))                scale(1)}
+}
+@media (hover:hover){
+  .fundraiser__donor:hover{animation:donor-jiggle .55s var(--ease);z-index:2}
+}
+/* FIVE, not six -- see the comment in fundraiser_section(). An indigo
+   (#3B4FA8, 7.05:1) was measured and dropped as well as surplus: blue text in
+   a list reads as a link, and nothing in this roll is clickable. */
+/* Both rows stack outright rather than being left to flex-wrap, the same
+   choice the staff rows make: wrapping would strand the donor header above a
+   half-width list, and at a different width for every name. */
+/* 980px, not 760. A flex item's min-width is auto, which for an image floors
+   it at its own rendered width -- so between the old breakpoint and about
+   1150px the photo would not give up a pixel and the copy beside it was
+   squeezed into whatever was left: at 860px that was a 138px column, 1037px
+   tall against a 378px picture. min-width:0 above lets the photo shrink, and
+   stacking at 980 means it never has to shrink far. Measured, not guessed --
+   the two columns want about 380px and 320px respectively to read. */
+@media (max-width:1040px){
+  .fundraiser__top,.fundraiser__donors{flex-direction:column}
+  /* The cap STAYS at 560. Letting the photo fill a stacked column looked
+     tidy and quietly broke the 2x rule -- at a 960px window it drew 812px
+     wide from a 1120px file, a density of 1.38. Capped and centred instead,
+     so it is never served below 2x at any width. On a phone the column is
+     narrower than the cap anyway and the photo fills it. */
+  .fundraiser__img{flex:0 0 auto;margin-inline:auto}
+  /* align-self:center is for the desktop ROW, where it splits the column's
+     slack above and below the lettering. Stacked, the cross axis is
+     horizontal, so the same value would centre the heading over left-aligned
+     stickers -- it does not today only because the text happens to fill the
+     width. Stated rather than left to that coincidence. */
+  .fundraiser__donors-head{flex:0 0 auto;align-self:flex-start}
+  /* .fundraiser__donors carries align-items:flex-start, which in the stacked
+     direction stops the roll stretching across the card: it shrink-wrapped to
+     205px, the grid's own minmax floor, inside a 293px column. No name wrapped
+     at 375px, but the margin was luck rather than design -- a narrower phone or
+     a longer name would have broken one over two lines. align-self puts the
+     cross-axis stretch back for this one child without touching the row case. */
+  .fundraiser__donor-list{flex:0 0 auto;align-self:stretch}
+}
+
 /* Frank asked on 2026-10-30 for the sentence to sit closer to the hero. It is
    the first thing in this section, so the section's own top padding was the
    whole gap -- clamp(56px,8vw,104px) from .section, which is 104px at desktop
@@ -2257,6 +2570,14 @@ a.cfn-funds__mark:focus-visible img{transform:scale(1.09)}
 .newsreel__doc{font:inherit;color:inherit;letter-spacing:inherit;
   padding:0;border:0;background:none;text-decoration:underline}
 
+/* Three buttons -- back, pause, forward -- centred under the card and above
+   the paragraph (Frank, 2026-12-18). The dot indicators came off in the same
+   breath, and with them went two rules worth naming so they are not
+   reinvented: a flex-wrap backstop, which existed because the dots row grew
+   with the number of live cards, and a ::before counterweight, which existed
+   because the pause button made the row's four items asymmetric around them.
+   Three equal buttons are symmetric, so centring the row now centres the
+   buttons, and neither rule has anything left to do. */
 .newsreel__controls{display:flex;align-items:center;justify-content:center;
   gap:clamp(14px,2.5vw,26px);margin-top:clamp(26px,3.5vw,40px)}
 .newsreel__arrow{flex:0 0 auto;width:52px;height:52px;border-radius:50%;padding:0;
@@ -2270,15 +2591,26 @@ a.cfn-funds__mark:focus-visible img{transform:scale(1.09)}
 .newsreel__arrow:hover{transform:translateY(-2px);border-color:var(--green);
   box-shadow:0 16px 30px -22px rgba(12,24,38,.5)}
 .newsreel__arrow:focus-visible{outline:2px solid var(--green-deep);outline-offset:3px}
-.newsreel__dots{display:flex;align-items:center;gap:10px}
-.newsreel__dot{width:11px;height:11px;padding:0;border-radius:50%;cursor:pointer;
-  background:transparent;border:1.5px solid var(--ink-soft);
-  transition:background .2s var(--ease),border-color .2s var(--ease),
-  transform .2s var(--ease)}
-.newsreel__dot:hover{border-color:var(--green-deep)}
-.newsreel__dot.is-current{background:var(--ink);border-color:var(--ink);
-  transform:scale(1.15)}
-.newsreel__dot:focus-visible{outline:2px solid var(--green-deep);outline-offset:3px}
+/* Pause / play. It is a .newsreel__arrow too, so the circle, the hover lift
+   and the focus ring are the arrows' and cannot drift from them; only the icon
+   differs. Both icons are in the button and this picks one off aria-pressed,
+   so the attribute a screen reader reads is also the thing that draws the
+   state -- they cannot disagree. The icons are FILLED where the chevron is
+   stroked, because two 2.2px-stroked bars read as four hairlines at this size.
+   With JavaScript off the reel does not advance and the button does nothing;
+   it shows the pause mark, which is the honest reading of a still reel being
+   not-yet-started rather than paused, and site.js hides it outright for a
+   visitor who has asked for less motion, there being nothing to pause. */
+.newsreel__arrow--play svg{width:20px;height:20px}
+/* site.js sets .hidden on this button under prefers-reduced-motion, there
+   being nothing to pause. That needs saying here: .newsreel__arrow declares
+   display:grid, and an author display beats the browser's own
+   [hidden]{display:none}, so without this line the attribute did nothing and
+   the button stayed on screen doing nothing. */
+.newsreel__arrow--play[hidden]{display:none}
+.newsreel__arrow--play .newsreel__ico--play{display:none}
+.newsreel__arrow--play[aria-pressed="true"] .newsreel__ico--pause{display:none}
+.newsreel__arrow--play[aria-pressed="true"] .newsreel__ico--play{display:block}
 
 /* Below this the three cards have to share a column too narrow to read the
    big one in, so the neighbours drop and the card takes the full width. */
@@ -2286,6 +2618,48 @@ a.cfn-funds__mark:focus-visible img{transform:scale(1.09)}
   .newsreel__stage{grid-template-columns:minmax(0,520px);justify-content:center}
   .newsreel__peek{display:none}
 }
+/* PHONE LAYOUT (Frank, 2026-12-18): the arrows move onto the card, left and
+   right, and the pause button comes up directly under it.
+   
+   The reason is vertical. The paragraphs are set at 1.4rem and the cards are
+   stacked in one grid cell, so the copy block is as tall as the LONGEST card
+   -- 1,183px at 375px wide. That put the controls more than 1,300px below the
+   card: on a phone you had to scroll past a wall of text to reach the arrows,
+   and the pause button was nowhere near the thing it pauses.
+
+   .newsreel__controls takes display:contents, so its four children become
+   grid items of .newsreel itself and can be placed individually. No markup
+   changes and the desktop row is untouched. Two things that depend on it:
+   the row's own gap and margin-top stop applying, so the items below carry
+   their own; and the ::before counterweight would become a stray fifth item,
+   which is why the rule that hides it is on this same 620px breakpoint --
+   move one and move the other.
+
+   The arrows share the stage's grid cell rather than being positioned over
+   it, so they centre on the card's own height whatever that is, and they
+   come after it in the DOM so they paint on top without a z-index fight.
+   They keep 52px: that is the touch target, and the card is only 335px wide
+   at 375, so there is no room to put them beside it without shrinking the
+   polaroid to about 215px. Overlaying the outer edge is the trade. The
+   shadow is what separates a paper-coloured button from the polaroid's own
+   white frame, which the 1px sand border alone cannot do. */
+@media (max-width:620px){
+  .newsreel{display:grid;grid-template-columns:1fr auto 1fr}
+  .newsreel__controls{display:contents}
+  .newsreel__stage{grid-row:1;grid-column:1/4}
+  .newsreel__arrow--prev,.newsreel__arrow--next{
+    grid-row:1;align-self:center;z-index:3;
+    box-shadow:0 10px 26px -10px rgba(12,24,38,.6)}
+  .newsreel__arrow--prev{grid-column:1;justify-self:start}
+  .newsreel__arrow--next{grid-column:3;justify-self:end}
+  /* The pause button alone under the card, on the card's own centre line:
+     it is the auto middle column of a 1fr/auto/1fr grid, so it is centred by
+     the track sizing and not by a margin that would have to be re-derived if
+     the arrows ever changed width. */
+  .newsreel__arrow--play{grid-row:2;grid-column:2;margin-top:24px}
+  .newsreel__copies{grid-row:3;grid-column:1/4}
+}
+
 @media (prefers-reduced-motion:reduce){
   .newsreel__slide,.newsreel__copy,.newsreel__peek{transition:none}
 }
@@ -2685,7 +3059,7 @@ summary,
 .sport-link, .partner, .cfn-fund, .cfn-funds__mark,
 .ff-btn, .hero-chip, .civic-links__btn, .filmmap__btn,
 .newsreel__link, .encore-img-link,
-.sponsor-map__box, .sponsor-map__btn, .sponsormap__btn,
+.sponsor-map__box, .sponsor-map__btn, .sponsormap__btn, .spon-card,
 .auction-partners__shop, .lunafest-films__desc, .video-credit__cta,
 .footer__social a{
   cursor:pointer;
@@ -2842,3 +3216,176 @@ body[data-page="events-new-moon-fest.html"] .awards-img{
    underneath it. The footer's 60px of top padding means the overlap never
    reaches its text. */
 .nmf-skyrule--foot{margin:0 0 -13px}
+
+/* =====================================================================
+   NEW MOON FEST -- THE 2026 SPONSOR WALL
+   Frank rebuilt the section on 2026-12-15: the "2026 Sponsors" title over
+   two subsections, Business Sponsors (six tiers of logos) and Individual
+   Donors (five tiers of names). See NMF_SPONSOR_TIERS in build.py for how
+   a logo's shape and card colour were measured.
+
+   EVERYTHING SCALES FROM THREE NUMBERS PER TIER. .spon-tier--X sets
+   --spon-h (card height), --spon-title (the tier name) and font-size; the
+   Original Legacy badge is .68em of the last, so "progressively smaller as
+   you move from NEW Moon to Wolf Moon" is six lines and nothing else.
+   THE WHOLE SECTION IS CENTRED. It was left-justified for part of
+   2026-12-15 at Frank's request and he reversed it the same day, so do not
+   "restore" the left alignment from the note in a commit or a backup.
+   .spon-item's align-items:center is also what answers his other request
+   of that day -- a logo narrower than its own "Original Legacy" caption
+   sits centred on that text -- so the card needs no margin of its own.
+   --spon-h's clamp reaches its maximum at 1440px, which is the width the
+   assets were encoded for -- every logo is exactly 2x there and denser
+   below it, never thinner.
+   ===================================================================== */
+.spon-sub{margin-top:clamp(30px,3.6vw,50px)}
+.spon-sub:first-of-type{margin-top:clamp(4px,.6vw,10px)}
+.spon-sub__head{font-family:var(--serif);font-weight:700;line-height:1.2;
+  color:var(--ink);margin:0 0 clamp(14px,1.8vw,22px);text-align:center;
+  padding-bottom:clamp(8px,1vw,12px);border-bottom:1px solid var(--sand);
+  font-size:clamp(1.45rem,1.85vw,1.68rem)}
+.spon-tier{margin-top:clamp(20px,2.6vw,34px)}
+.spon-tier:first-of-type{margin-top:0}
+/* The tier name. Much larger and more prominent than the card text under
+   it -- Frank, 2026-12-15 -- so it carries its own rung, --spon-title, set
+   beside --spon-h on each tier. Letter-spacing comes DOWN as the size goes
+   up: .06em reads as deliberate at 1.2rem and as gappy at 2.3rem. */
+.spon-tier__name{font-family:var(--serif);font-weight:700;
+  font-size:var(--spon-title);letter-spacing:.02em;line-height:1.22;
+  color:var(--green-deep);text-align:center;margin:0 0 clamp(12px,1.5vw,20px)}
+
+.spon-row{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;
+  justify-content:center;align-items:flex-start;
+  gap:clamp(14px,1.8vw,26px) clamp(14px,1.9vw,28px)}
+.spon-item{display:flex;flex-direction:column;align-items:center;
+  gap:clamp(6px,.7vw,9px)}
+/* The card. --spon-bg defaults to white and is overridden inline on the
+   three logos whose ink is exposed white. The ring and the shadow are not
+   decoration on those three: a #2A4463 card is 1.83:1 against this page's
+   sky, so without an edge it reads as a hole rather than as a card. */
+.spon-card{--spon-bg:#fff;display:flex;align-items:center;
+  justify-content:center;height:var(--spon-h);background:var(--spon-bg);
+  box-shadow:0 0 0 1px rgba(233,196,106,.26),0 12px 28px -12px rgba(0,0,0,.8);
+  transition:transform .28s var(--ease),box-shadow .28s var(--ease)}
+/* A circle's content box is its INSCRIBED SQUARE, so a square logo fits
+   without its corners being clipped: side = d*0.68, hence 16% padding. */
+/* A circle card holds the largest box of the LOGO'S OWN ratio that fits
+   inside it, --spon-lw by --spon-lh, both fractions of the diameter and
+   both computed in build.py. The inscribed SQUARE the first version used is
+   only right at ratio 1:1 and needlessly shrank everything else. The five
+   logos that are a disc in their own right carry 1 and 1, so their border
+   lands on the card's -- Frank, 2026-12-15. padding is 0: the fit is done
+   by the image's own box, which is what lets the two differ per axis. */
+.spon-card--circle{width:var(--spon-h);border-radius:50%;padding:0}
+/* .spon-card is DOUBLED in this selector on purpose. `.spon-card img` below
+   is (0,1,1) and sits later in the file, so a plain `.spon-card--circle img`
+   ties on specificity and loses on source order -- which silently drew every
+   non-disc circle at the full card width, 1.5x density and its corners out
+   on the sky. Qualifying beats it wherever either rule ends up; moving the
+   rule would only work until the next edit. */
+.spon-card.spon-card--circle img{max-width:calc(var(--spon-h) * var(--spon-lw));
+  max-height:calc(var(--spon-h) * var(--spon-lh))}
+/* A RECTANGLE IS SHORTER THAN THE CIRCLES BESIDE IT. Frank, 2026-12-15:
+   "25% smaller than the radius of the circles ... in their same tiers",
+   read as 25% off the circles' size -- .75 of --spon-h, a quarter off what
+   the rectangles were. Taken strictly as the RADIUS it would be .375, and
+   that was built and measured before this: it puts Sheltair's wordmark at
+   SEVEN pixels tall, Florabundant's at 11, and leaves a 100px circle
+   towering over 37px rectangles in Half Moon. Raised with him rather than
+   shipped. One number here if he wants it after all.
+   Only Half, Crescent and Wolf have rectangles at all -- the top three
+   tiers are entirely circles, so the rule is a no-op above Half Moon.
+   THE MARGIN IS WHAT CENTRES IT, and it is deliberately on BOTH sides --
+   Frank, 2026-12-15. Half the shortfall above and half below makes the
+   rectangle's own centre line meet the circles', and makes its card
+   reserve exactly --spon-h of column whatever its height is, so every
+   Original Legacy caption in the row still sits on one line. A single
+   top margin, or align-items:center on the row, would centre the cards
+   and stagger the captions under them.
+   The width is then --spon-rh * --spon-w and NOT --spon-h * --spon-w: the
+   width factor is the logo's own aspect ratio, so it has to multiply the
+   card's own height or the card stops being the shape of the mark inside
+   it -- at full width and .375 height a 2.6:1 logo would float in a 6.9:1
+   box with the air all down its sides. .spon-card is doubled here for the
+   same reason as on the circle rule: height on .spon-card is (0,1,0) and
+   would otherwise be decided by source order. */
+.spon-card.spon-card--rect{--spon-rh:calc(var(--spon-h) * .75);
+  height:var(--spon-rh);width:calc(var(--spon-rh) * var(--spon-w));
+  border-radius:clamp(6px,.7vw,10px);padding:calc(var(--spon-rh) * .11);
+  margin-block:calc((var(--spon-h) - var(--spon-rh)) / 2)}
+.spon-card img{max-width:100%;max-height:100%;width:auto;height:auto;
+  object-fit:contain;display:block}
+@media (hover:hover){
+  .spon-card:hover{transform:translateY(-6px) scale(1.035);
+    box-shadow:0 0 0 2px var(--green-deep),0 22px 40px -14px rgba(0,0,0,.85)}
+}
+/* The global :focus-visible squares its target to a 4px radius, which is
+   written for the small round controls and wrong on a card -- the partner
+   tiles restate their radius for the same reason. */
+.spon-card:focus-visible{outline:2px solid var(--green-deep);outline-offset:4px}
+.spon-card--circle:focus-visible{border-radius:50%}
+.spon-card--rect:focus-visible{border-radius:clamp(6px,.7vw,10px)}
+
+.spon-legacy{font-family:var(--mono);font-size:max(.78rem,.68em);
+  letter-spacing:.07em;text-transform:uppercase;line-height:1.3;
+  color:var(--green-deep);text-align:center}
+
+/* The six tiers. One line each: card height, tier-name size, card text.
+   MEASURE THE LADDER BY CARD AREA, NOT BY HEIGHT. The heights alone ran
+   220/190/165/140/120/104 and looked perfectly graded written down, while
+   the page put the LARGEST cards on the page in Half Moon -- 41,810px^2
+   mean against Full Moon's 21,382. Full Moon happens to hold three circles,
+   and a circle covers pi/4 of its box where a rectangle card covers 1.5 to
+   2.6 TIMES its height. So Half Moon's widest card was 364px against Full
+   Moon's 165. Frank saw it on 2026-12-15. The heights below are solved so
+   the mean area descends, measured at the 1440px maximum: 38.0k, 28.4k,
+   21.4k, 12.4k, 8.0k, 6.7k. Change a height and re-run that arithmetic
+   rather than eyeballing the column -- circle area is pi/4*H^2 and a
+   rectangle's is (.75H)^2*factor.
+   The last three of those figures read 21.3k / 12.7k / 11.7k here until
+   2026-12-16, left behind when Frank asked for Half Moon "much smaller" and
+   Crescent smaller again; the heights moved and the printed numbers did
+   not. The CLAIM was never wrong -- the series still descends, and by a
+   wider margin than it claimed -- which is exactly why nothing caught it.
+   The 41,810 figure above is older still: it predates the .75 rectangle
+   rule, which is the state the inversion was seen in. */
+.spon-tier--new     {--spon-h:clamp(150px,15.3vw,220px);--spon-title:clamp(1.78rem,2.53vw,2.28rem);font-size:clamp(1.22rem,1.48vw,1.36rem)}
+.spon-tier--blue    {--spon-h:clamp(134px,13.2vw,190px);--spon-title:clamp(1.64rem,2.33vw,2.10rem);font-size:clamp(1.16rem,1.39vw,1.28rem)}
+.spon-tier--full    {--spon-h:clamp(118px,11.5vw,165px);--spon-title:clamp(1.52rem,2.16vw,1.94rem);font-size:clamp(1.10rem,1.31vw,1.21rem)}
+.spon-tier--half    {--spon-h:clamp( 74px, 6.94vw,100px);--spon-title:clamp(1.40rem,1.99vw,1.79rem);font-size:clamp(1.05rem,1.24vw,1.14rem)}
+.spon-tier--crescent{--spon-h:clamp( 64px, 5.83vw, 84px);--spon-title:clamp(1.29rem,1.83vw,1.65rem);font-size:clamp(1.00rem,1.16vw,1.07rem)}
+.spon-tier--wolf    {--spon-h:clamp( 57px, 5.00vw, 72px);--spon-title:clamp(1.19rem,1.69vw,1.52rem);font-size:clamp(.95rem,1.10vw,1.01rem)}
+
+/* Individual Donors. font-size sits on the row and both lines are em of
+   it, so a tier is one number here too. The ladder runs across both
+   headings if there is ever more than one -- the rung is the tier's place
+   in the whole ladder, not its place under its own heading. All five are
+   filled and all five render; a tier whose list is empty renders nothing
+   at all rather than a heading over empty space, and keeps its rung so the
+   rest stay sized as they are. */
+.spon-donors__head{font-family:var(--serif);font-weight:700;
+  font-size:clamp(1.24rem,1.52vw,1.42rem);line-height:1.3;color:var(--ink);
+  text-align:center;margin:clamp(20px,2.6vw,32px) 0 clamp(10px,1.3vw,16px)}
+.spon-donors__head:first-of-type{margin-top:clamp(6px,.8vw,12px)}
+.dtier-list{list-style:none;margin:0;padding:0}
+.dtier{text-align:center;margin-top:clamp(14px,1.8vw,24px)}
+.dtier:first-child{margin-top:0}
+.dtier__amt{font-family:var(--serif);font-weight:700;
+  font-size:var(--spon-title);line-height:1.22;color:var(--green-deep);
+  margin:0;letter-spacing:.02em}
+.dtier__names{font-size:.88em;line-height:1.5;color:var(--ink);
+  margin:clamp(2px,.3vw,5px) 0 0}
+.dtier--1{--spon-title:clamp(1.78rem,2.53vw,2.28rem);font-size:clamp(1.22rem,1.48vw,1.36rem)}
+.dtier--2{--spon-title:clamp(1.64rem,2.33vw,2.10rem);font-size:clamp(1.16rem,1.39vw,1.28rem)}
+.dtier--3{--spon-title:clamp(1.52rem,2.16vw,1.94rem);font-size:clamp(1.10rem,1.31vw,1.21rem)}
+.dtier--4{--spon-title:clamp(1.40rem,1.99vw,1.79rem);font-size:clamp(1.05rem,1.24vw,1.14rem)}
+.dtier--5{--spon-title:clamp(1.29rem,1.83vw,1.65rem);font-size:clamp(1.00rem,1.16vw,1.07rem)}
+
+/* Both notes. They sit directly under their subsection title and above
+   the tiers -- Frank, 2026-12-15 -- so the margin is BELOW, not above.
+   Italic in CSS rather than <em>, which would give a screen reader vocal
+   stress for a whole paragraph: the reason book titles on the Book
+   Festival page are <cite> and not <em>. */
+.spon-note{font-style:italic;font-size:clamp(.95rem,1.1vw,1.04rem);
+  line-height:1.6;color:var(--ink-soft);max-width:72ch;
+  margin:0 auto clamp(22px,2.8vw,34px);text-align:center}

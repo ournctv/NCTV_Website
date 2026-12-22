@@ -145,6 +145,55 @@ The drawer carries the bar's colour down the page, so the dropdown inside it
 drops its paper background and its links take `--nav-ink`. On the desktop bar
 the dropdown stays a light card -- that still reads well against the dark.
 
+## The hero's three channel buttons
+
+`index.html` only. "Click to Watch:" and three white cards linking to Civic
+TV, Nantucket Life and Sports Connection, wrapped in `.hero__chips` inside
+`.hero__watch`.
+
+**The three logos are nowhere near the same shape** &mdash; 370x370, 500x425
+and 720x209, so their aspect ratios are 1:1, 1.18:1 and **3.45:1**. Drawn at
+the desktop's 90px logo height they measure 108, 124 and 318px against a
+335px column at 375px, so on a phone they used to stack **three deep**, 348px
+of hero spent on three buttons.
+
+**Below 620px the row is `nowrap` and the chips are left to SHRINK**, which
+is what put all three on one line (Frank, 2026-12-18). Flex shrinks items in
+proportion to their flex-basis, and each chip's basis is its own logo's
+natural width, so the three settle proportional to their aspect ratios and
+the logos land at one height &mdash; measured **50.3px each at 375px,
+spread 0.00**, and 40.6px at 320px.
+
+**Nothing here encodes those ratios, and that is the point.** A logo height
+computed from them &mdash; `(100vw - 92px) / 5.621` &mdash; was the obvious
+alternative and is a number that goes silently wrong the next time an asset
+is re-exported at another shape. The shrink re-solves itself.
+
+Four things it depends on, none optional:
+
+- **The base rule's `max-height:90px` must survive into the phone rule.** It
+  is what makes each chip's basis its logo's *aspect ratio* rather than its
+  *file's pixel width*. Clearing it to `none` was tried: the shrink then
+  followed 370 / 500 / 720 and the logos came out **66, 76 and 37px** tall
+  instead of level.
+- **`min-width:0` on the chip**, or its default `min-width:auto` floors it at
+  its own content width and nothing shrinks at all.
+- **`max-width:100%` and `height:auto` on the image**, so the logo follows
+  the chip down instead of overflowing it.
+- **`height:auto` on the chip**, since the desktop's fixed 108px would leave
+  a 50px logo floating in a 108px card.
+
+**Above 620px `.hero__chips` is `display:contents`**, so the chips are again
+direct flex items of `.hero__watch` and the desktop is exactly what it was
+before the wrapper existed. Making it a real flex row at all widths was tried
+and is **not** equivalent: between about 621 and 780px the block then wraps as
+one unit and pushes the label onto a line of its own, at widths where it used
+to sit beside the first two logos. Frank asked for a phone change only.
+
+Measured at 320, 375, 619, 621, 1024 and 1440: one row below the breakpoint
+with no horizontal overflow, and above it the original 108px cards with 90px
+logos and the label inline.
+
 ## The logo cards, and why their hover is loud
 
 The nonprofit grid (`.partner`, 15 tiles on **two** pages -- Nonprofit Videos
@@ -627,36 +676,38 @@ playlist URL, `sport_buttons()` unpacks it as `url`, and it is never emitted
 anywhere. Cross Country and Golf carry `""` because no playlist exists for
 them. Don't go hunting for one, and don't assume a missing URL is a bug.
 
-**Each per-team season list is read in two parts: the game archive first,
-newest-first, then the games still to come, oldest-first.** Frank set this
-scheme on 2026-12-07. The archive leads with the game just played; the schedule
-leads with the next game up. His own worked example: once Dec. 21st has been
-played, Boys Basketball 26-27 reads
+**Every list reads newest at the top, oldest at the bottom** --
+`SPORTS_VIDEOS[sport]["School Yr NN-NN"]`, one year panel per sport, the same
+rule the Civic and School pages use. Frank, 2026-12-17: *"Each video list on the
+Sports Connection page should be ordered from newest (top) to oldest (bottom).
+The only exceptions are the spotlights which should always appear at the top."*
 
-    Dec 21 · Dec 18 · Dec 28 · Jan 6 · Jan 12 · Jan 22 · Jan 29 · Feb 7 · Feb 12
+**A game still to come is dated by its scheduled date and sorts with
+everything else**, so the next fixture sits above the game last played. The
+order lives in the data here, unlike the Civic page, where the renderer
+reverses it.
 
-**This scheme is these lists only** -- `SPORTS_VIDEOS[sport]["School Yr NN-NN"]`,
-one year panel per sport. The Civic and School pages stay newest-first
-throughout.
+**This replaced a two-part scheme, and the replacement was deliberate.** From
+2026-12-07 a season read as the archive newest-first and *then* the games still
+to come oldest-first, so a scheduled game sat below the game just played and
+Frank's worked example ran `Dec 21 · Dec 18 · Dec 28 · Jan 6 · ...`. He saw
+the December 19th hockey game sitting under the December 12th one and asked for
+plain newest-first. He was shown first what that does to his own example --
+the same season now reads `Feb 12 · Feb 7 · ... · Dec 21 · Dec 18`, the
+furthest-away game leading -- and chose it anyway. **Do not restore the old
+scheme from a stale comment or an older backup**; this is his third position on
+the question and a return to his 2026-11-05 one.
 
-The two ends of a season need no special case, which is why this is one rule
-and not two. A season **not yet started** is all schedule and reads purely
-forward; that is what he asked for the same day, reversing his 2026-11-05
-answer, which had deliberately put the furthest-away game at the top of an
-all-upcoming season. A **finished** season has an empty schedule and reads
-purely newest-first, like every other list on the site.
-
-**So a card moves when its game airs.** Flipping a card's `upcoming` flag is
-not enough on its own -- the card must also move to the top of the archive,
-above the game played before it. The order lives in the data here, unlike the
-Civic page.
+**So healing a card is now only flipping `upcoming` to `False`.** The card does
+not move, because its date never changed. Under the old scheme it had to be
+lifted into the archive as well, and that second half no longer exists.
 
 The date comes in five forms -- `September 14, 2026`, `Nov. 7 2024` with no
 comma, `12/28/2021`, `12/22/22`, and one Girls Soccer card reading
 `27 de septiembre de 2025` -- so read the title, not the shape you expect.
-`verify.py`'s `sports-dates-ordered` checks both parts and the split between
-them from the built page, keyed on `SPORT_UPCOMING` rather than on a list of
-season names, so next winter needs no edit.
+`verify.py`'s `sports-dates-ordered` reads the built page and names both cards
+when two are the wrong way round. `card_order()` lost its `forward_marker`
+branch the same day, so one function now serves all three pages.
 
 **A card whose title has no date is dated by `SPORT_CARD_DATES`.** 27 of them
 exist -- the 22-23 Basketball, Hockey and Lacrosse runs, where the title is
@@ -690,8 +741,8 @@ card.** Frank asked for this on 2026-11-10. `SPORT_UPCOMING` -- "This game is
 upcoming." -- sits at the top of the description, then `<br><br>`, then the
 preview NSC posted with the scheduled stream: records, the last meeting
 between the two teams, the venue and the start time. Those previews are
-substantial, 500 to 1,400 characters, and they are the reason to put a card up
-weeks early at all. Until that date the renderer showed the sentence *instead
+substantial, 500 to 1,400 characters, and they **used to be** the reason to put
+a card up weeks early. Until that date the renderer showed the sentence *instead
 of* the description and the entry stored `""`, so the preview never reached the
 page.
 
@@ -717,6 +768,30 @@ of cards showing the sentence equals the number of `upcoming=True` flags in
 other page. It reads the sentence out of `build.py` rather than hardcoding it,
 so rewording `SPORT_UPCOMING` cannot quietly mute the check.
 
+**An upcoming card lives on the page for at most a week.** Frank's rule of
+2026-12-11: the page shows an upcoming game only while it falls within **7
+calendar days** of an Update_SC run -- the run's own date through the end of the
+seventh day, so a game late on the seventh day is in. Calendar days rather than
+a strict 168 hours was his choice, so that a game does not drop off because a
+run happened at 12:20 rather than at 17:00.
+
+This **reversed the "weeks early" practice above**, and reversed it knowingly:
+31 of the 34 upcoming cards came off the page that day, taking their previews
+with them until each game is a week out. Their tuples are archived verbatim in
+`handoff/REMOVED-2026-12-11-sports-beyond-7-days.md`, so a card returns in one
+paste rather than by re-fetching a description that has not changed.
+
+`verify.py`'s **`sports-upcoming-window`** enforces it, and two things about it
+are worth knowing before touching it. **It is the only time-dependent check in
+the file** -- its verdict can change with the date while the repository stands
+still. And **it tests the forward edge only**: a scheduled card can only move
+*toward* the window as days pass, so the forward edge never fires just because
+nobody has run Update_SC, whereas a past-dated card still flagged upcoming is
+the ordinary state of an un-refreshed site between a game and the next sweep.
+Failing on that would block builds that have nothing to do with Sports. It dates
+a card from the **title**, the only date the repo holds, which is why its failure
+message says to read the stream's `release_date` before acting.
+
 **Not every card is a game.** Cross Country and Golf (added 2026-10-30) hold
 *Spotlight* features — NSC's profiles of the teams it cannot carry on a live
 broadcast. They have no opponent in the title, no `vs.`, and no Instagram
@@ -737,22 +812,39 @@ Three things follow, and `sports-spotlight-undated` enforces all three:
 
 - **It is a rule about a kind of video, not about two ids.** The test is the
   word *Spotlight* in the title, so a third one needs no edit to `verify.py`.
-  **These two are the only Spotlight videos on the site** (Frank confirmed it
-  the same day). The three `Nantucket by Design: Spotlight on ...` talks on
+  **There are five now** -- Cross Country, Varsity Golf, Varsity Boys Ice
+  Hockey since 2026-12-12, Varsity Girls Basketball since 2026-12-16 and
+  Varsity Boys Basketball since 2026-12-17. Frank confirmed on 2026-11-21 that
+  the first two were the only ones, so that line held for three weeks; not one
+  of the three that followed needed an edit to `verify.py`, which is the
+  predicate working as designed. The count also sets
+  the Sports title-sweep's steady state, which is why that figure moves on its
+  own.
+  The three `Nantucket by Design: Spotlight on ...` talks on
   `partner-nha.html` are an unrelated NHA series and are not on this page,
   which is why the bare word is specific enough -- but it is also why the
   predicate is only ever applied to the Sports page.
 - **NSC's own retitle is not followed.** The channel renamed both to
   `NSC Whalers Spotlight: <sport> - Fall 2026`, and a season is finer than a
-  school year, so that form breaks this rule. The site keeps its own
-  `Nantucket Whalers <sport> Spotlight` wording. Expect these two to show up
-  as title mismatches in every Update_SC title sweep from now on; that is the
-  rule working, not a drift to repair.
-- **Skipping them is only safe while each sits alone in its panel.** Cross
-  Country and Golf hold one card each, and a single card cannot be out of
-  order. The check fails the moment a second card joins either panel, which
-  is the signal to decide how an undated feature sorts against dated games
-  before the page quietly decides for you.
+  school year, so that form breaks this rule. The hockey one arrived as
+  `NSC Whalers Spotlight: Varsity Boys Ice Hockey - Winter 2026-27`, the same
+  shape with a different season. The site keeps its own
+  `Nantucket Whalers <sport> Spotlight` wording. Expect every one of them to
+  show up as a title mismatch in each Update_SC title sweep from now on; that
+  is the rule working, not a drift to repair.
+- **An undated Spotlight goes at the TOP of its panel, above the fixtures.**
+  Frank, 2026-12-12: *"Since it doesn't have a specific game date, please make
+  it the top hockey video for the 2026-2027 school year."* That is what makes
+  it safe for `sports-dates-ordered` to skip a Spotlight -- a card that is
+  first cannot be out of order, however the dated cards beneath it run.
+
+  This **replaced** "skipping is only safe while each sits alone in its
+  panel", which was a placeholder for a decision nobody had needed to make:
+  Cross Country and Golf hold one card each, so the question never arose until
+  a Spotlight landed in Boys Hockey 26-27 beside a dated game. The check now
+  enforces the position instead of forbidding the company, and fails with
+  *"sits below a dated card"* -- proved by moving the card down and watching it
+  fail, then restoring it.
 
 **Still carrying dates, deliberately: the two premiere `NEWS` cards.** Both
 say which competition was filmed -- "its 10/5/26 competition against Nauset
@@ -850,8 +942,11 @@ sweep was conflating:
 - **The flag and the description stay** — the game has not happened, so
   `upcoming` stays `True` and the description is left as it is. Since
   2026-11-10 that description is the stream's YouTube preview rather than `""`;
-  the sweep does not refresh it, because NSC writes the preview once and the
-  sweep exists to fix dates and dead links.
+  the sweep does not refresh it, because the sweep exists to fix dates and dead
+  links and the separate description comparison already covers the text. **NSC
+  does edit a description after the fact** — `KOzcu1XNaJk` went from 826 to 831
+  views inside its bracketed note, found on 2026-12-14 — so do not read this as
+  a promise that the text is frozen.
 - **The date is re-synced.** yt-dlp's **`release_date`** is the scheduled start
   and is authoritative for an `is_upcoming` video. Compare it with the date in
   the card's title on every sweep and rewrite the title when they differ. Keep
@@ -883,6 +978,61 @@ footage itself. Matt Phipps (cross country) comes only from NCTV's own YouTube
 description — better than captions, but not corroborated. The cross country
 thumbnail's lower third names the runner being interviewed; she stays out, under
 the usual rule. See the naming rules in the video-description notes.
+
+### The Student Crew graphics
+
+`CREW_YEARS` in `build.py` holds one graphic per school year — `(year, file,
+alt)` — behind the same year buttons the archive above it uses. A year listed
+with an empty filename renders a note instead of an empty panel, so a year can
+be reserved before its artwork exists. 25-26 is seven crew members on one
+2000x1200 card; 26-27 is **six since 2026-12-20**, on a 2000x1200 card of its
+own. It was four on a 2000x661 card until that day, when Frank replaced it —
+Ava and Leslie joined the four who were already on it.
+
+**The source is Frank's own PNG, not the chat attachment.** Both years are
+exported to `~/My Drive/Website/Sports/Sports Student Crew/`, as
+`Student Crew <year>_2.png`. The file he attaches to the message is a WebP the
+app re-encoded from it, so encoding from the attachment is a second lossy pass
+for nothing. Look in that folder first and match it to the attachment by
+downscaled pixel distance — 0.59 mean per channel on the 26-27 swap, which is
+what one WebP pass costs.
+
+**Frank's export MAY carry the artwork at the top of a 2000x1200 canvas and
+leave the rest transparent**, so a year with fewer people can arrive with a
+tall empty tail — 539 blank rows on the four-person 26-27 one. **Measure the
+alpha before cropping, and do not assume either way**: the six-person
+replacement fills the whole canvas and needed no crop at all, and cropping to
+the alpha bbox is a no-op on it rather than a mistake. Keep the alpha: the
+card's corners are rounded and transparent, and a crop that loses it paints
+them black.
+
+**Encode at q88.** The density that comes out follows the artwork and is not a
+target to hit: the seven-person card lands at 0.0913 bytes/px and the
+six-person one at 0.0796, at the same quality and with the same fidelity
+(mean per-channel error 1.52 against the PNG either way). The compression
+method is not the explanation — method 4 and method 6 differ by 3% here. A
+card that compresses lighter than its neighbour is a flatter picture, not an
+under-encode.
+
+**Both cards render at 1.87x on a 1440px window** — 1072px wide from a 2000px
+file — which is under the site's 2x rule and is a known, accepted shortfall
+rather than something a swap introduced. It is 5.97x at 375px. Check it after
+a swap only to confirm the number has not got worse.
+
+**PAVLIN IS SPELLED WITH A V.** The brush face these graphics are lettered in
+draws a V that reads as a U, so both years' artwork appears to say PAULIN. It
+does not. On 2026-12-18 the alt text was "corrected" to match what the picture
+seemed to say and Frank put it back: *"His name is Pavlin. The font on the
+graphic just makes it look like Paulin."* **Do not re-derive these names from
+the pictures** — the usual alt-text discipline of checking the text against the
+full-size frame is what produced the error here, because the frame is the thing
+that is misleading.
+
+The alt text does name the crew, unlike the photo-gallery rule that keeps
+people generic. That is deliberate and it is the placard principle: the
+graphic is NCTV's own published statement of who these students are, with the
+names lettered into it, so reproducing them is reading a caption rather than
+identifying a face.
 
 ## The film-strip banners — cropped, not scaled
 
@@ -1073,8 +1223,13 @@ The section sits below Featured Video (Frank moved the video back above it on
 2026-10-30, having first asked for the reel on top) and shows one card at a
 time, centred on the page: a large dated polaroid graphic, with the card before it and the
 card after it shown small on either side, its paragraph centred underneath,
-then a back arrow, a row of dots and a forward arrow. It turns itself over
-every twelve seconds (Frank, 2026-10-30).
+then a back arrow, a pause button and a forward arrow, centred under the
+card and above the paragraph. It turns itself over every **fifteen** seconds — twelve when Frank asked for the
+reel on 2026-10-30, fifteen since he asked on 2026-11-12. The interval is
+`NEWS_INTERVAL_MS`, written into `data-newsreel-ms`, so changing it is an HTML
+change and nothing in site.js or the stylesheet moves with it; site.js keeps a
+7000 fallback for a reel built without the attribute, and that fallback is
+where the stale "seven seconds" in these notes came from.
 
 **The big card is a link**, to wherever its own paragraph's first "click here"
 goes. build.py reads that address back out of the copy rather than keeping a
@@ -1106,10 +1261,63 @@ keyboard and a screen reader get the arrows instead of being offered the same
 move twice. They drop away below 900px, where three cards cannot share the
 row and still leave the middle one readable.
 
+### Four fields that override the ordinary card
+
+A `NEWS` entry normally needs `img`, `date`, `alt` and `body`, and the fourteen-day
+rule and the list order do the rest. Four fields change that, and the
+holiday-closure card of 2026-12-20 carries all four.
+
+- **`pin=True` means FIRST, and it means no age test.** Frank: *"please pin it
+  so that it remains the first update that appears on the homepage."* Position
+  would otherwise just be the entry's place in `NEWS`, so a card he added the
+  next day with a newer date would displace it and the pin would quietly stop
+  doing the thing it was set for. `news_live()` sorts pinned cards to the front
+  with a **stable** sort, so everything unpinned keeps the list's own order.
+- **`until="MM/DD/YY"` is the day the card comes off, and it BEATS `pin`.**
+  Without it a pinned card never expires at all &mdash; that is what pinning
+  means &mdash; so **a pin with no `until` is a card nobody will remember to
+  take down**, and `verify.py` fails on one. The card is gone **on** that date,
+  not after it: *"On 1/3/27 starts, please remove this update."*
+- **`nodate=True` drops the date from the head of the paragraph.** Frank:
+  *"please do not show a date as the first text in this description. This
+  breaks protocol. Please keep the posting date hidden."* **`date=` is still
+  required and still carries the real day** &mdash; it is what orders the list
+  and what `news-dates-descending` reads. `nodate=` governs the paragraph only.
+
+- **`nolink=True` keeps the picture a plain picture.** The card normally links
+  to wherever the **first** `href` in its own paragraph goes, which is read
+  back out of the copy rather than stored twice. That is right for a card whose
+  copy is about one video and wrong for a notice that happens to mention two:
+  on the holiday card the picture would have sent a reader from *the office is
+  shut* to a basketball broadcast. Frank asked for it off. The paragraph's own
+  links are untouched, and with no `<a>` around it the picture also loses the
+  hover lift and the pointer cursor, which is the honest signal.
+
+**`until=` is enforced in two places, and both are needed** &mdash; the same
+arrangement the fundraiser block uses, for the same reason. `news_live()` drops
+the card at **build** time, which covers an ordinary day. `initNewsExpiry()` in
+`site.js` removes it in the **browser** from a page that was built earlier,
+which is what actually fires here: the holiday card is due off on 1/3/27 and
+**the office is shut until 1/4**, so there is no build on the day it is meant
+to go.
+
+That function runs **before `initNewsreel()`**, which reads its slides and
+copies out of the DOM &mdash; so by the time the reel is wired the card is
+simply not there and every index, label and peek describes what is really
+left. It restates the `N of M` labels and promotes a new `is-current`, because
+both were baked in by `build.py` against the longer list. Doing any of this
+after the reel is wired would mean re-indexing a running carousel instead.
+
+**A pinned card that has passed its `until` day is a normal state, not a
+fault.** The build drops it and the entry keeps `pin=True` until Frank takes it
+out, so `verify.py`'s "pinned card is first" assertion only applies while the
+card is still on the page. It was written the other way first and would have
+failed every build from 1/3/27 onward.
+
 **To add an item, put it at the top of `NEWS` in build.py.** The list is in
 newest-first order by the date printed on the graphic itself, and everything
-else counts itself from the list: the dots, the `n of N` labels, which card
-loads eagerly. Nothing in site.js or styles.css needs touching.
+else counts itself from the list: the `n of N` labels and which card loads
+eagerly. Nothing in site.js or styles.css needs touching.
 
 Each item carries that printed date in `date=`, and the paragraph opens with
 it. verify.py parses those six dates and fails if the list is not in
@@ -1121,14 +1329,14 @@ Three things about it that are easy to undo by accident:
 
 - **The cards are stacked in one grid cell** (`grid-area:1/1`), not hidden one
   at a time. That is what makes the box as tall as the longest card, so the
-  page below it does not jump every seven seconds. Swap it for `display:none`
-  and the whole page starts hopping. The cost is paid the other way: on the
-  five shorter cards there is empty space between the text and the arrows,
+  page below it does not jump every fifteen seconds. Swap it for `display:none`
+  and the whole page starts hopping. The cost is paid the other way: on every
+  card but the longest there is empty space between the text and the arrows,
   most noticeable at phone width, where the longest card runs five lines and
   the rest run three. That is the trade, and the still page is worth it.
 - **A card that is not showing is `visibility:hidden`, not just transparent.**
-  Opacity alone would leave six cards' worth of links in the tab order and in
-  a screen reader, five of them invisible.
+  Opacity alone would leave every card's links in the tab order and in a
+  screen reader, all but the current one invisible.
 - **The middle column of the stage is `minmax(0,520px)`, not `auto`.** An
   auto column asks the image for its max-content width, gets the file's
   1080px, takes the whole row, and leaves the two small cards at zero width.
@@ -1138,10 +1346,147 @@ Three things about it that are easy to undo by accident:
 
 The clock stops while the pointer is over the section, while the keyboard is
 inside it, and while the tab is in the background. Anything the visitor does —
-an arrow, a dot — restarts the seven seconds from that card, so the card they
-asked for gets a full turn rather than the tail of the one already running. A
-visitor who has asked for reduced motion gets no automatic advance at all; the
-arrows are how they get through the set.
+an arrow — restarts the fifteen seconds from that card, so the card
+they asked for gets a full turn rather than the tail of the one already
+running. A visitor who has asked for reduced motion gets no automatic advance
+at all; the arrows are how they get through the set.
+
+### The pause button
+
+Added 2026-12-18 at Frank's request, as a fourth control after the forward
+arrow. It is a `.newsreel__arrow` like the other two, so the circle, the hover
+lift and the focus ring are theirs and cannot drift; only the icon differs.
+
+**The reel plays on load, and only a press changes that** (Frank, 2026-12-18:
+*"an explicit press should be required to start a pause or return to the play
+setting ... The default upon loading should be that the slideshow plays."*).
+So `paused` starts `false`, the markup ships `aria-pressed="false"` with the
+pause label, and **nothing persists the state** — site.js has no storage at
+all, so a reload returns a visitor who paused to a playing reel. The build-time
+markup and the runtime default have to agree, and `verify.py`'s
+`newsreel-plays-on-load` is what holds them together.
+
+**The flag it sets has to be separate from the timer.** `stop()` and `start()`
+already existed for the hover, focus and tab-visibility holds, and every one of
+those calls `start()` when its hold ends — so pausing by calling `stop()` alone
+would be undone the moment the pointer left the section. `paused` is checked
+inside `start()`, beside the reduced-motion `still`, which is the one place all
+four paths run through. Proved by pausing, firing `mouseleave`, `focusout` and
+`visibilitychange`, and watching the card sit still for 16.5 seconds against a
+15-second interval.
+
+**The arrows and dots keep working while paused**, and do not resume the clock:
+stepping through by hand is not a request to start it again. `go()` calls
+`start()`, which falls straight through on the flag.
+
+**Pressing play starts the clock immediately**, even though the pointer is
+still over the button and the hover hold would otherwise keep it stopped. An
+explicit press is the visitor saying what they want, and a play button that
+visibly does nothing is worse than the small inconsistency.
+
+**Both icons ship in the button and CSS picks one off `aria-pressed`**, so the
+attribute a screen reader reads is the same thing that draws the state and the
+two cannot disagree. site.js swaps the `aria-label` with it — "Pause the
+slideshow" / "Play the slideshow" — rather than leaving one label and relying
+on the pressed state alone. The icons are **filled** where the chevron is
+stroked: two 2.2px-stroked bars read as four hairlines at 22px.
+
+Under `prefers-reduced-motion` site.js **hides the button outright**, there
+being nothing to pause — and that needs **two** CSS rules, both of which were
+missing at first and neither of which announces itself:
+
+- **`.newsreel__arrow--play[hidden]{display:none}`.** `.newsreel__arrow`
+  declares `display:grid`, and an author `display` beats the browser's own
+  `[hidden]{display:none}`, so setting the attribute did nothing at all and
+  the button sat there doing nothing for exactly the visitor it was meant to
+  spare. **Any element given a `display` in this stylesheet needs this line
+  before `.hidden` will work on it.**
+  Hiding it is now all that is needed: with three symmetric buttons, the two
+  arrows left behind still centre on the card by themselves (measured 0.0 off
+  at 1024 with the pause hidden).
+
+### The dots came off, and two rules went with them
+
+Frank, 2026-12-18: *"please delete the tiny circles that represent each
+individual polaroid update."* `.newsreel__dots`, `.newsreel__dot`, their
+`is-current` / `aria-current` wiring in `site.js` and the `data-newsreel-to`
+buttons in `build.py` are all gone. **Position is still announced** — each
+slide carries its own `aria-roledescription="slide" aria-label="N of M"`, so a
+screen reader still says where the reader is; the dots were a second, visual
+copy of that, not the only one.
+
+**Two rules existed solely to serve them and were deleted in the same pass.**
+Neither is worth reinventing, so they are recorded here rather than in the
+stylesheet they have left:
+
+- **`flex-wrap` on `.newsreel__controls`**, a backstop because the dots row
+  grew with the number of live cards: at 375px the row was 335px in a 335px
+  column with seven cards, so an eighth would have run off the screen.
+  Three fixed buttons cannot grow, so there is nothing left to wrap.
+- **A `::before` counterweight**, an empty 52px flex item. Four items — two
+  arrows, the dots and the pause — were asymmetric about the dots, which put
+  them 39px left of the card's own centre line. Three equal buttons are
+  symmetric, so centring the row now centres the buttons, and the
+  counterweight and both of its media queries are gone.
+
+### The controls sit between the card and the paragraph
+
+Frank, 2026-12-18, asked for the three buttons *"centered under the active
+polaroid update (above the descriptions)"* on the desktop and the pause button
+the same way on a phone. **The move is in the markup, not in CSS** —
+`news_section()` emits `{controls}` before `<ul class="newsreel__copies">` —
+so the keyboard reaches the arrows straight after the card instead of after a
+thousand pixels of copy, which a CSS `order` would not have fixed.
+
+**A gap under the card that looks too big is usually the artwork.** Three of
+the 21 news graphics are band-style rather than full-bleed polaroids and carry
+a transparent tail inside their 1080x1300 canvas — 20% on
+`news-hockey-foxborough`, which is live, and on `news-soccer-playoff-medfield`
+and `news-football-south-shore`, which have both expired off the carousel and
+are named here only as measurements — against 0.2% on the other eighteen. On a band
+card that reads as about 80px of extra air at 375px. The layout gap is a flat
+24px above the button and 26px below it, measured; **do not tune it against
+whichever card happens to be first**, because the same number would then be
+wrong on the eighteen full-bleed ones.
+
+### The phone layout — arrows on the card, pause under it
+
+Frank, 2026-12-18: *"For mobile devices only, would you please place the left
+button to the left side of the displayed polaroid and the right button to the
+right? The pause/play button should be below and not require scrolling to see
+it."* Below 620px the arrows move onto the card's left and right edges and the
+dots and pause come up directly beneath it, above the paragraph.
+
+**The reason is vertical, and the number is worth knowing.** The paragraphs are
+set at 1.4rem and the cards are stacked in one grid cell, so the copy block is
+as tall as the LONGEST card — **1,183px at 375px wide**, not the "five lines"
+the note above records from when the cards were shorter. That put the controls
+more than 1,300px below the card: on a phone you scrolled past a wall of text
+to reach the arrows, and the pause button was nowhere near the thing it pauses.
+
+**`.newsreel__controls` takes `display:contents`**, so its four children become
+grid items of `.newsreel` itself and can be placed one by one. No markup
+changed and the desktop row is untouched. Three things depend on that:
+
+- **The row's own `gap` and `margin-top` stop applying**, so the pause button
+  carries its own `margin-top:24px`.
+- **The arrows share the stage's grid cell** rather than being positioned over
+  it, so they centre on the card's own height whatever that is, and they come
+  after it in the DOM so they paint on top without a `z-index` fight.
+
+**The arrows overlay the card, and that is the trade.** They keep 52px, which
+is the touch target; the card is only 335px wide at 375px, so putting them
+beside it would mean shrinking the polaroid to about 215px. What makes a
+paper-coloured button read against the polaroid's own white frame is the
+**shadow**, not the 1px sand border — drop it and they disappear at the edges.
+
+**The pause button is centred by the track sizing, not by a margin.** It sits
+in the `auto` middle column of the `1fr auto 1fr` grid, so it keeps the card's
+own centre line whatever the arrows are; a margin would have to be re-derived
+the moment a button changed width. Measured at 375x812 and at 320x667, the
+smallest phone worth testing: no horizontal overflow, the button dead centre
+on the card at both, and its bottom edge **413px below the top of the card**
+at 320 — comfortably on screen without scrolling, which was the request.
 
 The podcast card's link is a second short URL for the **same** Google
 appointment schedule `BOOK_PODCAST` on the Create page points at: both
@@ -1166,6 +1511,164 @@ before it went in. The two in the Island Cup card are deliberately different
 addresses: the first is the scheduled live broadcast, the second the
 documentary.
 
+## The equipment fundraising campaign — and how it ends
+
+Added 2026-12-14 at Frank's request. It sits on the home page between the
+mailing-list sign-up sentence and the "Latest NCTV News" label: a photograph of
+the old camcorder beside the gimbal replacing it, the title spanning the card,
+the summary and donation sentence beside the photo, a progress bar, and the
+donors' names under it.
+
+**It is rendered inside `news_section()`, not beside it.** That is what keeps it
+directly under the sign-up sentence, and `news_section()` has **two** return
+paths — the ordinary one and the one taken when no news card is live — so
+`fundraiser_section()` is called on both. Drop it into the home page body
+instead and it lands below the carousel.
+
+The copy is Frank's, including the postal address — **`9 Bayberry Court`, not
+`9A`**, which he corrected the same day — and **`Insta360`**, which replaced his
+own first `Insta 360 Luna`. `FUNDRAISER_RAISED` and `FUNDRAISER_GOAL` are plain
+integers and the bar's width is computed from them, so **raising the total is
+one integer and nothing else** — not the bar, not the sentence under it, not
+the `aria-valuenow` or the `aria-valuetext`, all of which are derived. **Read
+both figures from `build.py`**; the raised total has moved three times already
+and a number written here goes stale the next time Frank banks a cheque.
+
+**The Stripe address is read out of `NAV`, never written a second time.** It was
+already the Donate nav item, and `FUNDRAISER_DONATE_URL` picks it back out with
+a `next(...)` over that list. A hand-typed second copy is what briefly put the
+donate link on all 36 pages.
+
+### It removes itself on 1 January 2027, in two places
+
+Frank: *"On January 1st, please automatically remove the entire fundraising
+section."* **Both halves are needed and neither is redundant.**
+
+- **The build.** `fundraiser_section()` returns `""` when
+  `fundraiser_days_left() <= 0`, so a build on or after the deadline emits
+  nothing — no markup, no image reference, no donor names.
+- **The browser.** `initFundraiserDeadline()` in `site.js` removes the section
+  from a page that was *built earlier*, which is the ordinary case for a site
+  nobody rebuilds daily. Without it the campaign would sit there at "0 Days
+  Left" until the next deploy.
+
+**The countdown works the same way round.** A static site cannot know the day it
+is read on, so `build.py` writes a number into
+`<span class="fundraiser__count" data-countdown-to="2027-01-01">` and the
+browser corrects it on load — the arrangement `refreshFooterYear()` has used
+since 2026-10-28. Both sides count in **New York time**, whatever the reader's
+own clock says: `zoneinfo` on the build side, `Intl.DateTimeFormat` with
+`timeZone:"America/New_York"` in the browser. The browser then compares two
+**UTC midnights** built from those two date strings, so a DST boundary inside
+the span cannot shift the count by a day. Singular is handled — "1 Day", not
+"1 Days".
+
+Two ordering facts:
+
+- **It runs before `initReveal()`**, and the block — a
+  `<div class="fundraiser" data-reveal>`, not a `<section>` — starts at
+  `opacity:0`. Remove it first and a closed campaign never flashes up on screen.
+  `initFundraiserDeadline()` finds it with `closest(".fundraiser")` from the
+  count span, so the class is what both halves agree on.
+- **The build-time path has a UTC fallback** if `zoneinfo` has no tz database.
+  That is safe precisely because the browser corrects the number anyway; the
+  build's figure only has to be right for a reader with JavaScript off.
+
+### The lettering, and which of the two headings tilts
+
+The campaign title and the donors heading share one cartoon face — Fraunces 700
+at `"opsz" 144`, charcoal `#1F242B` with a hard grey drop shadow — through **one
+selector list**, `.fundraiser__title,.fundraiser__donors-head`. Restyle one and
+the other follows, which is the point.
+
+**The tilt is on the donors heading alone.** Frank asked for the title *"completely
+level"*, and the rotation moved onto the heading rather than being cancelled on
+the title. The same angle reads differently on the two: a short stack in a narrow
+column looks hand-placed, a line running the full width of the card looks like it
+has slipped.
+
+**The donors heading's size is a clamp, not a measured fit.** Frank asked for it
+to fill the white space below it, and that column's height follows how many
+donors there are — a figure tuned to thirteen names would be wrong at fourteen.
+
+**The title spans the whole card**, outside `.fundraiser__intro`, so the copy
+beside the photograph starts higher: *"I don't like how [the address] extends
+below the picture."*
+
+### The photo is 560px against a 1120px file
+
+Exactly 2x, which is the site's rule for every image. **Change one and you must
+change the other** — `FUNDRAISER_IMG_W, FUNDRAISER_IMG_H = 1120, 756`, rendered
+at `max-width:560px`. The original is 1600x1080 in `../image-originals/`, so a
+larger render is available without going back to Frank.
+
+Three traps were hit getting the row to behave, all of them general to flex:
+
+- **An image flex item's default `min-width:auto` floors it at its own rendered
+  width.** At 860px the photo refused to shrink below 560 and crushed the copy
+  to a 138px column 1,037px tall. `min-width:0` releases it; both columns carry
+  it.
+- **Flex-basis decides who yields, and the shrink factor sets the rate.** The
+  photo is `flex:0 2 560px` and the copy `flex:1 1 380px`, so the photo gives
+  way at twice the rate. With the copy at a 300px basis against the photo's 560
+  it was crushed to 287px at a 1000px window.
+- **A stacked photo still needs its cap.** Below the breakpoint the row becomes
+  a column, and without `max-width:560px` the photo filled the whole column —
+  812px from a 1120px file, 1.38x density, breaking the 2x rule. It keeps the
+  cap and takes `margin-inline:auto`.
+
+**The breakpoint is 1040px**, raised from 760 because the full-width title left
+less room beside the photo than the old layout did. Measured at 1041, 1120,
+1440, 1920, 960 and 375: no horizontal overflow, the address never below the
+photo on desktop, density 2.00 from 1440 up.
+
+### The donor chips
+
+Tilted pill stickers in **five** colours with an emoji each, `--c1` to `--c5`.
+**Five, not six**: six over a three-column flow locked into vertical stripes, and
+the colour dropped was a blue that read as a link. Each chip's text contrast is
+measured against **its own tint**, never against the card behind it.
+
+**They jiggle on hover** (Frank, 2026-12-14), and the stylesheet used to record
+that they deliberately had *no* hover state, nothing in that list being
+clickable. That reasoning now governs the **shape** of the effect rather than its
+absence: movement only, no colour change, no underline, no cursor change, so it
+reads as a sticker being bumped rather than a link. The comment was rewritten —
+a note left contradicting the code is worse than no note.
+
+**`donor-jiggle` rebuilds each chip's own `--tilt` with `calc()` at every
+keyframe.** A keyframe that sets a bare `rotate(...)` throws the per-chip tilt
+away and the sticker snaps upright for the length of the animation. It is also
+behind `@media (hover:hover)`, since a hover does nothing on a touch screen.
+
+### The progress bar fills on scroll, not on load
+
+Frank asked for it to animate "when the page loads". **It animates when it comes
+into view instead**, via `.fundraiser.in` and the existing `[data-reveal]`
+observer, and he was told why: at a 900px viewport the bar sits 632px below the
+fold, so an on-load animation would finish before anyone could see it.
+
+Two details worth keeping:
+
+- **`@keyframes fundraiser-fill` has only a `from`.** The browser uses the
+  element's own underlying value as the implicit final frame, so the bar
+  animates from 0 to the inline `width:NN.NN%` **without the stylesheet knowing
+  the number**. The percentage appears nowhere in `styles.css`, and it must
+  not — that is what lets the total change without touching the CSS.
+- **It animates `width`, not `transform:scaleX`.** The bar's caps are fully
+  rounded, and scaleX squashes the cap into a flat ellipse for the length of the
+  animation.
+
+**The bar lands a fraction short of its own inline width** — measured 75.09%
+against an inline 75.26% when the total was $2,935. That is a 1.3px rounding
+the bar showed before any animation existed, not a defect of this one, and it
+scales with whatever the figures are.
+
+The site's `prefers-reduced-motion` block carries
+`*,*::before,*::after{animation:none!important}`, so the jiggle and the bar fill
+are dropped for a visitor who asks for less motion with no extra work here, and
+`initReveal()` adds `.in` up front in that case so the bar is simply drawn full.
+
 ## Clickable sponsor logos
 
 Four banners carry them now. Two mechanisms, both laid over ONE flat image, both
@@ -1174,9 +1677,16 @@ positioned in the artwork's own pixels so the overlay rescales with the picture:
 | where | helper | shape |
 |---|---|---|
 | Shorts Fest top banner | `disc_sponsor_links()` | centre + radius |
-| New Moon Fest top banner | `disc_sponsor_links()` | centre + radius |
 | Nantucket Life sponsor banner | `disc_sponsor_links()` | centre + radius |
-| The two 2026 sponsor flyers | `box_sponsor_links()` | rectangle |
+| The 2026 Shorts Fest sponsor flyer | `box_sponsor_links()` | rectangle |
+
+**Two of these came off on 2026-12-15** -- the New Moon Fest top banner and the
+New Moon 2026 sponsor flyer -- when that page's sponsor section was rebuilt as
+the tiered wall described under "The 2026 sponsor wall" below. Their helpers,
+their hotspot tables and their artwork are all still in place and uncalled, so
+the count here moves without anything being deleted. The paragraphs below
+describing both still hold for the Shorts Fest pair and for the measuring
+discipline; they are the record of how the New Moon ones were built.
 
 A disc hotspot is a **square** box in artwork pixels, because that is what makes
 `border-radius:50%` trace a circle instead of an ellipse. `verify.py` asserts
@@ -1366,6 +1876,45 @@ year.
 The year and quarter buttons are not reversed — they stay oldest-left, by
 request. Nantucket Government 101 is not a meeting list and keeps its own
 order.
+
+### A Civic TV description stops at 2,800 characters
+
+Frank's rule of 2026-12-18. **No description on `videos-civic.html` may run
+past 2,800 characters**, and `verify.py`'s `civic-desc-ceiling` fails the build
+on one that does.
+
+**Annual and Special Town Meeting are exempt**, by his own instruction: those
+cards carry the Town's warrant and action summary in the document overlay
+rather than a description written here, so their length is not ours to set.
+They hold no `CIVIC_DESCRIPTIONS` entry at all today — the exemption exists so
+that adding one later does not fail a build.
+
+Three things about it:
+
+- **The exemption is by video id, read out of `CIVIC_BOARDS`, never by title.**
+  "Town Meeting" also appears in two Finance Committee titles (the 2022 info
+  session and technical amendments) and three Public Forum ones, so matching
+  the phrase would exempt five cards the ceiling does govern. Proved by
+  padding `U8OzJKiZ5tE` past the ceiling and watching it fail.
+- **The check measures the BUILT page, not `CIVIC_DESCRIPTIONS`.** The literal
+  is not the whole description — the HDC entries are `HDC_SUMMARY_PREFIX +
+  "..."` and gain their lead at build time, which is also why
+  `ast.literal_eval` cannot read that dict — and the rendered paragraph is what
+  a reader gets.
+- **The clamp is not a substitute.** Every description is cut to ten lines
+  behind "Click to See More", so an overlong one looks exactly like a correct
+  one on the page. That is why this is a check and not a note.
+
+What prompted it: the December 16, 2026 Select Board card. The County
+Commissioners and the Select Board were posted for one sitting, 3h15m, with a
+whole FY2028 budget presentation in it, and the description came out at 5,443
+characters against a page whose previous longest was 2,825. Four descriptions
+were over the line when the rule went in and all four were trimmed; the
+longest on the page now is that one, at 2,798.
+
+**A long meeting is not a licence to run long.** Compress — the county
+business to a few sentences, the routine votes to one each — and spend the
+room on what the meeting was actually about.
 
 ### Adding another custom partner page
 
@@ -1611,10 +2160,11 @@ Frank supplies genre and runtime.
 
 ### The sponsor banners and flyers
 
-Both festival pages carry one, straight under the page's intro and the full
-width of the column: `assets/2026-top-sponsors.webp` on New Moon,
-`assets/shorts-top-sponsors.webp` on Shorts Fest, added 2026-10-30 at Frank's
-request and modelled on the New Moon one. They render identically -- 1072 x
+**Shorts Fest carries one**, straight under the page's intro and the full width
+of the column: `assets/shorts-top-sponsors.webp`, added 2026-10-30 at Frank's
+request and modelled on the New Moon one. **New Moon's came off on 2026-12-15**
+for the tiered wall; `assets/2026-top-sponsors.webp` is still in `assets/` and
+`nmf_sponsor_links()` still defined, so it is one line to put back. They render identically -- 1072 x
 241 at a 1440px window -- because both sit in a `.sponsor-map` inside a
 `.wrap` and their sections take `padding-top:12px` under an intro whose bottom
 padding is 14px. **That 12/14 pair is the placement**; change one page's and
@@ -1680,10 +2230,11 @@ lander. The Arts Council's URL was already on its own partner page; the Boys
 These are top-tier banners, so they load **eagerly**. Only the second sports
 banner, at the foot of its page, passes `lazy=True`.
 
-**Each festival page also closes with a 2026 Sponsors flyer**, under an
-eyebrow and a one-line `<h2>`: `assets/2026-nmf-sponsor-flyer.webp` on New
-Moon, `assets/2026-shorts-sponsor-flyer.webp` on Shorts Fest, added
-2026-10-30. A flyer's logos are rectangles rather than discs, so they go
+**The Shorts Fest page closes with a 2026 Sponsors flyer**, under an eyebrow
+and a one-line `<h2>`: `assets/2026-shorts-sponsor-flyer.webp`, added
+2026-10-30. The New Moon page closed with `assets/2026-nmf-sponsor-flyer.webp`
+the same way until 2026-12-15, and that file and `nmf_flyer_links()` are both
+still here. A flyer's logos are rectangles rather than discs, so they go
 through `box_sponsor_links(art, links)` and take `.sponsor-map__box`.
 
 **Measure a flyer's boxes, do not eyeball them** -- the Shorts one holds ten
@@ -1723,6 +2274,256 @@ Frank's request on 2026-10-30. It had been 58+37. The Encore Screenings
 graphic is capped at 960px and centred in the 1072px column, asked for in the
 same breath; `.encore-img-link` carries the auto margin, the image inside it
 is `width:100%`.
+
+## The 2026 sponsor wall — New Moon Fest
+
+Frank rebuilt this section on 2026-12-15. Everything that stood in it came out
+-- the six-disc top-sponsor banner, the "With Gratitude to the Sponsors Who
+Power this Movement" subtitle and the additional-support slideshow -- leaving
+the **2026 Sponsors** title over two subsections: **Business Sponsors**, six
+tiers of logo cards, and **Individual Donors**, five tiers of names.
+`nmf_sponsors2026_section()` draws the whole thing.
+
+**Nothing was deleted to do it.** `nmf_sponsor_links()`, `nmf_flyer_links()` and
+`nmf_aux_sponsors()` are all still defined and simply no longer called, the way
+the `*_intro_section()` functions are kept; so is `assets/2026-top-sponsors.webp`,
+which the banner needs, and the 29 slideshow assets. Putting any of them back is
+one line in that function.
+
+**The 35 URLs are not new.** Every one is lifted from `NMF_FLYER_LINKS`, where
+each was probed and read one by one -- same sponsors, same sites -- so none was
+re-confirmed here and none should be re-typed. Frank's 35 names matched that
+list exactly, one for one.
+
+**The logos are Frank's own files**, from `~/My Drive/Website/NMF/Sponsor
+Logos`. He attached 36 over two messages; every attachment was matched back to
+that folder by downscaled-pixel distance (0.00-0.17 against a next-best of 12 or
+more), so the assets are encoded from the folder first-generation rather than
+from the attachments. Copies are in `image-originals/nmf-sponsor-logos/`.
+
+### Two measured things decide how a logo is dressed
+
+Neither was eyeballed, and the measurements are why the wall reads evenly.
+
+**Shape.** The card is a circle when the logo's **trimmed** bounding box is
+within 1.4:1 of square, a rounded rectangle otherwise -- 12 circles and 23
+rectangles. Trimmed, because several sit on a much larger transparent canvas
+(Optimize HR is 3847x923 inside its file) and the untrimmed ratio describes the
+canvas, not the mark. A rectangle's width is `min(max(ratio,1.5),2.6)`, so a
+wide lockup gets a wider card instead of shrinking to fit a fixed one, and the
+bound stops Sheltair's 9.83:1 from taking the whole row.
+
+**How big the logo is drawn inside a circle.** Not the inscribed **square**,
+which is only correct at 1:1 and shrinks every other logo for no reason. It is
+the largest box of that logo's own ratio that fits the circle --
+`lh = 1/sqrt(1+ratio^2)`, `lw = ratio*lh` -- so Harborside's portrait lockup is
+drawn 0.789 of the card tall where the square rule gave it 0.68.
+
+**Five logos are discs themselves**, and Frank asked for their own border to
+meet the card's -- a circle inscribed in a circle needs no inset. **Four of them
+are drawn flush at `lw = lh = 1`**: Siasconset Casino, the Inquirer and Mirror,
+White Elephant and Nantucket Looms, each measuring a solid ring of ink around
+0.99 of its bounding box. **Probe at a single radius and you will miss Nantucket
+Looms**, whose ring is thin enough that 0.95 falls inside it. Cisco Brewers is
+the fifth and is **not** flush: its boundary is a ring of *letters* rather than a
+drawn rule, so it measures only 42%, and Frank asked for it to come in slightly.
+It sits at .94, which also takes its letter tips back inside the card -- at 1
+they reached 1.011 of the radius.
+
+**Harborside Advisors is in Frank's six and cannot be flush.** It is a ring with
+the mast breaking out of the top and the wordmark sitting *below* the ring.
+Scale it until the ring meets the card and the wordmark leaves the white
+entirely, so it gets the inscribed-rectangle rule instead.
+
+**Card colour.** Three logos are white ink on transparency and would disappear
+on a white card. They were found by flood-filling the near-white pixels inwards
+from the border: white the fill **reaches** is exposed ink, white it cannot
+reach is enclosed by coloured ink and is safe. That distinction is the whole
+test, and a plain "how white is this logo" count gets it wrong in **both**
+directions -- the Inquirer seal, the White Elephant roundel and Pixel Perfect
+are 27-73% near-white and need nothing. `NMF_SPONSOR_CARD_BG` holds the three,
+keyed by slug so the main table stays one shape for all 35. Copper Rose and ACK
+Gift Bags take their colour from Frank's own "Logos_no trans" exports; Donna
+Elle has no such export, so `#2A4463` is a choice.
+
+**A dark card cannot also contrast with the page**, whose sky is `#02162A` --
+`#2A4463` is 1.83:1 against it. That is why every card carries a ring and a
+shadow: on the 32 white cards they are decoration, on these three they are what
+makes the card an object rather than a hole. **Do not take the ring off.**
+
+### Two legacy captions, not one flag
+
+A sponsor tuple's fourth field is `False`, `True`, or a caption of its own.
+`True` prints **Original Legacy**, which 21 of the 35 cards carry; a string is
+printed as given. **The two titles are different things** -- `NMF_LEGACY_NOTE`,
+which is Frank's own wording at the foot of the section, says Original Legacy
+is the three-year commitment made at the festival's inception and **Legacy**
+the same commitment made at any time since. So this is a second caption, not a
+second flag, and a card that earns the plain title gets the string rather than
+a `True` that would misstate when the commitment was made.
+
+The Copper Rose and Shorepoint Advisory Group are the first two, both in
+Crescent Moon (Frank, 2026-12-18). Nothing in CSS knew about the wording --
+`.spon-legacy` sets the mono face, the caps and the colour and says nothing
+about length -- so this needed no stylesheet change and `ASSET_VER` did not
+move. Measured at 375, 1024 and 1440: one line everywhere, and on a visual row
+the short caption keeps the same baseline as the long ones, because the
+centring margin makes every card reserve `--spon-h` whatever its own height is.
+
+### Everything scales from three numbers per tier
+
+`.spon-tier--X` sets `--spon-h` (card height), `--spon-title` (the tier name)
+and `font-size`; the Original Legacy badge is `.68em` of the last. So
+"progressively smaller as you move from NEW Moon to Wolf Moon" is **six lines
+and nothing else**.
+
+**Measure the ladder by card AREA, not by height.** The heights alone ran
+220/190/165/140/120/104 and looked perfectly graded written down, while the page
+put the largest cards in Half Moon -- 41,810px² mean against Full Moon's 21,382.
+Full Moon happens to hold three circles, and a circle covers π/4 of its box
+where a rectangle covers 1.5 to 2.6 **times** its height, so Half Moon's widest
+card was 364px against Full Moon's 165. Frank saw it. The heights are now solved
+so the mean area descends -- measured at the 1440px maximum, **38.0k, 28.4k,
+21.4k, 12.4k, 8.0k, 6.7k** -- so **change a height and re-run that arithmetic**
+rather than eyeballing the column. Those are circle area at `π/4·H²` and
+rectangle at `(.75H)²·factor`; recomputing them is six lines of Python and is
+how the two stale figures in the `styles.css` comment were caught on 2026-12-16.
+
+**A rectangle is shorter than the circles beside it.** Frank: *"25% smaller than
+the radius of the circles ... in their same tiers"*, read as 25% off the
+circles' size -- `.75` of `--spon-h`. Taken strictly as the **radius** it would
+be `.375`, and that was built and measured first: it puts Sheltair's wordmark at
+seven pixels tall and leaves a 100px circle towering over 37px rectangles. It
+was raised with him rather than shipped, and it is one number here if he wants
+it after all. Only Half, Crescent and Wolf have rectangles -- the top three
+tiers are all circles, so the rule is a no-op above Half Moon.
+
+**The centring margin is deliberately on both sides.** Half the shortfall above
+and half below makes the rectangle's own centre line meet the circles', and
+makes its card reserve exactly `--spon-h` of column whatever its height is, so
+every Original Legacy caption in a row still sits on one line. A single top
+margin, or `align-items:center` on the row, would centre the cards and stagger
+the captions.
+
+**The whole section is centred.** It was left-justified for part of 2026-12-15
+at Frank's request and he reversed it the same day, so **do not "restore" the
+left alignment** from a note in a backup. `.spon-item`'s `align-items:center` is
+also what answers his other request that day -- a logo narrower than its own
+"Original Legacy" caption sits centred on that text -- so the card needs no
+margin of its own. `--spon-h`'s clamp reaches its maximum at 1440px, the width
+the assets were encoded for: every logo is exactly 2x there and denser below it,
+never thinner.
+
+### The donor side
+
+`NMF_DONOR_GROUPS` is a list of `(heading, [(amount, [names])])`. There is **one
+heading over all five tiers** -- it was two until Frank asked for "Star
+Contributors" to be removed, and that heading had carried "Up to $499" alone.
+The structure is still a list of **groups** rather than a flat list of tiers,
+because the renderer counts the type ladder across groups and a second heading
+may come back.
+
+**The asterisk is gone from both the heading and the note** (Frank,
+2026-12-18). It was a footnote marker pairing the two, which is why it sat at
+the end of one and the start of the other, and with a single heading left there
+was nothing for it to disambiguate -- the note already names the title it
+explains. He asked first for it to move to the front of the heading, then to
+come off entirely; **do not restore it** from the pattern, and note that the
+business-donor note beside it never carried one.
+
+Three things that are easy to undo:
+
+- **A couple given as a couple is ONE entry, not two.** The renderer joins a
+  tier's names with commas, so "Suellen Ward &amp; John Copenhaver" has to stay
+  a single string or the page lists them separately. **Both couples on the wall
+  are joined with an ampersand.** That one read "and" until Frank changed it on
+  2026-12-18, the day after "Lisa &amp; Michael Getter" went in with "&" -- so
+  the two forms that briefly sat side by side are not a precedent for mixing
+  them. The Civic TV agendas spell the Getters "Michael &amp; Lisa Getter";
+  that is the Town's own posting, reproduced verbatim as always, and is not a
+  third form to reconcile.
+- **A tier's names are in Frank's order, not sorted.** The $5,000 tier reads
+  alphabetically by chance and the $500 one does not read alphabetically at
+  all, so there is no rule to restore -- a name added to a tier goes on the
+  end unless he says where.
+- **`rank` counts every rung, rendered or not.** An empty tier renders nothing
+  at all rather than a heading over empty space, and still consumes its rung so
+  the sizes below it do not shift up.
+
+**Both notes are Frank's wording**, with only the typography normalised -- he
+opened each with a closing curly quote and the site's quotes are entities --
+and, in the donor one, the leading asterisk he asked to have removed. They
+are italicised in CSS and **not** wrapped in `<em>`, which would give a screen
+reader vocal stress for a whole paragraph; same reason book titles on the Book
+Festival page are `<cite>`.
+
+**The eyebrow is an `<h2>`**, not the usual `<span>`, so the two subsection
+names can be `<h3>` and the tier names `<h4>` without skipping a level. That
+puts it on `.section__head h2` -- the *subtitle* rule -- so `.nmf-sponsors2026`
+joins the `margin-top:0` list beside `.nmf-team` and `.nmf-women`, which are
+there for exactly this reason.
+
+## Featured Videos, and the "Watch Now" collapsible
+
+`NMF_FEATURED` holds thirteen videos and `nmf_featured_videos_section()` draws
+them, below the photo gallery and above the sponsor wall. The cards are
+`nl_episode()` -- the Nantucket Life shape, a thumbnail with the title, the
+description and a "Click Here to Watch" link out -- rather than embedded
+players, so they match the rest of the site's video listings.
+
+**Every title and description here is Frank's own copy, not YouTube's, so do not
+refresh this list from the channel as a batch.** Most of the card titles are the
+site's own wording and deliberately do not match the channel's: "NMF 2025
+Highlight Reel" is "This is NEW Moon Fest - Nantucket Empowering Women (2025)"
+there, "New Moon Wild Woman" is "Wild Woman - ...", "Safe Place Spanish" is "A
+Safe Place PSA (ESPANOL)", and the two Taylon poems are "CAVE WOMAN by Taylon
+The Poet" and "ROE V. WADE by Taylon The Poet". **Expect all of those as title
+mismatches in any sweep**, the way the Sports Spotlights are. Every id was
+resolved against the channel before it went in.
+
+**Two cards were replaced, not edited**, on 2026-12-15, and the distinction
+matters because the two cases are different:
+
+- *Show Us What You Got* was `CWHZPs2DYXA` and is now `iwlZkhcj7EY` -- the
+  **same film posted twice** on the channel, found by its identical 183-second
+  runtime and thumbnails one bit of a 256-bit dHash apart.
+- *More than Cookies* was `8H5-0YZWyN8` and is now `OvL5PWLz_TA`, which is a
+  genuinely **different** video (thumbnails 111 bits apart) carrying the old
+  card's description, which Frank re-sent for it.
+
+Neither retired id is used anywhere else on the site.
+
+**The Safe Place card is bilingual, Spanish first**, and the two halves are one
+paragraph split by the `<br><br>` the multi-block descriptions already use. The
+Spanish carries `lang="es"` so a screen reader switches voice for it -- the
+whole point of the card is that it reaches Spanish speakers, and an English
+synthesiser reading it aloud would defeat that. Accented letters go in
+**literally** here, as they do in the film panels; it is the *punctuation* that
+is written as entities on this site.
+
+### Why the collapsible needed no new code
+
+Frank asked on 2026-12-15 for the section to sit behind the subtitle **"Watch
+Now"**. It is a `<details class="pastsel__year dl-group nmf-sub">` -- the exact
+shape the other six New Moon sections use -- so it reads like its neighbours and
+needed no new CSS and no new JavaScript.
+
+**Two things come free with those exact classes, and both break if a bare
+`<details>` is used instead:**
+
+- **`dl-group` is what `site.js` listens on** to re-run `clampDescriptions()`
+  when the section opens. A description has no measurable height inside a closed
+  `<details>`, so without it no card here would ever get its "Click to See More".
+- **`nmf-sub` drops the top and bottom borders** the pastsel rows carry and
+  aligns the summary marker.
+
+**The eyebrow is an `<h2>`** for the same reason the sponsor wall's is: every
+card title in the section is an `<h3>`. That puts `.nmf-featured` on the
+`margin-top:0` list too.
+
+The thumbnails keep `loading="lazy"`, which now means they are not fetched at
+all until the reader opens the section -- thirteen fewer requests on a page
+load, and correct either way.
 
 ## Notable Nantucket Women — New Moon Fest
 
@@ -2169,7 +2970,7 @@ governs every sitting of its meeting. A copy per card put the 2025 warrant
 into the page twice at half a megabyte each. Nothing is fetched, so it works
 offline, and nothing reaches the search index, which reads
 `.watch-episode__desc` only. The three warrants and three summaries add
-about 0.8 MB to `videos-civic.html`, which is 5.3 MB now.
+about 0.8 MB to `videos-civic.html`, which is 5.4 MB now.
 
 The overlay **moves** the document into itself and hands it back on close, so
 the page holds one copy and an in-page search never finds a sentence twice.
@@ -2322,6 +3123,24 @@ table with different columns stops and asks.
 as both `Stephen Maury et al` and `Stephen Maury, et al` across agendas, and one
 description carries literal asterisks (`*aka Van Gilder Avenue*`). House rule is
 the posting's own capitalization and punctuation, so all of it stays.
+
+**And do not put a genuine one to Frank either.** He has no way to amend a
+CivicClerk document, so a real Town typo is reproduced verbatim, noted here if it
+could mislead a later reader, and not raised with him. Flagging is for things he
+can decide.
+
+**But first make sure it IS an oddity.** On 2026-12-12 the 14 December Planning
+Board posting was flagged for listing minutes from *January 5, 2026* -- eleven
+months earlier -- and it turned out to be nothing at all. All three dates on that
+Minutes list are real Planning Board meetings: Nov. 16 2026 (`EDVCixMtteg`),
+Apr. 30 2026 (in CivicClerk, never filmed, so no card) and Jan. 5 2026
+(`6j0nNUWiXBA`, a Special Meeting, and one of the parked items). A board
+approving old minutes is an ordinary **backlog**.
+
+Two lookups would have settled it before it was ever reported -- the board's own
+list in `CIVIC_BOARDS`, then CivicClerk for meetings that were never filmed.
+**Do both before calling anything in a posting anomalous.** A date you have not
+researched is not an anomaly; it is a date you have not researched.
 
 ## Staff & Board page
 

@@ -7,6 +7,10 @@ See CLAUDE.md for conventions.
 import datetime
 import os
 import re
+try:                    # for the fundraiser countdown's build-time number
+    from zoneinfo import ZoneInfo
+except ImportError:     # no tz database: the browser corrects it anyway
+    ZoneInfo = None
 
 # Write pages next to this script, wherever the project folder happens to live.
 OUT = os.path.dirname(os.path.abspath(__file__)) or "."
@@ -15,7 +19,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "445"
+ASSET_VER = "483"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -1827,119 +1831,30 @@ SPORTS_VIDEOS = {
     , False),
   ],
   "School Yr 26-27": [
+   ("cP9ZSeOR8ns", "Nantucket Whalers Varsity Girls Basketball Spotlight",
+    "NSC host Patrick Scanlon speaks with Angela Paterson as she gets set to coach her sophomore "
+    "season on Nantucket. The Whalers look to clean up their game, taking care of turnovers, and "
+    "gelling better as a team. Look for fresh faces and familiar ones to lead the Whalers to "
+    "success in 2026-27. Take a look at the Girls Basketball Season Spotlight Preview."
+    , False),
    ("LtoH0yIhvtM", "Nantucket Whalers Girls Basketball vs. Falmouth Academy Mariners - December 15, 2026",
     "Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball squad as "
     "they they hit the ground running in this season&rsquo;s home opener with a league matchup "
-    "against the Mariners from across the sound at Falmouth Academy.<br><br>The Whalers are "
-    "looking for revenge after last season&rsquo;s home opener resulted in a 37-28 defeat by the "
-    "Mariners 364 days ago. Nantucket stands at 10-4 vs. Falmouth Academy in the modern history of "
-    "the two programs.<br><br>Nantucket pulled off a buzzer beater 37-36 win on the road at "
-    "Sturgis West to end their 2025-26 regular season at 10-10 and qualify for the MIAA Division 4 "
-    "tournament, where they quickly fell 49-26 to Boston powerhouse "
-    "O&rsquo;Bryant.<br><br>Falmouth Academy finished their season 14-5 to enter the tourney "
-    "ranked #32; they easily won their preliminary round game against Sturgis West before a brutal "
-    "79-17 crushing by #1 seed Frontier Regional, the eventual Div. 4 runner-up in the state title "
-    "game.<br><br>Our live coverage begins at 3:45pm with tipoff set for 4 from from John J. "
-    "O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
-   ("BdmztE88dCQ", "Nantucket Whalers Girls Basketball vs. Sturgis East Storm - January 5, 2027",
-    "Nantucket Sports Connection brings you the Whalers Varsity Girls Basketball squad as they "
-    "welcome the Storm from across the sound for an important League matchup.<br><br>Nantucket "
-    "bested Sturgis East by nearly identical scores of 51-29 in Hyannis and 52-27 on island, "
-    "continuing a winning streak that&rsquo;s lasted throughout the 2020s.<br><br>Our live "
-    "coverage begins at 4:45pm with tipoff set for 5 from from John J. O&rsquo;Neill Gymnasium, "
-    "coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("emfmJW9S_e8", "Nantucket Whalers Girls Basketball vs. Vineyard - January 9, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball squad as "
-    "they play an important league matchup against their cross-water rivals, the "
-    "Vineyarders.<br><br>These teams split their series based on home court advantage last season, "
-    "with the Whalers pulling off a 46-28 rampage just 371 days ago. The grapes hold a 9-4 "
-    "advantage in head-to-head play in the recent history of the two programs.<br><br>It&rsquo;s "
-    "always a big game when it&rsquo;s Nantucket against Martha&rsquo;s Vineyard!<br><br>Our live "
-    "coverage begins at 11:15am with tipoff set for 11:30 from from John J. O&rsquo;Neill "
-    "Gymnasium, coming to you live both on the NSC YouTube channel as well as on NCTV Channel "
-    "1072."
-    , True),
-   ("fwwVEFTAu8o", "Nantucket Whalers Girls Basketball vs. St. John Paul II Lions - January 15, 2027",
-    "The Nantucket Sports Connection presents the Whalers Varsity Girls Basketball team as they "
-    "take on the St. John Paul II Lions as they make their trip across the Sound this Martin "
-    "Luther King Jr. holiday weekend.<br><br>Nantucket has lost 13 straight to the Lions, as "
-    "Nantucket got swept last season, falling 49-32 on-island and 56-34 in Hyannis.<br><br>The "
-    "last Whalers&rsquo; victory in the series came on January 17, 2019 in a 42-21 "
-    "win.<br><br>This is the first time this year that the Whalers will play back-to-back home "
-    "games, as their next game will also be on Nantucket on Thursday, Jan. 21 at 5:00 p.m. against "
-    "Dennis-Yarmouth. Nantucket will head to St. John Paul on Feb. 8 for their rematch with the "
-    "Lions.<br><br>Live coverage begins at 4:45 pm with the tipoff scheduled for 5:00 from John J. "
-    "O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
-   ("-K5csCClxWg", "Nantucket Whalers Girls Basketball vs. Dennis-Yarmouth Dolphins - January 21, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball squad as "
-    "they welcome the Dolphins from over on the Lower Cape back to the island for their first "
-    "visit in over five years.<br><br>While the Whalers hold a slim 7-6 advantage in head-to-head "
-    "matchups over the last decade, they&rsquo;ve lost their last five to the Dolphins, with their "
-    "last meeting a 74-22 thrashing over in Yarmouth on Jan. 3, 2023. The last Nantucket home win "
-    "was by a 42-33 score on Jan. 24, 2020.<br><br>Our live coverage begins at 4:45 with tipoff "
-    "set for 5pm from from John J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC "
-    "YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("S8m0B_vnJnE", "Nantucket Whalers Girls Basketball vs. Sturgis West Navigators - January 26, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball squad as "
-    "play an important league matchup against Sturgis West from across the sound.<br><br>The "
-    "Navigators were on a lifetime losing streak against the Whalers throughout the history of the "
-    "two programs. This all came crashing down 362 days ago when Sturgis West, in a game delayed "
-    "twice in two months due to last year&rsquo;s nasty winter weather, stunned Nantucket on their "
-    "own home court, winning 37-32.<br><br>Nantucket came roaring back on the road, in their final "
-    "regular season game that all their playoff hopes were riding on; in a literal buzzer-beater "
-    "shot, Nantucket won 37-36 at the Hyannis Youth &amp; Community Complex on Feb. 16.<br><br>Our "
-    "live coverage begins at 4:45pm with tipoff set for 5 from from John J. O&rsquo;Neill "
-    "Gymnasium, coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel "
-    "1072."
-    , True),
-   ("fbY7ewIZvkw", "Nantucket Whalers Girls Basketball vs. Rising Tide Herons - February 2, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball squad as "
-    "they face the Herons traveling down from Rising Tide in Plymouth.<br><br>Nantucket has been "
-    "riding high against Rising Tide in recent years, winning 47-17 on island on Jan. 9 &amp; "
-    "40-16 over at Mass Maritime on Feb. 4 as part of their ongoing eight-game winning "
-    "streak.<br><br>Our live coverage begins at 4:45pm with tipoff set for 5 from from John J. "
-    "O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
-   ("ZuaJyzF5kIo", "Nantucket Whalers Girls Basketball vs. Cape Cod Academy Seahawks - February 5, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball squad as "
-    "play an important league game against Cape Cod Academy from over in Barnstable.<br><br>The "
-    "Whalers swept the series against the Seahawks last season, netting 58 points in both "
-    "contests, with CCA scoring 23 in response on their home court, and a measly 13 points here on "
-    "island on Jan. 13. This broke the deadlock in head-to-head play, giving Nantucket a 9-7 "
-    "advantage over the modern history of the two programs.<br><br>Our live coverage begins at "
-    "4:45 with tipoff set for 5pm from from John J. O&rsquo;Neill Gymnasium, coming to you live "
+    "against the Mariners from across the sound at Falmouth Academy.<br><br>Nantucket (1-0) are "
+    "already off to a positive start, winning their season opener 43-40 on the road at Nauset last "
+    "Friday; the Mariners (0-0) are on their first road trip of the season after a scrimmage last "
+    "week against the Vineyard.<br><br>The Whalers are looking for revenge after last "
+    "season&rsquo;s home opener resulted in a 37-28 defeat by the Mariners 364 days ago. Nantucket "
+    "stands at 10-4 vs. Falmouth Academy in the modern history of the two "
+    "programs.<br><br>Nantucket pulled off a buzzer beater 37-36 win on the road at Sturgis West "
+    "to end their 2025-26 regular season at 10-10 and qualify for the MIAA Division 4 tournament, "
+    "where they quickly fell 49-26 to Boston powerhouse O&rsquo;Bryant.<br><br>Falmouth Academy "
+    "finished their season 14-5 to enter the tourney ranked #32; they easily won their preliminary "
+    "round game against Sturgis West before a brutal 79-17 crushing by #1 seed Frontier Regional, "
+    "the eventual Div. 4 runner-up in the state title game.<br><br>Our live coverage begins at "
+    "3:45pm with tipoff set for 4 from from John J. O&rsquo;Neill Gymnasium, coming to you live "
     "both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("H8ONQAM6VOM", "Nantucket Whalers Girls Basketball vs. Nauset Warriors - February 11, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Basketball team as "
-    "they are set for a second match this season with the Nauset Warriors.<br><br>Nantucket played "
-    "at Nauset in early December, before their home opener with Falmouth Academy. The Whalers "
-    "haven&rsquo;t lost to the Warriors at home since December of 2022, with the home team winning "
-    "their lone match-up at John J. O&rsquo;Neill Gymnasium since then, by a 40-25 score on Feb. "
-    "13, 2026.<br><br>Our live coverage begins at 4:45 pm with tipoff set for 5:00 from John J. "
-    "O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
-   ("7NS-1M3_plM", "Nantucket Whalers Girls Basketball vs. Mashpee Falcons - February 18, 2027",
-    "The season finale is here. The Nantucket Sports Connection proudly presents the Whalers "
-    "Varsity Girls Basketball team in their final game of the 2026-27 campaign, against the "
-    "Mashpee Falcons.<br><br>Nantucket rang in the new year, and then went to the Upper Cape on "
-    "Jan. 4 to battle Mashpee. This is the second time in the last three seasons that the Whalers "
-    "have concluded the season with a clash with the Falcons. The last time this happened was the "
-    "last time these two teams faced off on-island, where the Whalers nearly ended an eight game "
-    "losing streak to Mashpee, but fell in a heartbreaker 42-41.<br><br>Nantucket will try to "
-    "break the losing streak again this afternoon on their home court, with playoff implications "
-    "on the line.<br><br>Our live coverage begins at 4:45 pm with tipoff set for 5:00 from John J. "
-    "O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
+    , False),
   ],
  },
  "Boys Basketball": {
@@ -2183,30 +2098,13 @@ SPORTS_VIDEOS = {
     , False),
   ],
   "School Yr 26-27": [
-   ("LVuEY91AhWQ", "Nantucket Whalers Boys Basketball vs. Dennis-Yarmouth Dolphins - December 18, 2026",
-    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball squad as they play "
-    "their 2026-27 home opener against the Dolphins from over on the Lower Cape.<br><br>Nantucket "
-    "comes off a banner 2025-26 season with a 70% win rate, losing only one game at home to "
-    "achieve a 14-6 record and bagging a 71-53 win in their first MIAA Division 3 appearance "
-    "against Oakmont; they fell 67-61 to Swampscott in the Round of 32 after scoring a "
-    "buzzer-beater to force overtime.<br><br>The Whalers swept last year&rsquo;s series against "
-    "Dennis-Yarmouth by a combined score of 149-85, and are 10-4 in head-to-head play since 2019. "
-    "The Dolphins went 7-12 and sat out the tourney last year; while qualifying for the Div. 3 "
-    "playoffs in 2024 &amp; 2025, they fell in their first game to Tantasqua and Medway, "
-    "respectively.<br><br>Our live coverage begins at 4:45pm with tipoff set for 5 from from John "
-    "J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
-    "NCTV HD Channel 1072."
-    , True),
-   ("dn2KRkGhbaI", "Nantucket Whalers Boys Basketball vs. Cape Cod Academy Seahawks - December 21, 2026",
-    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball team as they play "
-    "some winter vacation hoops against the Seahawks from across the sound.<br><br>Nantucket "
-    "easily handled Cape Cod Academy 70-50 on Jan. 8, continuing a seven-game win streak. CCA last "
-    "won on island 67-65 on Feb. 8, 2022, while the Whalers enjoy a 12-4 advantage over the last "
-    "decade.<br><br>The Seahawks entered the Div. 5 tournament as the #31 seed last year, edging "
-    "out Calvary Chapel in the preliminary round before falling to Hopedale 59-50 in the Round of "
-    "32.<br><br>Live coverage begins at 3:45 pm with the tipoff scheduled for 4:00 from John J. "
-    "O&rsquo;Neill Gymnasium."
-    , True),
+   ("DluZiiTRZJw", "Nantucket Whalers Varsity Boys Basketball Spotlight",
+    "NSC host Patrick Scanlon speaks with Willis Ferreira, entering year 34 coaching basketball at "
+    "Nantucket High School. The Nantucket Whalers Varsity Boys Basketball gets ready for a season "
+    "that saw a lot of offseason change. In fact, during Ferreira&rsquo;s tenure, he hasn&rsquo;t "
+    "seen this much turnover entering a season &mdash; ever. Take a look at the Boys Basketball "
+    "Season Spotlight Preview."
+    , False),
    ("kAQueAJz7eE", "Nantucket Whalers Boys Basketball vs. Westport Wildcats - December 28, 2026",
     "If you wished for more boys basketball on the Nantucket Sports Connection for Christmas, "
     "you&rsquo;re in luck. The NSC presents the Whalers Varsity Boys Basketball team as they take "
@@ -2222,67 +2120,41 @@ SPORTS_VIDEOS = {
     "J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube channel as well as on "
     "NCTV HD Channel 1072."
     , True),
-   ("pDC6r8Ypn0Q", "Nantucket Whalers Boys Basketball vs. Mashpee Falcons - January 6, 2027",
-    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball squad as they "
-    "welcome the Falcons from Mashpee.<br><br>The Whalers have won all six games this decade "
-    "against the Falcons, and hold a 10-4 head-to-head advantage over the last decade; the Falcons "
-    "last managed a win on island by a narrow 70-65 score back on Feb. 17, 2018.<br><br>Our live "
-    "coverage begins at 4:45 with tipoff set for 5pm from from John J. O&rsquo;Neill Gymnasium, "
-    "coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("FhdCDpJBpyk", "Nantucket Whalers Boys Basketball vs. Nauset Warriors - January 12, 2027",
-    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball squad as they "
-    "welcome the Warriors over from Nauset on the Lower Cape in a crucial Cape &amp; Islands "
-    "League matchup.<br><br>These two teams split their series based on home court advantage for "
-    "the last three consecutive years, with the Whalers winning 78-65 on island back on Feb. 6, "
-    "2026, as seen on the NSC: https://www.youtube.com/watch?v=MQYZkzW05VY<br><br>Nauset holds the "
-    "over all lead at 8-7 in the modern history of contests between the two programs.<br><br>Our "
-    "live coverage begins at 4:45pm with tipoff set for 5 from from John J. O&rsquo;Neill "
-    "Gymnasium, coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel "
-    "1072."
-    , True),
-   ("bEjXQipdEPo", "Nantucket Whalers Boys Basketball vs. Falmouth Clippers - January 22, 2027",
-    "Nantucket Sports Connection proudly presents the Nantucket Whalers Varsity Boys Basketball "
-    "squad as they welcome the Clippers from across the sound in Falmouth as the playoff hunt in "
-    "the Cape &amp; Islands League intensifies.<br><br>Prior to last season, these two teams have "
-    "split their series at three a piece this decade; Falmouth managed a season sweep in 2026, "
-    "including a narrow 61-55 victory on Feb. 11, the first on the Whalers home court in five "
-    "years.<br><br>Despite that sweep, both teams finished 14-6 last season, both teams advanced "
-    "from the Div. 3 preliminary round, and both teams were knocked out in Round of 32 road trips, "
-    "with Falmouth getting clipped 46-39 by Norwell, while Nantucket pushed Swampscott into an "
-    "overtime thriller before falling 67-61.<br><br>Our live coverage begins at 4:45pm with tipoff "
-    "set for 5 from from John J. O&rsquo;Neill Gymnasium, coming to you live on the NSC YouTube "
-    "channel."
-    , True),
-   ("syAcPNxBD_Q", "Nantucket Whalers Boys Basketball vs. Monomoy Sharks - January 29, 2027",
-    "Nantucket Sports Connection brings you the Whalers Varsity Boys Basketball squad as they "
-    "welcome the Sharks from Monomoy in an important Cape &amp; Islands League "
-    "matchup.<br><br>These two teams split their series based on home court last season, with the "
-    "Whalers winning 66-55 at home on Jan. 3 before falling 50-46 over on the Lower "
-    "Cape.<br><br>Most memorably in recent history, the Whalers &amp; Sharks were ranked #34 &amp; "
-    "#32 in Division 4, and played for the Lighthouse Division championship on Feb. 19, 2024. In "
-    "an incredible buzzerbeater, Monomoy scored the game-winning 3-pointer, as we brought to you "
-    "on the NSC: https://www.youtube.com/watch?v=CkiJsgRfB4w<br><br>Live coverage begins at 4:45 "
-    "with the tipoff scheduled for 5pm from John J. O&rsquo;Neill Gymnasium."
-    , True),
-   ("6nu38WOjJx4", "Nantucket Whalers Boys Basketball vs. Vineyard - February 7, 2027",
-    "The Nantucket Sports Connection presents our coverage of the second meeting this season "
-    "between the Nantucket Whalers Varsity Boys Basketball team and the archivals, the Vineyarders "
-    "from Martha&rsquo;s Vineyard.<br><br>These two last met across the Muskeget Channel on Jan. "
-    "9. The Whalers have won back-to-back games on Nantucket in this rivalry, and look to make it "
-    "three straight against MV.<br><br>Our live coverage begins at 11:15am with tipoff set for "
-    "11:30 from John J. O&rsquo;Neill Gymnasium, coming to you live both on the NSC YouTube "
-    "channel as well as on NCTV HD Channel 8."
-    , True),
-   ("S8UKx5rdtcU", "Nantucket Whalers Boys Basketball vs. Sandwich Blue Knights - February 12, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Basketball team in "
-    "their rematch against the Blue Knights from across the Sound in Sandwich.<br><br>Sandwich and "
-    "Nantucket did battle on the Upper Cape on Jan. 19. The Whalers have won five straight versus "
-    "the Blue Knights, with Sandwich last vanquishing Nantucket 74-61 on Jan. 19, 2021. Nantucket "
-    "hasn&rsquo;t lost at home to this squad since a 60-41 drubbing on Jan. 21, 2020.<br><br>Our "
-    "live coverage begins at 4:45 with tipoff set for 5pm from John J. O&rsquo;Neill Gymnasium, "
-    "coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
+   ("dn2KRkGhbaI", "Nantucket Whalers Boys Basketball vs. Cape Cod Academy Seahawks - December 21, 2026",
+    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball team as they play "
+    "some winter vacation hoops against the Seahawks from across the sound.<br><br>The Whalers "
+    "(2-2) are on an early season hot streak, decimating Dennis-Yarmouth 76-59 in their home opener "
+    "on Friday, followed by a 74-57 drubbing of East Boston the following afternoon. Standouts "
+    "include freshman Kahleel Bramwell, who had 28 points in that home court victory, and senior "
+    "co-captain Ben Slosek, who had 14 on the road Saturday.<br><br>The Seahawks (0-1) are off to a "
+    "slower start, falling 84-75 in their season opener against Upper Cape Cod Tech. This will be "
+    "the second of their four-game road trip; they won&rsquo;t see their home court until Jan. 8 "
+    "against Falmouth Academy.<br><br>Nantucket easily handled Cape Cod Academy 70-50 on Jan. 8, "
+    "continuing a seven-game win streak. CCA last won on island 67-65 on Feb. 8, 2022, while the "
+    "Whalers enjoy a 12-4 advantage over the last decade.<br><br>The Seahawks entered the Div. 5 "
+    "tournament as the #31 seed last year, edging out Calvary Chapel in the preliminary round "
+    "before falling to Hopedale 59-50 in the Round of 32.<br><br>Live coverage begins at 3:45 pm "
+    "with the tipoff scheduled for 4:00 from John J. O&rsquo;Neill Gymnasium."
+    , False),
+   ("LVuEY91AhWQ", "Nantucket Whalers Boys Basketball vs. Dennis-Yarmouth Dolphins - December 18, 2026",
+    "Nantucket Sports Connection presents the Whalers Varsity Boys Basketball squad as they play "
+    "their 2026-27 home opener against the Dolphins from over on the Lower Cape.<br><br>Nantucket "
+    "emerges from a banner 2025-26 season with a 70% win rate, losing only one game at home to "
+    "achieve a 14-6 record and bagging a 71-53 win in their first MIAA Division 3 tournament "
+    "appearance against Oakmont; they fell 67-61 to Swampscott in the Round of 32 after scoring a "
+    "buzzer-beater to force overtime.<br><br>This new Whalers squad (short an unprecedented 12 "
+    "players from last year due to nine graduations and three transfers) comes home 0-2 after a "
+    "bitter 67-65 loss to Nauset last week, followed by a 71-36 shellacking administered by "
+    "Falmouth on Tuesday. Coach Willis Ferreira, entering his 15th year at the helm, looks to "
+    "right the ship against the 1-1 Dolphins, who likewise fell to Nauset on Wednesday, though "
+    "they did manage a 45-43 upset over Carver to start their season on Monday.<br><br>The Whalers "
+    "swept last year&rsquo;s series against Dennis-Yarmouth by a combined score of 149-85, and are "
+    "10-4 in head-to-head play since 2019. The Dolphins went 7-12 and sat out the tourney last "
+    "year; while qualifying for the Div. 3 playoffs in 2024 &amp; 2025, they fell in their first "
+    "game to Tantasqua and Medway, respectively.<br><br>Our live coverage begins at 4:45pm with "
+    "tipoff set for 5 from from John J. O&rsquo;Neill Gymnasium, coming to you live both on the "
+    "NSC YouTube channel as well as on NCTV HD Channel 1072."
+    , False),
   ],
  },
  "Girls Hockey": {
@@ -2383,61 +2255,6 @@ SPORTS_VIDEOS = {
     , False),
   ],
   "School Yr 26-27": [
-   ("rlb0lAXOLZc", "Nantucket Whalers Girls Ice Hockey vs Martha&rsquo;s Vineyard - January 9, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey squad "
-    "as they kick off the new year hosting their cross-island rival Vineyarders.<br><br>Nantucket "
-    "last bested the grapes at the Martha&rsquo;s Vineyard Ice Arena on Feb. 24, 2022, scoring a "
-    "4-0 shutout; they&rsquo;ve since dropped four straight, including two here on "
-    "island.<br><br>Our live coverage begins at 1:45 with the puck drop set for 2pm from the BOG "
-    "(Nantucket Ice Community Rink), coming to you live both on the NSC YouTube channel as well as "
-    "on NCTV HD Channel 1072."
-    , True),
-   ("YpypUFNf5UA", "Nantucket Whalers Girls Ice Hockey vs Barnstable Red Hawks - January 13, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey squad "
-    "as they take on the co-op team from Barnstable, Cape Cod Tech &amp; Upper Cape "
-    "Tech.<br><br>The Red Hawks swept the series last year, winning 10-2 at Kennedy Rink in "
-    "Hyannis and 7-0 here on island 371 days ago.<br><br>In the history of their young program, "
-    "the Whalers are still looking for their first win over this higher division Barnstable team "
-    "&mdash; coming closest here at home in 2023 when Barnstable escaped with a 4-3 "
-    "win.<br><br>Our live coverage begins at 5pm with the puck drop set for 5:15 from the BOG "
-    "(Nantucket Ice Community Rink), coming to you live both on the NSC YouTube channel as well as "
-    "on NCTV HD Channel 1072."
-    , True),
-   ("bqJcQdvq9VI", "Nantucket Whalers Girls Ice Hockey vs Whitman-Hanson Panthers - January 20, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey team "
-    "taking on the visiting Panthers from Whitman-Hanson in their first visit to the "
-    "island!<br><br>The Whalers faced off against the Panthers for the first time at Hobomock Ice "
-    "Arena in Pembroke last season, where Whitman-Hanson skated to an 11-1 win.<br><br>Our live "
-    "coverage begins at 5pm with the puck drop set for 5:15 from the BOG (Nantucket Ice Community "
-    "Rink), coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("soQ7DxLyqXc", "Nantucket Whalers Girls Ice Hockey vs Plymouth South Panthers - January 27, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey team "
-    "taking on the visiting Panthers from Plymouth South in their second-ever visit to the "
-    "island!<br><br>The Panthers got the best of the Whalers in the first-ever series between the "
-    "two teams, most recently 6-2 on island &mdash; though this was the closest result o the "
-    "season for Nantucket.<br><br>Our live coverage begins at 5pm with the puck drop set for 5:15 "
-    "from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC YouTube "
-    "channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("4OMM0V_J6fo", "Nantucket Whalers Girls Ice Hockey vs Boston Latin Academy Dragons - January 30, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey squad "
-    "as they take on the Dragons from Boston Latin Academy.<br><br>Boston Latin swept the series "
-    "between these teams last season, though Nantucket managed their largest goal total, netting "
-    "three in their game here on island on Feb. 14.<br><br>Our live coverage begins at 1:45 with "
-    "the puck drop set for 2pm from the BOG (Nantucket Ice Community Rink), coming to you live "
-    "both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("aGOqHYxYcXw", "Nantucket Whalers Girls Ice Hockey vs Marblehead Magicians - February 6, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Girls Ice Hockey squad "
-    "as they welcome the Magicians from Marblehead in their first-ever trip to the "
-    "island!<br><br>The Magicians finished 5-13-2 last season, mostly due to their tough "
-    "neighborhood up on the North Shore. Thanks to their strength of schedule, they made the MIAA "
-    "Division 2 tournament as the #30 seed, where they quickly fell 5-0 to Duxbury, who made it to "
-    "the state semifinals.<br><br>Our live coverage begins at 1:45 with the puck drop set for 2pm "
-    "from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC YouTube "
-    "channel as well as on NCTV HD Channel 1072."
-    , True),
   ],
  },
  "Boys Hockey": {
@@ -2671,7 +2488,26 @@ SPORTS_VIDEOS = {
     , False),
   ],
   "School Yr 26-27": [
-   ("iLzBk7X_WjU", "Nantucket Whalers Boys Ice Hockey vs. North Quincy Raiders - December 12, 2026",
+   ("BFlEB3iXZfE", "Nantucket Whalers Varsity Boys Ice Hockey Spotlight",
+    "NSC host Patrick Scanlon speaks with Bryan Larivee, the new head coach of the Nantucket "
+    "Whalers Varsity Ice Hockey squad, about the opportunities and challenges facing the team as "
+    "they get their 2026-27 season underway."
+    , False),
+   ("_0JIGKhLBms", "Nantucket Whalers Boys Ice Hockey AT Foxborough Warriors - December 19, 2026",
+    "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
+    "hitting the road for the first time this season as they travel to Norfolk County to take on "
+    "the Warriors from Foxborough.<br><br>The Whalers (0-1) are looking to bounce back from their "
+    "home opener against Quincy/North Quincy, where they were shut out 5-0 despite over 30 saves "
+    "by freshman goalie Titus Southammavong in his varsity debut.<br><br>Likewise, the Warriors "
+    "(0-2) are looking for their first win this young season after falling to Assabet Valley and "
+    "Oliver Ames, who both scored six goals against Foxborough.<br><br>Both of these teams are "
+    "coming off of four-win seasons in 2025-26, though Nantucket had the upper hand in their "
+    "single contest, with the Whalers carrying the day 7-5 in Foxborough back on Jan. "
+    "24.<br><br>Our live coverage begins at 2:15 with the puck drop set for 2:30pm at Rink 1 of "
+    "Foxboro Sports Center, coming to you live both on the NSC YouTube channel as well as on NCTV "
+    "HD Channel 1072."
+    , False),
+   ("KOzcu1XNaJk", "Nantucket Whalers Boys Ice Hockey vs. North Quincy Raiders - December 12, 2026",
     "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey team "
     "taking on the Raiders from North Quincy in their second visit to the island in the modern "
     "history of the two programs.<br><br>The Whalers have fallen fall since their banner days of "
@@ -2684,89 +2520,12 @@ SPORTS_VIDEOS = {
     "brawl in front of their bench wrapping up the contest. Despite their 6-12-2 record, North "
     "Quincy limped into the MIAA Div. 3 tournament, falling 4-3 to Essex North Shore in the Round "
     "of 32.<br><br>The Whalers and the Raiders do have a track record going back years, though "
-    "typically through mainland games at the holiday tournament held at North Quincy, where the "
-    "home team won 9-3 on Dec. 26, 2024.<br><br>Our live coverage begins at 5pm with the puck drop "
-    "set for 5:15 from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC "
-    "YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("yB2ALlvworI", "Nantucket Whalers Boys Ice Hockey vs. Plymouth North Eagles - January 2, 2027",
-    "Nantucket Sports Connection kicks off 2027 with the Whalers Varsity Boys Ice Hockey squad "
-    "hosting the Eagles from Plymouth North on their second trip to the island!<br><br>In the "
-    "first series between these two teams last year, the Eagles easily won 7-4 on island, though "
-    "they had a tougher time back at Armstrong Arena, narrowly edging out the Whalers "
-    "3-2.<br><br>Despite going 5-15 in the regular season, Plymouth North limped into the Division "
-    "2 playoffs at #29 based on strength of schedule, and gave #3 Falmouth a good scare, falling "
-    "by a 5-4 margin on the road.<br><br>Our live coverage begins at 1:45 with the puck drop set "
-    "for 2pm from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC "
-    "YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("x9yPeXxKzZs", "Nantucket Whalers Boys Ice Hockey vs. St. John Paul II Lions - January 6, 2027",
-    "The Whalers Varsity Boys Ice Hockey take on the Lions from across the sound in Hyannis in "
-    "their first league matchup of the season.<br><br>Nantucket dropped 3-2 to St. John Paul II in "
-    "their last visit to the island on Jan. 28, a duplicate of the score at Nantucket Ice on Feb. "
-    "5, 2025. Overall the Whalers still hold an 8-4 advantage in head-to-head play even after "
-    "dropping four straight in two tough seasons.<br><br>Puck drops at 5:15pm with the livestream "
-    "starting at 5 from the BOG (Nantucket Ice Community Rink)."
-    , True),
-   ("wT_ORFMFucE", "Nantucket Whalers Boys Ice Hockey vs. Foxborough Warriors - January 23, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey squad as "
-    "they host the Foxborough Warriors in a non-league matchup.<br><br>Traveling to the home of "
-    "the Patriots 364 days ago was a rare bright spot in a 4-14 season for the Whalers, as they "
-    "out-skated the Warriors 7-5 at the Foxboro Sports Center.<br><br>Foxborough had the better of "
-    "Nantucket here at the BOG, where they won 8-3 back on Feb. 15, 2025.<br><br>Our live coverage "
-    "begins at 1:45 with the puck drop set for 2pm from the BOG (Nantucket Ice Community Rink), "
-    "coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("sBzupvwZfgA", "Nantucket Whalers Boys Ice Hockey vs. Bourne Canalmen - January 30, 2027",
-    "Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey squad as "
-    "they host the Bourne Canalmen.<br><br>Facing off against the Canalmen was a bright spot in a "
-    "tough season for the Whalers last year, winning 3-2 on home ice and 4-3 over at Gallo "
-    "Arena.<br><br>Prior to the last couple of seasons, these two teams seldom faced each other, "
-    "save for the Round of 16 on March 3, 2024, where the Whalers managed a hard-fought 3-2 win "
-    "&mdash; this was also the last time Nantucket hosted a tournament game.<br><br>Our live "
-    "coverage begins at 5pm with the puck drop set for 5:15 from the BOG (Nantucket Ice Community "
-    "Rink), coming to you live both on the NSC YouTube channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("0-Y6rK3sw30", "Nantucket Whalers Boys Ice Hockey vs Dennis-Yarmouth Dolphins - February 3, 2027",
-    "The Nantucket Sports Connection proudly presents the Whalers Varsity Boys Ice Hockey squad as "
-    "they host an important league matchup against the Dolphins from Dennis-Yarmouth over on the "
-    "Cape.<br><br>These teams split their series last season, with Nantucket carrying the day 4-1 "
-    "on home ice on Jan. 14, while Dennis-Yarmouth has the most recent win over at Tony Kent "
-    "Arena, winning 8-3 just 364 days ago; however, the Dolphins have lost all seven matches at "
-    "the BOG so far this decade.<br><br>Our live coverage begins at 5pm with the puck drop set for "
-    "5:15 from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC YouTube "
-    "channel as well as on NCTV HD Channel 1072."
-    , True),
-   ("h0OY7TrgxRI", "Nantucket Whalers Boys Ice Hockey vs. Martha&rsquo;s Vineyard - February 7, 2027",
-    "The Nantucket Sports Connection is happy to bring you coverage of the grudge frozen over as "
-    "those dastardly Vineyarders venture over to the better island to face the Whalers.<br><br>The "
-    "boys hockey Whalers went to the Vineyard on Jan. 9 for their first road test of 2027. "
-    "Nantucket hasn&rsquo;t fared well against the Vineyarders as of late, losing the last four "
-    "games to MV, surrendering 28 goals in those disastrous games.<br><br>In the first home "
-    "rivalry game of head coach Bryan Larivee&rsquo;s Nantucket tenure, the Whalers will look to "
-    "flip the script and get their first win against the Vineyarders since 2024.<br><br>Our live "
-    "coverage begins at 11:15am with puck drop set for 11:30 from the BOG (Nantucket Ice Community "
-    "Rink), coming to you live both on the NSC YouTube channel and on NCTV HD Channel 1072."
-    , True),
-   ("PXEN4oxwdHU", "Nantucket Whalers Boys Ice Hockey vs. Monomoy Sharks - February 10, 2027",
-    "The Nantucket Sports Connection proudly presents Nantucket Varsity Boys Hockey in their "
-    "second meeting with the Monomoy Sharks this season.<br><br>The Whalers took on the Sharks on "
-    "the Cape on Jan. 20. NHS has lost four straight to Monomoy, and look to break a streak of "
-    "losses that has seen them lose by an average of nearly four goals a game (3.75).<br><br>Our "
-    "live coverage begins at 5:00 pm with the puck drop set for 5:15 from the BOG (Nantucket Ice "
-    "Community Rink), coming to you live both on the NSC YouTube channel and on NCTV HD Channel "
-    "1072."
-    , True),
-   ("hIaGmDPc-9c", "Nantucket Whalers Boys Ice Hockey vs. Old Rochester Bulldogs - February 15, 2027",
-    "The Nantucket Sports Connection proudly presents Nantucket Varsity Boys Hockey in their "
-    "second meeting with the Old Rochester Bulldogs this season.<br><br>The Whalers opened the "
-    "season on the road at Old Rochester on Dec. 10. Now, over two months later, Nantucket is due "
-    "for another dog fight with the Bulldogs.<br><br>This is the first season Nantucket has played "
-    "Old Rochester since the 2023-24 campaign, where the Whalers swept them in back-to-back games "
-    "8-2 and 4-1 in January 2024.<br><br>Our live coverage begins at 5pm with the puck drop set "
-    "for 5:15 from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC "
-    "YouTube channel and on NCTV HD Channel 1072."
-    , True),
+    "typically via mainland games at the holiday tournament held at North Quincy, where the home "
+    "team won 9-3 on Dec. 26, 2024.<br><br>Our live coverage begins at 12:45 with the puck drop "
+    "set for 1pm from the BOG (Nantucket Ice Community Rink), coming to you live both on the NSC "
+    "YouTube channel as well as on NCTV HD Channel 1072.<br><br>[This is a fixed copy of the "
+    "original livestream, which had 856 views.]"
+    , False),
   ],
  },
  "Girls Lacrosse": {
@@ -3439,6 +3198,10 @@ SPORT_HIGHLIGHTS = {
  # Boys Hockey
  "kLrnDxsXf6k": "CobLX4At3iX",    # Dennis Yarmouth Dolphins, School Yr 22-23
  "9DAa0KY-Oi8": "CpfnR7UPCSg",    # Abington Green Wave, Mar. 6, 2023
+ "KOzcu1XNaJk": "Dg3cQS3o969",    # North Quincy Raiders, Dec. 12, 2026 -- a "Player to
+                                 # Watch" feature, not a game reel; Frank 2026-12-12
+ # Girls Basketball
+ "LtoH0yIhvtM": "DhBh-ZWIsy6",    # Falmouth Academy Mariners, Dec. 15, 2026
  # Girls Lacrosse
  "MouZYCesPl8": "DKfQp0CuXpX",    # Wahconah Warriors, Jun. 2, 2025
  "9SL_8jd7ozw": "DWr0x0JCGre",    # Monomoy Sharks, Apr. 1, 2026
@@ -3580,10 +3343,17 @@ def signup_inner():
 # archive above it uses. The crew photo used to run down the right side of this
 # page as a tall sliver; it came out on 2026-10-12 and returned here, a year at
 # a time. A year with no graphic yet shows a note rather than an empty panel.
+#
+# PAVLIN IS SPELLED WITH A V. The brush face the graphics are lettered in draws
+# a V that reads as a U, so both years' artwork looks like it says PAULIN. It
+# does not -- Frank confirmed the spelling on 2026-12-18, after the alt text was
+# "corrected" to match the artwork and had to be put back. Do not re-derive
+# these names from the pictures.
 CREW_YEARS = [
  ("School Yr 25-26", "nsc-crew-25-26.webp",
   "NSC Student Crew &mdash; Adriana, Annie, Ashley, Aspen, Colby, Pavlin, and Santiago"),
- ("School Yr 26-27", "", ""),
+ ("School Yr 26-27", "nsc-crew-26-27.webp",
+  "NSC Student Crew &mdash; Ava, Ian, Leslie, Lola, Pavlin, and Santiago"),
 ]
 def crew_inner():
     btns = "\n".join(
@@ -4078,7 +3848,100 @@ NEWS_INTERVAL_MS = 15000
 
 # The mailing-list sign-up the sentence above the reel points at. Frank's own
 # Constant Contact landing page (Frank, 2026-10-30).
-NEWS_SIGNUP_URL = "https://lp.constantcontactpages.com/su/J1R7rh8/NCTV"
+NEWS_SIGNUP_URL = "https://lp.constantcontactpages.com/sl/l4e6hud/ournctvnewsletter"
+
+# ----------------------------------------------------------------------
+# The member-equipment fundraiser, under the sign-up sentence on the home
+# page (Frank, 2026-12-14). The copy is his, word for word -- including the
+# capitalised FREE, which is his emphasis. It read "Insta 360 Luna" until he
+# changed it to "Insta360", the manufacturer's own spelling, the same day; the
+# model name went with it, so do not put "Luna" back. Raised and goal are plain
+# integers: the bar's width, the two end labels and the progressbar ARIA
+# are all derived from them, so updating the total is ONE number here.
+# The campaign deadline, and the countdown that leads the title above it.
+#
+# A static site cannot know what day it is being read on, so the number is
+# written in at build time and then corrected in the visitor's browser by
+# initFundraiserCountdown(). That is the same arrangement the footer's
+# copyright year has used since 2026-10-28: build a sane value, let the page
+# fix it on load. Without it the number would be right only until Frank next
+# rebuilt, which is not what "updates automatically" means.
+#
+# It counts in NEW YORK time, never the reader's own -- someone reading in
+# London after 7pm Eastern is already on the next calendar day, and would be
+# shown a day fewer than a reader on Nantucket at the same moment.
+FUNDRAISER_DEADLINE = datetime.date(2027, 1, 1)
+FUNDRAISER_TITLE_TAIL = "Left for NCTV&rsquo;s Equipment Fundraising Campaign!"
+
+
+def fundraiser_days_left():
+    """Whole calendar days from today in New York to the deadline."""
+    if ZoneInfo is None:
+        today = datetime.datetime.now(datetime.timezone.utc).date()
+    else:
+        today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
+    return max(0, (FUNDRAISER_DEADLINE - today).days)
+
+
+def fundraiser_title_html():
+    """The h2's contents: the count in its own span, then Frank's wording.
+
+    The span is what the browser rewrites, so the rest of the sentence is
+    never touched by the script. It carries the deadline as a data attribute
+    rather than the date being repeated in site.js -- one place to change it.
+    """
+    n = fundraiser_days_left()
+    return (f'<span class="fundraiser__count" '
+            f'data-countdown-to="{FUNDRAISER_DEADLINE.isoformat()}">'
+            f'{n} {"Day" if n == 1 else "Days"}</span> {FUNDRAISER_TITLE_TAIL}')
+FUNDRAISER_SUMMARY = (
+ "NCTV plans to update our member equipment with cutting-edge, Insta360 gimbal cameras. "
+ "They will be available for FREE to rent and will make filmmaking more accessible. Please "
+ "help NCTV cover this expense."
+)
+FUNDRAISER_IMG = "fundraiser-equipment.webp"
+FUNDRAISER_IMG_W, FUNDRAISER_IMG_H = 1120, 756
+FUNDRAISER_ALT = ("A large Canon XA11 camcorder labelled OLD beside a much smaller handheld gimbal "
+                  "camera labelled NEW, both on a table against a green screen.")
+# The credit-card link is NCTV's own Stripe Checkout page -- its title reads
+# "Nantucket Community Television, Inc." and it is in live mode, checked
+# 2026-12-14 before it went in.
+#
+# It is READ OUT OF `NAV`, not written down a second time: the Donate item in
+# the nav bar is the same address, and NAV is defined far above this line, so
+# unlike NMF_SUBMIT_URL_LITERAL there is no ordering reason to keep a copy.
+# One address, one literal -- change the nav item and this follows it. The
+# lookup is by label and raises if the item ever goes, which is the right
+# failure: a fundraiser whose Donate button has silently become a dead string
+# is worse than a build that stops.
+FUNDRAISER_DONATE_URL = next(
+    i["href"] for i in NAV if i.get("label") == "Donate" and i.get("ext"))
+# The postal address went in as "9A Bayberry Court", which disagreed with the
+# footer, the OG alt text and the classes listing. Raised with Frank on
+# 2026-12-14 and he corrected it to 9, so all four now agree -- the site had it
+# right. Do not reintroduce the A.
+FUNDRAISER_PAYEE = ["Nantucket Community Television", "9 Bayberry Court", "Nantucket, MA 02554"]
+FUNDRAISER_RAISED = 3735
+FUNDRAISER_GOAL = 3900
+FUNDRAISER_DONORS_HEAD = "Thank you to those that have contributed!"
+# Frank's order, which is not alphabetical -- left as supplied.
+FUNDRAISER_DONORS = [
+ "Mary &amp; Al Novissimo",
+ "Sara Williams",
+ "Nino Kutubidze",
+ "Brooke Mohr",
+ "John Perras",
+ "Dan Driscoll",
+ "Heather Ring",
+ "Jonathan Burkhart",
+ "MJ &amp; Tom Dickson",
+ "Joanne Johnsen",
+ "Patrick Kenny",
+ "Lisa Getter",
+ "Marsha Egan",
+ "John Eboli",
+ "Mark Lucas and Sarah Holton-Roth",
+]
 
 # The festival's FilmFreeway page. NMF_SUBMIT_URL further down the file holds
 # the same address; NEWS is built far above that line and cannot read it, so
@@ -4222,13 +4085,156 @@ AWARD_PRESS_RELEASE = (
 )
 
 NEWS = [
+ # The 12/22/26 Boys Basketball Spotlight (Frank, 2026-12-22). His copy, with
+ # the date prefix dropped because news_section() prints it, and the one
+ # straight apostrophe pair and the "--" put into the entities NEWS uses.
+ # FIRST in the literal, above the pinned holiday card, because
+ # news-dates-descending reads the LITERAL order and 12/22 is newer than
+ # 12/20; pin= still renders the closure notice on top.
+ dict(img="news-spotlight-boys-basketball.webp", date="12/22/26",
+      alt="A Nantucket Whalers basketball player in a white Whalers Basketball long-sleeve "
+          "shirt speaks into a microphone marked with the green NCTV play button, held from "
+          "the left, in the high school gym; navy championship banners and a backboard hang "
+          "behind him. Caption: Check out NSC; Spotlight on the Boys Basketball team as the "
+          "season begins",
+      body='In this Spotlight on the Nantucket Whalers Varsity Boys Basketball team (<a '
+           'href="https://www.youtube.com/watch?v=DluZiiTRZJw" target="_blank" '
+           'rel="noopener">click here</a> to watch), NSC host Patrick Scanlon speaks with '
+           'Willis Ferreira, entering year 34 coaching basketball at Nantucket High School. '
+           'The team gets ready for a season that saw a lot of offseason change. In fact, '
+           'during Ferreira&rsquo;s tenure, he hasn&rsquo;t seen this much turnover entering '
+           'a season &mdash; ever.'),
+ # Pinned first and dateless, both at Frank's request, 2026-12-20: "please do
+ # not show a date as the first text in this description ... please pin it so
+ # that it remains the first update ... from today through 1/2/27. On 1/3/27
+ # starts, please remove this update." until= is that last sentence, and it
+ # beats the pin; nodate= is the first. date= is still 12/20/26 because the
+ # list is ordered by it and news-dates-descending reads it.
+ dict(img="news-holiday-closure.webp", date="12/20/26",
+      pin=True, nodate=True, nolink=True, until="01/03/27",
+      alt="NCTV will be closed for the holidays, 12/24/26 to 1/1/27. "
+          "We will re-open on 1/4/27. We wish you a very happy holidays!",
+      body="NCTV&rsquo;s offices will be closed <strong>from Thursday, 12/24/26 "
+           "to Friday, 1/1/27.</strong> This closure will not affect our TV channels nor "
+           "our LIVE broadcast of the Boys Basketball vs. Westport game on "
+           "12/28/26 @ 2:30pm (<a href=\"https://www.youtube.com/watch?v=kAQueAJz7eE\" "
+           "target=\"_blank\" rel=\"noopener\">click here</a> to watch) nor our "
+           "LIVE broadcast of the Boys Hockey vs. Plymouth game on 1/2/27 "
+           "@ 2pm (<a href=\"https://www.youtube.com/watch?v=yB2ALlvworI\" "
+           "target=\"_blank\" rel=\"noopener\">click here</a> to watch). Our "
+           "offices will reopen on Monday, 1/4/27."),
+ dict(img="news-hockey-foxborough.webp", date="12/18/26",
+      alt="The Nantucket Sports Connection logo above the word Presents, over the empty ice of a "
+          "floodlit arena, with the Nantucket Whalers W and the Foxborough Warriors helmet either "
+          "side of a hockey puck marked VS. Caption: Off-island coverage! Boys hockey vs. the "
+          "Foxborough Warriors. Live at 2:15 on 12/19",
+      body='This LIVE hockey coverage starts at 2:15pm on Saturday 12/19. To watch, <a '
+           'href="https://youtube.com/live/_0JIGKhLBms" target="_blank" rel="noopener">click '
+           'here</a>. The Nantucket Sports Connection is proud to present this off-island '
+           'coverage of the Whalers Varsity Boys Ice Hockey team as they hit the road for the '
+           'first time this season and travel to Norfolk County to take on the Warriors from '
+           'Foxborough. On the mic will be OG NSC broadcaster Chris Morris as he visits from '
+           'his new home in Maine. You won&rsquo;t want to miss this one!'),
+
+ dict(img="news-colby-lucas-returns.webp", date="12/17/26",
+      alt="A man in a cap and over-ear headphones smiles beside a young man with curly red hair "
+          "in a navy Nantucket Whalers sweatshirt, holding a microphone marked with the green "
+          "NCTV play button, in front of a pale NCTV banner reading TV 8. Caption: NHS alumnus "
+          "Colby Lucas returns to Nantucket Sports Connection on 12/18",
+      body='The Nantucket Sports Connection is proud to once more hand the mic to Whalers alumnus '
+           'Colby Lucas to provide commentary on the 12/18 boys basketball broadcast @ 4:45pm. To '
+           'watch, <a href="https://youtube.com/live/LVuEY91AhWQ" target="_blank" '
+           'rel="noopener">click here</a>. Colby is back from his first term at the Newhouse '
+           'School of Public Communications at Syracuse University where he is pursuing a degree '
+           'in sports broadcasting. After running play-by-play as well as color commentary and '
+           'sideline interviews for nearly three years as a Nantucket High School student with '
+           'the NSC, Colby will anchor NCTV&rsquo;s coverage of the Whalers Boys Basketball team '
+           'in their home opener for the 2026-27 winter season as they welcome the Dolphins from '
+           'Dennis-Yarmouth High School. This will also be a special moment as Lucas also played '
+           'on the team under Head Coach Willis Ferreira. The Whalers made a playoff run in his '
+           'senior year, defeating Oakmont to open the tournament, before an overtime thriller in '
+           'Swampscott ended their season.'),
+
+ dict(img="news-2026-year-in-review.webp", date="12/16/26",
+      alt="The white NCTV wordmark beside the green circled play button, with the words 2026 "
+          "Year in Review beneath it, on a dark blue field scattered with faint points of light "
+          "that falls away to black. Caption: NCTV&rsquo;s 2026 Year in Review video has just "
+          "dropped!",
+      body='To see what NCTV was up to in 2026, <a '
+           'href="https://youtu.be/042ad0lHPtc" target="_blank" '
+           'rel="noopener">click here</a>. From live broadcasts of sports games with student '
+           'volunteers to a film festival that empowers women to town halls and beyond; 2026 '
+           'was a whirlwind year for us. We are so grateful to serve a community as vibrant, '
+           'talented, and generous as Nantucket. Thank you for a great 2026!'),
+
+ dict(img="news-spotlight-girls-basketball.webp", date="12/15/26",
+      alt="A player in a white Nantucket jersey with navy trim and the number 10 speaks into a "
+          "microphone marked with the green NCTV play button, held from the right by someone in "
+          "a navy and white warm-up jacket. Folded gold bleachers, a pale gym wall and blurred "
+          "teammates in white are behind her. Caption: Watch the new NSC: Spotlight on the "
+          "Girls Basketball team.",
+      body='To watch the new NSC: Spotlight on Girls Basketball, <a '
+           'href="https://www.youtube.com/watch?v=cP9ZSeOR8ns" target="_blank" '
+           'rel="noopener">click here</a>. In this video, NSC host Patrick Scanlon speaks with '
+           'Angela Paterson as she gets set to coach her sophomore season on Nantucket. The '
+           'Whalers look to clean up their game, taking care of turnovers, and gelling better '
+           'as a team. Look for fresh faces and familiar ones to lead the Whalers to success in '
+           '2026-27.'),
+
+ dict(img="news-spotlight-boys-hockey.webp", date="12/12/26",
+      alt="Four young hockey players in navy and light blue practice jerseys kneel on the ice "
+          "with their sticks, facing a coach in a cap and navy jacket who stands by the boards. "
+          "Rink glass and spectators are behind them. Caption: Watch the new NSC: Spotlight on "
+          "the Boys Hockey team.",
+      body='To watch the new NSC: Spotlight on Boys Hockey, <a '
+           'href="https://www.youtube.com/watch?v=BFlEB3iXZfE" target="_blank" '
+           'rel="noopener">click here</a>. In this video, NSC Sports Broadcaster Patrick Scanlon '
+           'speaks with Bryan Larivee, the new head coach of the Nantucket Whalers Varsity Ice '
+           'Hockey squad, about the opportunities and challenges facing the team as they get '
+           'their 2026-27 season underway.'),
+
+ dict(img="news-annual-meeting.webp", date="12/10/26",
+      alt="The words How can Nantucket Community TV serve you? beside the green NCTV play "
+          "button, above a drawn row of nine people of different ages and backgrounds waving. "
+          "Caption: Open to the public: NCTV&rsquo;s Annual Meeting on 12/15 from 6pm &ndash; "
+          "7pm @ NCTV (9 Bayberry Court).",
+      body='Every year, NCTV hosts a public meeting to hear from Nantucketers about how NCTV can '
+           'better serve them. This year&rsquo;s Annual Meeting takes place on Tuesday, 12/15/26 '
+           'from 6pm &ndash; 7pm at NCTV (9 Bayberry Court). To participate via Zoom, please '
+           'email info@ournctv.org for a link. If you come in person, there will be snacks. '
+           'Please come!'),
+
+ dict(img="news-wpi-2026.webp", date="12/8/26",
+      alt="The Worcester Polytechnic Institute seal, a red and grey circle with an open-book "
+          "crest, a laurel wreath and the date 1865, above the red words 2026 Nantucket Project "
+          "Center Student Presentations. Caption: Watch &amp; learn about ways to improve "
+          "life on Nantucket.",
+      body='Every year, Worcester Polytechnic Institute&rsquo;s Nantucket Project Center brings '
+           'college students to Nantucket to develop engineering plans that aim to improve life '
+           'on Nantucket. To watch this year&rsquo;s presentations, <a '
+           'href="https://www.youtube.com/live/-rZ1oLl7m08" target="_blank" rel="noopener">click '
+           'here</a>. The topics are: 1) A Resiliency Hub to Protect Nantucket&rsquo;s Cultural '
+           'Heritage from Flooding; 2) Exploring Summer Facility Utilization at Our House '
+           'Nantucket; 3) Regulating Sidewalk Use in Downtown; 4) Improving Inspection and '
+           'Maintenance of Stormwater Infrastructure; &amp; 5) Photovoice Study of Challenges to '
+           'Food Access. Great work Nantucket Project Center!'),
+
+ dict(img="news-nctv-tree.webp", date="12/2/26",
+      alt="A Christmas tree decorated with green, grey, blue and orange baubles and small "
+          "round ornaments stands on a cobbled street at dusk, with shingled buildings, "
+          "bare trees and a street lamp behind it. Caption: The NCTV tree is in place &amp; "
+          "fully decorated on Broad Street.",
+      body='NCTV&rsquo;s Director of Finance and Film Festivals Lisa Getter made Christmas '
+           'tree decorations for NCTV and then hung them on NCTV&rsquo;s tree. It&rsquo;s '
+           'looking nice; check it out on Broad Street! Thanks Lisa!'),
+
  dict(img="news-happy-thanksgiving.webp", date="11/26/26", hide=True,
       alt="Three orange pumpkins and a green-striped gourd lie on weathered pale wood "
           "around the hand-lettered words Happy Thanksgiving. Caption: Happy Thanksgiving "
           "from the whole NCTV team!",
       body='NCTV wants to wish you and the whole island of Nantucket a Happy Thanksgiving!'),
 
- dict(img="news-charles-chris-receiving-awards.webp", date="11/17/26", pin=True,
+ dict(img="news-charles-chris-receiving-awards.webp", date="11/17/26",
       alt="Four men stand together at the front of a function room, one in a jacket with his arm "
           "around another, while people watch from tables in the foreground. Caption: Charles "
           "Douglas &amp; Chris Morris receive 3 awards for NCTV at the Nor&rsquo;Easters Awards "
@@ -4245,7 +4251,7 @@ NEWS = [
            'competition for our promo for the Nantucket Booster Club (to watch, <a '
            'href="https://youtu.be/3-_r6scBw9M" target="_blank" rel="noopener">click here</a>).'),
 
- dict(img="news-chris-receiving-award.webp", date="11/17/26", pin=True,
+ dict(img="news-chris-receiving-award.webp", date="11/17/26",
       alt="Chris Morris stands between two other men in a hotel function "
           "room, holding a small square glass award. Caption: Chris Morris "
           "receives his Community Impact Award at the 2026 Nor&rsquo;Easters "
@@ -4271,7 +4277,7 @@ NEWS = [
            '1072. To watch, <a href="https://youtube.com/live/AAsG_9-FLS0" '
            'target="_blank" rel="noopener">click here</a>.'),
 
- dict(img="news-rika-welsh-award.webp", date="11/12/26", pin=True,
+ dict(img="news-rika-welsh-award.webp", date="11/12/26",
       doc=(AWARD_DOC_ID, AWARD_PRESS_RELEASE),
       alt="Congratulations! in white script on navy, over gold and navy "
           "waves. Chris Morris in a Whalers cap and pullover, holding a pen "
@@ -4434,6 +4440,26 @@ def news_live(today=None):
             print("  news: hiding %s (%s, hide=True)"
                   % (item["img"], item["date"]))
             continue
+        # until= is a removal DATE and it beats pin=, so a pinned card still
+        # comes off on the day Frank named rather than standing there until
+        # somebody remembers the flag. It is written out as its own field
+        # instead of being left to the age test below, because a reader of
+        # the entry can then see the day the card goes without adding
+        # NEWS_MAX_AGE_DAYS to date= in their head. The card is gone ON that
+        # date, not after it: Frank, 2026-12-20, "On 1/3/27 starts, please
+        # remove this update."
+        if item.get("until"):
+            try:
+                gone = datetime.datetime.strptime(item["until"], "%m/%d/%y").date()
+            except ValueError:
+                print("  news: KEEPING %s -- cannot read its until %r"
+                      % (item["img"], item["until"]))
+                kept.append(item)
+                continue
+            if today >= gone:
+                print("  news: dropping %s (until=%s has arrived)"
+                      % (item["img"], item["until"]))
+                continue
         if item.get("pin"):
             print("  news: pinning %s (%s, pin=True, no age test)"
                   % (item["img"], item["date"]))
@@ -4452,7 +4478,80 @@ def news_live(today=None):
                   % (item["img"], item["date"], age))
         else:
             kept.append(item)
+    # pin= also puts the card FIRST, which is what Frank means by pinning one:
+    # "please pin it so that it remains the first update that appears on the
+    # homepage" (2026-12-20). Position would otherwise be its place in NEWS,
+    # so a card added later with a newer date would displace it and the pin
+    # would quietly stop doing the thing it was set for. sort() is stable, so
+    # every unpinned card keeps the order the list gives it.
+    kept.sort(key=lambda it: 0 if it.get("pin") else 1)
     return kept
+
+
+def fundraiser_section():
+    # Past the deadline the campaign is over and the whole block goes, rather
+    # than standing there at "0 Days Left" (Frank, 2026-12-14). A build made
+    # on or after 1 January 2027 simply does not emit it; a page built before
+    # then has it taken out in the browser by initFundraiserDeadline(), which
+    # is what makes the removal automatic on a site nobody rebuilds daily.
+    if fundraiser_days_left() <= 0:
+        return ""
+    """The equipment fundraiser: photo left, title and summary right, a
+    progress bar under both, then the donor roll.
+
+    The bar is ONE number wide. `pct` is computed from RAISED and GOAL and
+    written as an inline width, the same way the sponsor hotspots carry
+    theirs -- so the fill, the `aria-valuenow` and the figure printed in
+    the sentence can never drift apart. It is clamped at 100% so a campaign
+    that overshoots its goal draws a full bar rather than running off the
+    end of its track.
+    """
+    raised, goal = FUNDRAISER_RAISED, FUNDRAISER_GOAL
+    pct = min(100.0, round(100 * raised / goal, 2)) if goal else 0.0
+    # Five colours, cycling, so no two chips side by side ever share one.
+    # (It was a grid until 2026-12-14, where the cycle length also had to be
+    # coprime with the column count or the colours locked into vertical
+    # stripes. The roll wraps as a flow of stickers now, so that constraint is
+    # gone -- five is simply the size of the palette.)
+    # The class carries only the index; the colours, the emoji and the tilt all
+    # live in CSS, so restyling the roll never means rebuilding the page.
+    names = "\n".join(
+        f'          <li class="fundraiser__donor fundraiser__donor--c{i % 5 + 1}">{n}</li>'
+        for i, n in enumerate(FUNDRAISER_DONORS))
+    return f"""      <div class="fundraiser" data-reveal>
+        <h2 class="fundraiser__title">{fundraiser_title_html()}</h2>
+        <div class="fundraiser__top">
+          <img class="fundraiser__img" src="assets/{FUNDRAISER_IMG}?v={ASSET_VER}"
+               width="{FUNDRAISER_IMG_W}" height="{FUNDRAISER_IMG_H}" loading="lazy"
+               decoding="async" alt="{FUNDRAISER_ALT}">
+          <div class="fundraiser__intro">
+            <p class="fundraiser__summary">{FUNDRAISER_SUMMARY}</p>
+            <p class="fundraiser__give">To donate with a credit card,
+              <a href="{FUNDRAISER_DONATE_URL}" target="_blank" rel="noopener">click
+              here</a>. To donate via check or a Donor Advised Fund, please address
+              the donation to:</p>
+            <p class="fundraiser__address">{("<br>" + chr(10) + "              ").join(FUNDRAISER_PAYEE)}</p>
+          </div>
+        </div>
+        <div class="fundraiser__progress">
+          <span class="fundraiser__end">$0</span>
+          <div class="fundraiser__track" role="progressbar" aria-valuemin="0"
+               aria-valuemax="{goal}" aria-valuenow="{raised}"
+               aria-label="Fundraising progress"
+               aria-valuetext="${raised:,} raised of a ${goal:,} goal">
+            <div class="fundraiser__fill" style="width:{pct}%"></div>
+          </div>
+          <span class="fundraiser__end">${goal:,}</span>
+        </div>
+        <p class="fundraiser__raised">${raised:,} raised of a ${goal:,} goal</p>
+        <div class="fundraiser__donors">
+          <h3 class="fundraiser__donors-head">{FUNDRAISER_DONORS_HEAD}</h3>
+          <ul class="fundraiser__donor-list">
+{names}
+          </ul>
+        </div>
+      </div>
+"""
 
 
 def news_section():
@@ -4470,7 +4569,7 @@ def news_section():
         '\n        <div class="press-doc" id="%s">%s</div>' % d
         for d in (item.get("doc") for item in items) if d)
     store = '\n      <div class="news-docs" hidden>%s\n      </div>' % docs if docs else ""
-    slides, copies, dots = [], [], []
+    slides, copies = [], []
     for i, item in enumerate(items):
         first = (i == 0)
         # The first card is on screen the moment the page paints, so it is the
@@ -4480,7 +4579,6 @@ def news_section():
         # off, every other card stays invisible and this one reads as a plain
         # picture and paragraph rather than the section collapsing to nothing.
         cur = " is-current" if first else ""
-        at = ' aria-current="true"' if first else ""
         label = str(i + 1) + " of " + str(n)
         # The card itself goes where its copy's first "click here" goes.
         # Reading it back out of the copy is deliberate: change the link in
@@ -4492,7 +4590,14 @@ def news_section():
         # second "click here" opens the press release over the page, and the
         # picture should go to the video, which is the first link in its
         # copy.
-        href = re.search(r'href="([^"]+)"', item["body"])
+        # nolink=True keeps the picture a plain picture even though the copy
+        # has links in it. Frank, 2026-12-20: "please make sure this polaroid
+        # update photo does not link to anything." Without it the card would
+        # take the FIRST href in its paragraph, which on the holiday card is
+        # one of two game broadcasts -- so the picture would send a reader to
+        # a basketball stream from a notice about the office being shut.
+        href = (None if item.get("nolink")
+                else re.search(r'href="([^"]+)"', item["body"]))
         img = ('<img class="newsreel__img"\n'
                '                   src="assets/' + item["img"] + '?v=' + ASSET_VER + '"\n'
                '                   width="1080" height="1300"' + load + '\n'
@@ -4502,23 +4607,50 @@ def news_section():
                    '                 target="_blank" rel="noopener">\n'
                    '                ' + img + '\n'
                    '              </a>')
+        # A card carrying until= states it in the markup as well, in ISO, so
+        # initNewsExpiry() can take it off a page that was BUILT EARLIER. The
+        # build-time drop above is not enough on its own: Frank's offices are
+        # shut from 12/24 to 1/4, so nobody will rebuild on the day this card
+        # is due to go. Same two-sided arrangement as the fundraiser block.
+        gone = ""
+        if item.get("until"):
+            try:
+                gone = ' data-news-until="%s"' % (
+                    datetime.datetime.strptime(item["until"], "%m/%d/%y")
+                    .date().isoformat())
+            except ValueError:
+                gone = ""
+        # A card may print NO date. Frank, 2026-12-20: "please do not show a
+        # date as the first text in this description ... keep the posting date
+        # hidden." date= still carries the day, because it is what orders the
+        # list and what news-dates-descending reads -- nodate= governs the
+        # paragraph only, never the ordering.
+        lead = ("" if item.get("nodate") else
+                '<span class="newsreel__date">' + item["date"] + '</span> &mdash; ')
         slides.append(
-            '            <li class="newsreel__slide' + cur + '" role="group"\n'
+            '            <li class="newsreel__slide' + cur + '" role="group"' + gone + '\n'
             '                aria-roledescription="slide" aria-label="' + label + '">\n'
             '              ' + img + '\n'
             '            </li>')
         copies.append(
-            '          <li class="newsreel__copy' + cur + '">\n'
-            '            <p><span class="newsreel__date">' + item["date"] + '</span>'
-            ' &mdash; ' + item["body"] + '</p>\n'
+            '          <li class="newsreel__copy' + cur + '"' + gone + '>\n'
+            '            <p>' + lead + item["body"] + '</p>\n'
             '          </li>')
-        dots.append(
-            '            <button type="button" class="newsreel__dot' + cur + '"\n'
-            '                    data-newsreel-to="' + str(i) + '"' + at + '\n'
-            '                    aria-label="Show item ' + label + '"></button>')
     chev = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" '
             'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
             'stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>')
+    # Both icons ship in the button and CSS shows one, keyed on aria-pressed,
+    # so the state lives in the attribute a screen reader already reads and
+    # site.js never builds markup. Filled, not stroked like the chevron: two
+    # 2.2px-stroked bars read as four hairlines at 22px.
+    pause_icon = ('<svg class="newsreel__ico newsreel__ico--pause" '
+                  'viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'
+                  '<rect x="6" y="5" width="4" height="14" rx="1.3"/>'
+                  '<rect x="14" y="5" width="4" height="14" rx="1.3"/></svg>')
+    play_icon = ('<svg class="newsreel__ico newsreel__ico--play" '
+                 'viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'
+                 '<path d="M8 5.2a1 1 0 011.5-.87l9 6.8a1 1 0 010 1.74l-9 6.8A1 1 0 '
+                 '018 18.8z"/></svg>')
 
     # The two small cards either side are ONE <img> each, whose src site.js
     # swaps as the big card changes -- not six more copies of the markup. The
@@ -4549,7 +4681,7 @@ def news_section():
   <section class="section home-news home-news--bare">
     <div class="wrap">
 {signup}
-    </div>
+{fundraiser_section()}    </div>
   </section>
 """
 
@@ -4565,9 +4697,9 @@ def news_section():
         controls = f"""        <div class="newsreel__controls">
           <button type="button" class="newsreel__arrow newsreel__arrow--prev"
                   data-newsreel-prev aria-label="Previous item">{chev}</button>
-          <div class="newsreel__dots">
-{nl.join(dots)}
-          </div>
+          <button type="button" class="newsreel__arrow newsreel__arrow--play"
+                  data-newsreel-toggle aria-pressed="false"
+                  aria-label="Pause the slideshow">{pause_icon}{play_icon}</button>
           <button type="button" class="newsreel__arrow newsreel__arrow--next"
                   data-newsreel-next aria-label="Next item">{chev}</button>
         </div>
@@ -4577,7 +4709,7 @@ def news_section():
   <section class="section home-news">
     <div class="wrap">
 {signup}
-      <div class="section__head section__head--tight" data-reveal>
+{fundraiser_section()}      <div class="section__head section__head--tight" data-reveal>
         <span class="eyebrow"><span class="dot"></span>Latest NCTV News</span>
       </div>
       <div class="newsreel" data-newsreel data-newsreel-ms="{NEWS_INTERVAL_MS}" data-reveal
@@ -4587,10 +4719,10 @@ def news_section():
 {nl.join(slides)}
           </ul>
 {peek_next}        </div>
-        <ul class="newsreel__copies">
+{controls}        <ul class="newsreel__copies">
 {nl.join(copies)}
         </ul>
-{controls}      </div>{store}
+      </div>{store}
     </div>
   </section>
 """
@@ -4626,12 +4758,14 @@ home_body = f"""<main>
         government to citizens, and students to hands-on learning.</p>
       <div class="hero__watch">
         <span class="hero__watch-label">Click to Watch:</span>
-        <a class="hero-chip" href="videos-civic.html" aria-label="Nantucket Civic TV">
-          <img src="assets/Nantucket_Civic_Television_Logo_4.webp?v={ASSET_VER}" alt="Nantucket Civic Television"></a>
-        <a class="hero-chip" href="videos-nantucket-life.html" aria-label="Nantucket Life">
-          <img src="assets/nantucket-life.webp" alt="Nantucket Life"></a>
-        <a class="hero-chip" href="videos-sports-connection.html" aria-label="Nantucket Sports Connection">
-          <img src="assets/sports-connection.webp" alt="Nantucket Sports Connection"></a>
+        <div class="hero__chips">
+          <a class="hero-chip" href="videos-civic.html" aria-label="Nantucket Civic TV">
+            <img src="assets/Nantucket_Civic_Television_Logo_4.webp?v={ASSET_VER}" alt="Nantucket Civic Television"></a>
+          <a class="hero-chip" href="videos-nantucket-life.html" aria-label="Nantucket Life">
+            <img src="assets/nantucket-life.webp" alt="Nantucket Life"></a>
+          <a class="hero-chip" href="videos-sports-connection.html" aria-label="Nantucket Sports Connection">
+            <img src="assets/sports-connection.webp" alt="Nantucket Sports Connection"></a>
+        </div>
       </div>
     </div>
   </section>
@@ -4977,13 +5111,8 @@ CIVIC_BOARDS = {
    ("VavHyX94ktY", "Jun. 15th, 2020 Nantucket Airport Commission", 6),
    ("PDL0ixtmzEY", "Jul. 14th, 2020 Airport Commission Meeting", 7),
    ("y1JoLlwSlBU", "Jul. 14th, 2020 Nantucket Airport Commission", 7),
-   ("SZ9xjiIF7-Y",
-    "Aug. 4th, 2020 Nantucket Memorial Airport Commission, Energy and Environment "
-    "Subcommittee", 8),
    ("xynq-_xU-2Y", "Sep. 8th, 2020 Nantucket Airport Commission", 9),
    ("Ry_MlFWEcyM", "Oct. 13th, 2020 Nantucket Airport Commission", 10),
-   ("zI_Qun2W4dM",
-    "Oct. 29th, 2020 Airport Commission - Energy &amp; Environment Sub-Committee Meeting", 10),
    ("5EU8lAHLIqc", "Nov. 10th, 2020 Nantucket Airport Commission", 11),
    ("o4BVu6ffhiw", "Dec. 8th, 2020 Nantucket Airport Commission", 12),
   ],
@@ -4992,7 +5121,6 @@ CIVIC_BOARDS = {
    ("xa-WR39zCDk", "Feb. 9th, 2021 Nantucket Airport Commission", 2),
    ("cQugl_GYMBE", "Feb. 16th, 2021 Nantucket Airport Commission", 2),
    ("65dly06OpQQ", "Mar. 9th, 2021 Nantucket Airport Commission", 3),
-   ("QV-ixdQgZlE", "Jun. 14th, 2021 Nantucket Airport Commission- Environmental Subcommittee", 6),
    ("ZezKcuWGcdI", "Jul. 13th, 2021 Airport Commission Meeting", 7),
    ("WTFM_cxr04A", "Aug. 10th, 2021 Airport Commission", 8),
    ("ABAMK_Y4Kp0", "Aug. 11th, 2021 Nantucket Airport Commission", 8),
@@ -5082,12 +5210,9 @@ CIVIC_BOARDS = {
    ("GLu6tgD7Uvo", "Apr. 14th, 2026 Airport Commission", 4),
    ("BzUK_foRAe4", "May 12th, 2026 Nantucket Airport Commission", 5),
    ("OE92W06P88g", "Jun. 9th, 2026 Nantucket Airport Commission", 6),
-   ("o-5hRIFqtYA", "Jul. 10th, 2026 Nantucket Airport Aviation Fuel Subcommittee", 7),
    ("jjit3yjqolQ", "Jul. 14th, 2026 Nantucket Airport Commission", 7),
    ("5bf1sluyQeE", "Aug. 18th, 2026 Nantucket Airport Commission", 8),
-   ("Jii4LYbNkbQ", "Sep. 1st, 2026 Airport Fuel Subcommittee", 9),
    ("GKSxXmhuBC0", "Sep. 8th, 2026 Nantucket Airport Commission", 9),
-   ("jrNhcn_YyRI", "Oct. 9th, 2026 Airport Fuel Subcommittee", 10),
    ("UZwCMPfgenU", "Oct. 13th, 2026 Nantucket Airport Commission", 10),
    ("EUh0Ergt0e8", "Nov. 12th, 2026 Nantucket Airport Commission", 11),
    ("mlcHlcQwMEM", "Dec. 8th, 2026 Nantucket Airport Commission", 12),
@@ -5338,6 +5463,7 @@ CIVIC_BOARDS = {
    ("PHNa9pkgGfg", "Sep. 17th, 2026 Nantucket Board of Health", 9),
    ("H2eZEov95CM", "Oct. 15th, 2026 Nantucket Board of Health", 10),
    ("VbVDQ1ScJkc", "Nov. 19th, 2026 Nantucket Board of Health", 11),
+   ("WG5uRZHmAwo", "Dec. 22nd, 2026 Nantucket Board of Health (Special Meeting)", 12),
   ],
  },
  "Conservation Commission": {
@@ -5715,6 +5841,7 @@ CIVIC_BOARDS = {
    ("90lq9haY6CU", "Nov. 5th, 2026 Nantucket Conservation Commission", 11),
    ("LKwMi8nBWYk", "Nov. 19th, 2026 Nantucket Conservation Commission", 11),
    ("4bmFvRcLFJk", "Dec. 3rd, 2026 Nantucket Conservation Commission", 12),
+   ("hFHPHq8rQ8g", "Dec. 17th, 2026 Nantucket Conservation Commission", 12),
   ],
  },
  "Historic District Commission": {
@@ -5766,7 +5893,7 @@ CIVIC_BOARDS = {
    ("BansXP6TX8U", "Apr. 14th, 2015 Nantucket Historic District Commission", 4),
    ("vFlvhJiZnAE", "Apr. 28th, 2015 Nantucket Historic District Commission", 4),
    ("D8TQNsqsQu8", "Aug. 4th, 2015 Nantucket Historic District Commission", 8),
-   ("tJq24AScye0", "Aug. 11th, 2015 Nantucket Historic District Commission", 8),
+   ("Rs-zyUtuxhw", "Aug. 11th, 2015 Nantucket Historic District Commission", 8),
    ("Hr35S233eyo", "Aug. 13th, 2015 Nantucket Historic District Commission", 8),
    ("UcDP0y0Vgos", "Aug. 18th, 2015 Nantucket Historic District Commission", 8),
    ("DQPan9m20Ck", "Aug. 20th, 2015 Nantucket Historic District Commission", 8),
@@ -5893,20 +6020,13 @@ CIVIC_BOARDS = {
    ("FNun5_w9wzc", "Apr. 25th, 2018 Nantucket Historic District Commission Work Group", 4),
    ("Td_7_pDZleI", "Apr. 26th, 2018 Nantucket Historic District Commission", 4),
    ("drGoiGQOVgc", "May 1st, 2018 Nantucket Historic District Commission", 5),
-   ("mVzNiB5RsWc",
-    "May 2nd, 2018 Nantucket Historic District Commission Organizational Focus Committee", 5),
    ("IepgcTxgMsk", "May 2nd, 2018 Nantucket Historic District Commission (Organizational)", 5),
    ("Sh1lkk3MlZU", "May 8th, 2018 Nantucket Historic District Commission", 5),
-   ("SeQ_R-1pKRw", "May 9th, 2018 Nantucket Historic District Commission Organizational", 5),
    ("JmxZ1TYd1c4", "May 9th, 2018 Nantucket Historic District Commission (Organizational)", 5),
    ("dQpDLsxQozA", "May 15th, 2018 Nantucket Historic District Commission", 5),
-   ("aG9T1FNY5DU",
-    "May 16th, 2018 Nantucket Historic District Commission Organizational Focus Committee", 5),
    ("UmsOrDl6uXg", "May 16th, 2018 Nantucket Historic District Commission (Organizational)", 5),
    ("6aQeP0iYzQc", "May 22nd, 2018 Nantucket Historic District Commission", 5),
-   ("AhxX7hM4LP8", "May 23rd, 2018 Nantucket Historic District Commission Organizational", 5),
    ("tuDyJGgHPOk", "May 23rd, 2018 Nantucket Historic District Commission (Organizational)", 5),
-   ("oHPveO8hGmQ", "May 29th, 2018 Nantucket Historic District Commission", 5),
    ("KDJNBKyq2Qw", "May 29th, 2018 Nantucket Historic District Commission", 5),
    ("CEV8IZFER2E", "May 31st, 2018 Nantucket Historic District Commission", 5),
    ("qHMucnq9eSE", "Jun. 5th, 2018 Nantucket Historic District Commission", 6),
@@ -6269,12 +6389,10 @@ CIVIC_BOARDS = {
    ("aHk28VpKtLc", "Apr. 25th, 2023 Nantucket Historic District Commission", 4),
    ("KWp8XRlT_lM", "Apr. 27th, 2023 Historic District Commission", 4),
    ("jTrDAJGUfQw", "May 2nd, 2023 Nantucket Historic District Commission", 5),
-   ("C4xzJANz7_4", "May 9th, 2023 HDC Sign Advisory Council", 5),
    ("meFus1C4h4o", "May 9th, 2023 Nantucket Historic District Commission", 5),
    ("oe24Dq2W0_U", "May 11th, 2023 Historic District Commission", 5),
    ("3AlaRASRYU0", "May 16th, 2023 Nantucket Historic District Commission", 5),
    ("pHhz1EPydX8", "May 23rd, 2023 Nantucket Historic District Commission", 5),
-   ("m2AEBIB9bm4", "May 23rd, 2023 Sign Advisory Council (HDC)", 5),
    ("wIcQrgw3xII", "May 25th, 2023 Historic District Commission", 5),
    ("sHdHhbqd-xs", "May 30th, 2023 Nantucket Historic District Commission", 5),
    ("YokQYFlR-Vc", "Jun. 6th, 2023 Nantucket Historic District Commission", 6),
@@ -6331,7 +6449,6 @@ CIVIC_BOARDS = {
    ("6JPbPHxRH-8", "Jul. 9th, 2024 Nantucket Historic District Commission", 7),
    ("lk5fN2qoIMg", "Jul. 12th, 2024 Nantucket Historic District Commission", 7),
    ("IKyu7aGIdE8", "Jul. 16th, 2024 Nantucket Historic District Commission", 7),
-   ("qT-RdvV0Qx4", "Jul. 23rd, 2024 Historic District Commission Sign Advisory Council", 7),
    ("UdakWnAkpg4", "Jul. 23rd, 2024 Nantucket Historic District Commission", 7),
    ("eCbnE0uhrvw", "Jul. 30th, 2024 Nantucket Historic District Commission", 7),
    ("iBm3_lCud7M", "Aug. 6th, 2024 Nantucket Historic District Commission", 8),
@@ -6449,6 +6566,7 @@ CIVIC_BOARDS = {
    ("npcGOPN29m0", "Nov. 17th, 2026 Nantucket Historic District Commission", 11),
    ("D3O_1tZLH5k", "Dec. 1st, 2026 Nantucket Historic District Commission", 12),
    ("0mbkyLmetBk", "Dec. 8th, 2026 Nantucket Historic District Commission", 12),
+   ("GHAYPksUyH4", "Dec. 15th, 2026 Nantucket Historic District Commission", 12),
   ],
  },
  "Finance Committee": {
@@ -6774,6 +6892,7 @@ CIVIC_BOARDS = {
    ("_xJpLawtXI4", "Jul. 13th, 2026 Finance Committee", 7),
    ("FBXq89pdKDE", "Aug. 18th, 2026 Finance Committee", 8),
    ("vOryhJ6nd38", "Sep. 29th, 2026 Finance Committee", 9),
+   ("Yv5WyLdl0N8", "Dec. 10th, 2026 Finance Committee", 12),
   ],
  },
  "Nantucket Planning &amp; Economic Development Commission": {
@@ -7057,7 +7176,7 @@ CIVIC_BOARDS = {
    ("ljL29NwhTZg", "Sep. 14th, 2017 Nantucket Planning Board", 9),
    ("CWDkY6DHIq8", "Oct. 12th, 2017 Nantucket Planning Board", 10),
    ("H2VsmJSfnfc", "Oct. 19th, 2017 Nantucket Planning Board", 10),
-   ("dJtWtKhqBH4", "Nov. 13th, 2017 Nantucket Planning Board", 11),
+   ("SfCIL3s2dIY", "Nov. 13th, 2017 Nantucket Planning Board", 11),
    ("C7NnoEMoe_Y", "Nov. 27th, 2017 Nantucket Planning Board", 11),
    ("y2dWQ2QpBqY", "Dec. 11th, 2017 Nantucket Planning Board", 12),
   ],
@@ -7243,6 +7362,9 @@ CIVIC_BOARDS = {
    ("yOk7KrY-3nw", "Sep. 30th, 2026 Zoning Board of Appeals and Planning Board Joint Meeting", 9),
    ("UWKCbpltIDk", "Oct. 19th, 2026 Nantucket Planning Board", 10),
    ("EDVCixMtteg", "Nov. 16th, 2026 Nantucket Planning Board", 11),
+   ("hOCx4h4BVxU", "Dec. 14th, 2026 Nantucket Planning Board", 12),
+   ("iT3I23ZQ9gQ",
+    "Dec. 17th, 2026 Nantucket Planning Board (Special Meeting)", 12),
   ],
  },
  "Select Board": {
@@ -7631,17 +7753,10 @@ CIVIC_BOARDS = {
    ("OJbyzijROyE", "May 22nd, 2024 Nantucket Select Board (Regular Meeting)", 5),
    ("G5W2plPD01E",
     "May 22nd, 2024 Select Board (Swearing-In &amp; Election of officers after 5/21 election)", 5),
-   ("uQgwPVDuKPc", "Jun. 3rd, 2024 Select Board Short-Term Rental Subcommittee", 6),
-   ("4m6fWNc5kEE", "Jun. 4th, 2024 Select Board Short Term Rental Subcommittee", 6),
    ("lrAbJF3pdVw", "Jun. 4th, 2024 Select Board Governance Meeting", 6),
    ("yad-65-cO4w", "Jun. 5th, 2024 Nantucket Select Board &amp; County Commissioners", 6),
-   ("33ufRLK4GOQ", "Jun. 6th, 2024 Select Board Short-Term Rental Subcommittee", 6),
    ("Yyzb5vtN64Y", "Jun. 10th, 2024 Nantucket Select Board (Licensing &amp; Petitions)", 6),
-   ("YypS5u3vUJM", "Jun. 11th, 2024 Select Board Short Term Rental Subcommittee", 6),
    ("omPL9i-b7xw", "Jun. 12th, 2024 Nantucket Select Board", 6),
-   ("MifABj9Ozhk", "Jun. 13th, 2024 Select Board Short Term Rental Subcommittee", 6),
-   ("yCXcll8FLi8", "Jun. 18th, 2024 Select Board Short -Term Rental Subcommittee", 6),
-   ("sPLej1GFSLw", "Jun. 20th, 2024 Select Board Short Term Rental Subcommittee", 6),
    ("s1gFzH758zA", "Jun. 25th, 2024 Nantucket Select Board/Board of Health PFAS Summit", 6),
    ("347t6n24zPw", "Jun. 26th, 2024 Nantucket Select Board &amp; County Commissioners", 6),
    ("0ATTgADeVDE", "Jul. 8th, 2024 Nantucket Select Board (Licensing &amp; Petitions)", 7),
@@ -7806,6 +7921,9 @@ CIVIC_BOARDS = {
    ("g1yhWgCqeeU", "Nov. 18th, 2026 Nantucket Select Board", 11),
    ("bRQzJmaWEOo", "Dec. 2nd, 2026 Nantucket Select Board", 12),
    ("MM5bXver-p0", "Dec. 7th, 2026 Joint NP&amp;EDC &amp; Nantucket Select Board", 12),
+   ("eqWGPcMC_vg", "Dec. 9th, 2026 Nantucket Select Board", 12),
+   ("wCiOCugdu4A", "Dec. 14th, 2026 Nantucket Select Board (Licensing &amp; Petitions)", 12),
+   ("T_F_APxJA2g", "Dec. 16th, 2026 Nantucket Select Board", 12),
   ],
  },
  "Zoning Board of Appeals": {
@@ -8033,6 +8151,7 @@ CIVIC_BOARDS = {
    ("yOk7KrY-3nw", "Sep. 30th, 2026 Zoning Board of Appeals and Planning Board Joint Meeting", 9),
    ("6p7jYuqnryc", "Oct. 15th, 2026 Nantucket Zoning Board of Appeals", 10),
    ("jlSpuMfxC2A", "Nov. 19th, 2026 Nantucket Zoning Board of Appeals", 11),
+   ("9IJPb8_kuZE", "Dec. 10th, 2026 Nantucket Zoning Board of Appeals", 12),
   ],
  },
 }
@@ -15122,14 +15241,6 @@ CIVIC_AGENDAS = {
   "the chair so declares &ndash; LIUNA</li><li>Clause 2: To Conduct Strategy Session in "
   "Preparation for Contract Negotiations with Non-Union Personnel &ndash; Airport "
   "Manager.</li></ol></li></ol>",
- "o-5hRIFqtYA":
-  "<p>Friday, July 10, 2026 at 9:00 A.M.</p><ol><li>Call to Order</li><li>Review and "
-  "Approve:<ol><li>Agenda</li><li>06/04/26 Draft Minutes</li></ol></li><li>071026-01 &ndash; "
-  "Discussions Regarding Aviation Fuel:<ol><li>Fuel Supply and Sales Update</li><li>Converting "
-  "Non-Fuel Purchasers Update</li><li>Customer Database Development</li><li>Fuel Farm Engineering "
-  "Task Order</li><li>MEPA Hardship Waiver</li><li>MEPA Public-Private "
-  "Requirements</li><li>Applicability of Chapter 30B(29) Procurement Exemptions</li><li>Fuel "
-  "Supply RFP Specifications Update</li></ol></li><li>Public Comment</li><li>Adjourn</li></ol>",
  "jjit3yjqolQ":
   "<p>Tuesday, July 14, 2026 at 5:00 P.M.</p><ol><li>Announcements:<ol><li>Vice Chair Reviews "
   "Virtual Meeting Statement</li><li>This Meeting is Being Both Audio &amp; Video "
@@ -15181,13 +15292,6 @@ CIVIC_AGENDAS = {
   "have a detrimental effect on the bargaining or litigating position of the public body and the "
   "chair so declares &ndash; LIUNA</li><li>Clause 2: To Conduct Strategy Session in Preparation "
   "for Contract Negotiations with Non-Union Personnel for Airport Manager.</li></ol></li></ol>",
- "Jii4LYbNkbQ":
-  "<p>Tuesday, September 01, 2026 at 8:30 A.M.</p><ol><li>Call to Order</li><li>Review and "
-  "Approve:<ol><li>Agenda</li><li>07/10/26 Draft Minutes</li></ol></li><li>071026-01 &ndash; "
-  "Discussions Regarding Aviation Fuel:<ol><li>Fuel Supply and Sales Update</li><li>Robert B. Our "
-  "options</li><li>Customer Database Development</li><li>X1 Issues</li><li>Fuel Farm Engineering "
-  "Task Order</li><li>MEPA Hardship Waiver</li><li>Fuel Supply RFP Specs "
-  "Update</li></ol></li><li>Public Comment</li><li>Adjourn</li></ol>",
  "GKSxXmhuBC0":
   "<p>Tuesday, September 8, 2026 at 5:00 P.M.</p><ol><li>Announcements:<ol><li>Chair Reviews "
   "Virtual Meeting Statement</li><li>This Meeting is Being Both Audio &amp; Video "
@@ -25779,13 +25883,6 @@ CIVIC_AGENDAS = {
   "submission deadlines. Discussion on presentation of applications limited to prior approval or "
   "existing; prior submitted and currently proposed. 3D Renderings. Walkthroughs. "
   "Consents.</li></ol></li></ol>",
- "jrNhcn_YyRI":
-  "<p>Friday, October 09, 2026 at 8:30 A.M.</p><ol><li>Call to Order</li><li>Review and "
-  "Approve:<ol><li>Agenda</li><li>07/10/26 and 09/01/26 Draft Minutes</li></ol></li><li>100926-01 "
-  "&ndash; Discussions Regarding Aviation Fuel:<ol><li>Fuel Supply EOI (Expression of Interest) "
-  "Specs Update</li><li>Fuel Supply and Sales Update</li><li>Fuel Farm Engineering Task "
-  "Order</li><li>MEPA Hardship Waiver</li><li>Seasonal Staffing</li></ol></li><li>Public "
-  "Comment</li><li>Adjourn</li></ol>",
  "dNyUHzwdMDU":
   "<p>Thursday, October 29, 2026 at 5:00 P.M.</p><ol><li>Call To Order</li><li>Acceptance of the "
   "Agenda</li><li>Announcements<ol><li>The Nantucket Conservation Commission Meeting is being "
@@ -26864,6 +26961,152 @@ CIVIC_AGENDAS = {
   "presentation of applications limited to prior approval or existing; prior submitted and "
   "currently proposed.</li><li>3D "
   "Renderings</li><li>Walkthroughs</li><li>Consents</li></ol></li></ol></li></ol>",
+ "GHAYPksUyH4":
+  "<p>Tuesday, December 15, 2026 at 4:00 P.M.</p><ol><li>COMMISSIONER "
+  "COMMENTS</li><li>CONSENTS<ol><li>Splendid, LLC 15791 7 Howard St Roof change 42.3.3/53 T&amp;T "
+  "Roofing CP</li><li>Christopher Fall 15792 6 Deacons Way Window/door replacement 40/85 EMDA "
+  "CP</li><li>NRTA 15813 10 Washington St New windows/roof 42.3.1/142 Gary Roberts "
+  "CP</li><li>Leslie Lloyd 15852 12 Berkley St Roof change 76.1.3/33 T &amp; T Roofing "
+  "CP</li><li>Mentobea, LLC 15800 15 Longwood Dr Pool/hardscape 71/42 Atlantic Landscaping "
+  "VO</li><li>108 Clif Family Tr 108 Cliff Rd Garage revisions 41/89 BPC VO</li><li>Tucker "
+  "McGrath 15814 4 Weatherly Place Add egress window 67/951.1 Self VO</li><li>NIR 15794 1 Madison "
+  "Ct Window replacement 55/621 Paul Beaulieu VO</li><li>Eric Baumeister 15815 4 Plainfield Rd "
+  "Roof walk/relocate skylights 74.3.1/1 Topham Design CT</li><li>Linda Saligman Tr 117 Eel Point "
+  "Rd Rev.12514;add prch/omit chim 32/1 BPC VO</li></ol></li><li>CONSENT WITH "
+  "CONDITIONS<ol><li>Martin Lanigan 15828 41 Pleasant St Fence 55.4.1/153 Self CP<ol><li>Type-II "
+  "picket fence not to have posts in the middle, like existing, and follow "
+  "BWNIM.</li></ol></li><li>Robert Merrill Tr 15837 70 Hooper Farm Rd Rev.59421; "
+  "door/win/HVAC/ODS 67/908 Tim Klink VO<ol><li>HVAC needs to be screened with "
+  "vegetation.</li></ol></li><li>Robert Merrill Tr 15838 70 Hooper Farm Rd Rev. 62578; Conv to "
+  "2nd dwelling 67/908 Tim Klink VO<ol><li>Pool equipment needs to be screened with "
+  "vegetation.</li></ol></li><li>Robert Merrill Tr 15836 70 Hooper Farm Rd Pool/hardscape 67/908 "
+  "Tim Klink VO<ol><li>Pool must not be seen at time of inspection and in perpetuity. No grade "
+  "change from existing or as noted on the application.</li></ol></li><li>John Bonistalli 15799 "
+  "128 Somerset Rd Pool/hardscape 66/534 Atlantic Landscaping VO<ol><li>Pool must not be seen at "
+  "time of inspection and in perpetuity. No grade change from existing or as noted on the "
+  "application.</li></ol></li><li>Roman, Neil 15797 6 Berkeley Av Rev. 15038; garage 54/150 S. "
+  "Metz AM<ol><li>Garage must not be seen at time of inspection and in "
+  "perpetuity.</li></ol></li><li>James Calhoun 15821 16 Blackfish Ln Enlarge pool; add spa 73/116 "
+  "Atlantic Landscaping AM<ol><li>Pool must not be seen at time of inspection and in perpetuity. "
+  "No grade change from existing or as noted on the application.</li></ol></li><li>7 White, LLC "
+  "15822 7 White St Ground solar array 80/8 ACK Smart CT<ol><li>Plant screening between ground "
+  "solar array and the neighbor.</li></ol></li></ol></li><li>SIGNS<ol><li>Nourish Nantucket 14777 "
+  "19 Boynton Ln Master Sign Plan 67/14.6 Brooke Mohr</li><li>Zero India Street, LLC 15832 1 "
+  "Cambridge St Sign A 42.3.1/3 Emeritus, LTD</li><li>Zero India Street, LLC 15833 1 Cambridge St "
+  "Sign B 42.3.1/3 Emeritus, LTD</li><li>Zero India Street, LLC 15831 1 Cambridge St Master Sign "
+  "Plan 42.3.1/3 Emeritus, LTD</li></ol></li><li>CORRECTION OF AN ADMINSTRATIVE ERROR WITH SCOPE "
+  "OF WORK AND REAFFIRMATION OF PREVIOUS VOTE: COA# 15524- 95 HUMMOCK POND RD - LISTED UNDER OLD "
+  "BUSINESS 12/08/2026 FROM &ldquo;REV. 15122; GARAGE DEMO/MOVE OFF&rdquo; TO &ldquo;NEW "
+  "GARAGE&rdquo;.<ol><li>Ward Gail, ETAL 15524 95 Hummock Pond Rd New garage 56/309 JB "
+  "Studio</li><li>Ward Gail, ETAL 15524 95 Hummock Pond Rd Rev. 15122; garage demo/move off "
+  "56/309 JB Studio Motion to hold for revisions made by Welch. Carries "
+  "unanimously.<ol><li>Commissioners: MacLeod (Acting Chair), Camp, Welch, Paul and Patten; "
+  "Alternates: none</li></ol></li></ol></li><li>COMMISSIONER Q &amp; A WITH PRESERVATION "
+  "PLANNER</li><li>COMMISSIONER DISCUSSION- VOTES MAY BE TAKEN<ol><li>Rolling over New Business "
+  "applications onto Old Business agendas and vice versa.<ol><li>Update to Chapter 124: Signs; "
+  "Satellite Dishes; Rooflines</li></ol></li></ol></li><li>NEW BUSINESS 12/01/2026<ol><li>Rennee "
+  "Ceely 15641 3 Kendrick St Rooftop solar 71.3.2/97 Karen Alence AC</li><li>Sarah Alger PC 15780 "
+  "60, 62 &amp; 64 Old South Rd Club House 68/85 Workshop/ADP RP</li><li>Sarah Alger PC 15785 60, "
+  "62 &amp; 64 Old South Rd Multi use Pavilion 68/85 Workshop/ADP RP</li><li>Sarah Alger PC15786 "
+  "60, 62 &amp; 64 Old South Rd Family Racquet Pavilion 68/85 Workshop/ADP RP</li><li>Sarah Alger "
+  "PC 15782 60, 62 &amp; 64 Old South Rd Wellness Pavilion 68/85 Workshop/ADP RP</li><li>Sarah "
+  "Alger PC 15781 60, 62 &amp; 64 Old South Rd Wellness spa 68/85 Workshop/ADP RP</li><li>Sarah "
+  "Alger PC 15787 60, 62 &amp; 64 Old South Rd Wellness retail 68/85 Workshop/ADP "
+  "RP</li><li>Sarah Alger PC 15784 60, 62 &amp; 64 Old South Rd Green house 68/85 Workshop/ADP "
+  "RP</li><li>Sarah Alger PC 15783 60, 62 &amp; 64 Old South Rd Maintenance shed 68/85 "
+  "Workshop/ADP RP</li><li>Sarah Alger PC 15774 60, 62 &amp; 64 Old South Rd Hardscape 68/85 "
+  "Miroslava Land &amp; Design RP</li><li>Sarah Alger PC 15775 60, 62 &amp; 64 Old South Rd Spa "
+  "68/85 Miroslava Land &amp; Design RP</li><li>Sarah Alger PC 15776 60, 62 &amp; 64 Old South Rd "
+  "Tennis court 68/85 Miroslava Land &amp; Design RP</li><li>Sarah Alger PC 15778 60, 62 &amp; 64 "
+  "Old South Rd A. pool enclosure 68/85 Miroslava Land &amp; Design RP</li><li>Sarah Alger PC "
+  "15773 60, 62 &amp; 64 Old South Rd F. pool and pergola 68/85 Miroslava Land &amp; Design "
+  "RP<ol><li>#1 - #14 held until 12/15/26 per applicant&rsquo;s request.</li></ol></li><li>Golden "
+  "Pond LLC 15777 64 &amp; 66 Baxter Rd Rev hardscape 49/51-188 Miroslava Land &amp; Design "
+  "AM</li><li>4 Millbrook Rd LLC 15747 4 Millbrook Rd Spa hardscape 56/63 Atlantic Landscaping "
+  "AM</li><li>Seventy-Eight Cliff 15749 78A Cliff Rd Pool/ hardscape 30/71.1 Atlantic Landscaping "
+  "AM</li><li>Brayton 1795 LLC 15741 15 N Water St Addition 42.4.2/50 Normand Residential "
+  "AM</li><li>Brayton 1795 LLC 15742 15 N Water St Hardscape 42.4.2/50 Normand Residential "
+  "AM</li><li>Harrington/Hurley15744 24 Hooper Farm Rd Doors alterations 55/88 Val Oliver Design "
+  "AM</li><li>Nick Ulmer 15762 4 Burnell St Hardscape fence 73.4.2/127 LFW JP</li><li>98 Main St "
+  "RT 15765 98 Main St Rev. 3394; fence 42.3.3/111 LFW JP</li><li>23 Liberty St LLC 15759 23 "
+  "Liberty St Demo/addition/alteration 42.3.4/140 LFW JP</li><li>23 Liberty St LLC 15760 23 "
+  "Liberty St Historic determination 42.3.4/140 LFW JP</li><li>NIR LLC 15761 1 Harbor Sq ADA lift "
+  "fenestration 42.2.4/411 Emeritus, LTD AC</li><li>Stella Blue Waters LLC 15752 57 Hulbert Ave "
+  "MH re-site 29/11 Botticelli &amp; Pohl AC</li><li>Stella Blue Waters LLC 15737 57 Hulbert Ave "
+  "MH Historic Determination 29/11 Botticelli &amp; Pohl AC</li><li>Stella Blue Waters LLC 15753 "
+  "57 Hulbert Ave Demo tennis Court 29/11 Botticelli &amp; Pohl AC</li><li>Stella Blue Waters LLC "
+  "15754 57 Hulbert Ave New GH Garage 29/11 Botticelli &amp; Pohl AC</li></ol></li><li>NEW "
+  "BUSINESS 12/15/26<ol><li>Sayles 99 Washington St 15790 103 Washington St Chg to shingles/chg "
+  "door 55.1.4/37 Topham Design CP</li><li>Hans Dalgaard 15796 62 Nobadeer Av New dwelling 88/11 "
+  "Thornewill Design VO</li><li>Robert Berluti 15793 12 Washaman Av Pool 55/550 James Mius "
+  "CT</li><li>Helfrich 15695 52 Pleasant St Addition 55.4.1/97 Sanne Payne AM</li><li>Hartnett "
+  "15795 197A Madaket Rd Roof walk 38/58.1 R. Newman AM</li><li>15 N Wharf, LLC 15820 15 Old N. "
+  "Wharf Rev. 15372; wind/door chg 42.3.1/26 Val Olver Design AM</li><li>CNV, LLC 15827 68 "
+  "Shawkemo Rd Rev. 15228; shed 44/5 Emeritus, LTD SW</li><li>Michael Sutton 15826 13 Eat Fire Rd "
+  "New dwelling 20/56 Emeritus, LTD SW</li><li>Jeanne Clark Tr 15819 52 S Shore Rd New dwelling "
+  "80/115 Kris Megna SW</li><li>Saul Vizgintas 15835 7 Penny Ln Move on shed from 46 Baxter "
+  "67/782 Thornewill Design SW</li><li>Betsy Tellepsen 15834 40 Long Pond Dr Addition 59.4/116 R. "
+  "Newman AM</li><li>Third Pt Holdings 15825 39 Quaise Rd Beach Stairs 26/3 CWA AM</li><li>Scott "
+  "O&rsquo;Connor 15817 2 Hussey St 225 sf addition 42.3.1/119 Emeritus, LTD AM</li><li>ACK "
+  "Northstar Dev 15824 2 Braeburn Way Roof top solar 39/41 ACK Smart CT</li><li>LBC Sconset 15823 "
+  "9 Hawks Circle Rooftop solar 74/37.1 ACK Smart CT</li><li>Wayne Greenleaf 15816 139 Surfside "
+  "Rd Fence/driveway 80/143.1 Topham Design CT</li><li>Ruck Island LLC 15758 5 Miacomet Av "
+  "Demo/move off dwelling 67/214 James Levin SW</li><li>Ellen Liston 15806 11 Primrose Ln 44 sf "
+  "addition 40/654 Val Oliver Design RP</li><li>Sarah Alger PC 15808 60, 62 &amp; 64 Old South Rd "
+  "Model Dorm A 68/85,85.2, 85.3 Workshop/ADP RP</li><li>Sarah Alger PC 15812 60, 62 &amp; 64 Old "
+  "South Rd Model Dorm B 68/85,85.2, 85.3 Workshop/ADP RP</li><li>Sarah Alger PC 15809 60, 62 "
+  "&amp; 64 Old South Rd Model Cottage A 68/85,85.2, 85.3 Workshop/ADP RP</li><li>Sarah Alger PC "
+  "15810 60, 62 &amp; 64 Old South Rd Horse barn 68/85,85.2, 85.3 Workshop/ADP RP</li><li>Sarah "
+  "Alger PC 15811 60, 62 &amp; 64 Old South Rd Golf pavilion 68/85,85.2, 85.3 Workshop/ADP "
+  "RP</li><li>Sarah Alger PC 15807 60, 62 &amp; 64 Old South Rd Gate house 68/85,85.2, 85.3 "
+  "Workshop/ADP RP</li><li>Sarah Alger PC 15841 60, 62 &amp; 64 Old South Rd Double tennis court "
+  "1 68/85,85.2, 85.3 Miroslava Land &amp; Design RP</li><li>Sarah Alger PC 15842 60, 62 &amp; 64 "
+  "Old South Rd Double tennis court 2 68/85,85.2, 85.3 Miroslava Land &amp; Design "
+  "RP</li><li>Sarah Alger PC 15843 60, 62 &amp; 64 Old South Rd Padel courts &amp; enclosures "
+  "68/85,85.2, 85.3 Miroslava Land &amp; Design RP</li><li>Sarah Alger PC 15851 60, 62 &amp; 64 "
+  "Old South Rd Putting greens 68/85,85.2, 85.3 Miroslava Land &amp; Design RP</li><li>Ceylon "
+  "Elves, LLC 15801 3 Wyers Wy- Lot A MH Rev.72818/9761; dormer/fenes 41/380 Botticelli &amp; "
+  "Pohl SW</li><li>Ceylon Elves, LLC 15805 3 Wyers Wy- Lot A Gar Rev. 72218/9761; doors/fenes "
+  "41/380 Botticelli &amp; Pohl SW</li><li>Ceylon Elves, LLC 15804 3 Wyers Wy- Lot B "
+  "MHRev.72409/72941; ods/fenes 41/380.1 Botticelli &amp; Pohl SW</li><li>Six Lily St, LLC 6 Lily "
+  "St (Sias) Door color change 73.3.1/109 Emeritus, LTD JP</li><li>Sconset Partners, LLC 8 Lily "
+  "St (Sias) Door color change 73.3.1/110 Emeritus, LTD JP</li><li>James Warren 15829 12 "
+  "Madequecham Vly Rev. 12526; re-site structure 89/12 Emeritus, LTD JP</li><li>The Braes, LLC "
+  "15857 23 Baxter Rd Plunge pool/spa/patio 49.2.3/12 Jardins Intl JP</li><li>Shenandoah Trust "
+  "15856 40 Easton St Generator 42.1.4/20 Botticelli &amp; Pohl AC</li><li>63 Hulbert, LLC 15846 "
+  "64 Hulbert Av Re-site dwelling 59/56 Emeritus, LTD AC</li><li>63 Hulbert, LLC 15850 64 Hulbert "
+  "Av Move/demo garage 59/56 Emeritus, LTD AC</li><li>63 Hulbert, LLC 15848 64 Hulbert Av "
+  "Move/demo cottage 59/56 Emeritus, LTD AC</li><li>63 Hulbert, LLC 15849 64 Hulbert Av Move/demo "
+  "shed 59/56 Emeritus, LTD AC</li><li>Greg Toorto 15830 20 Midland Av Garage/studio 59.3/154 "
+  "Gryphon Architects AC</li><li>Nant. Property Owner 15855 14 Beachgrass Rd Fenestration 63/395 "
+  "Structures, Unltd AC</li><li>95 HPR ACK, LLC 15854 95 Hummock Pond Rd Rev. 15423; fene/window "
+  "wells 56/309 JB Studio AC</li><li>Meatball Martini 15844 33 Pocomo Rd Hardscape 14/80 "
+  "Miroslava L +D JP</li><li>Nantucket Sojurn, LLC 15845 8 Sachem Rd Hardscape 30/239 Miroslava L "
+  "+D JP</li><li>Bovard Cherry Grove 15853 32 Hummock Pond Rd Sauna 56/83 Gryphon Architects "
+  "JP</li><li>Kevin Murphy 15839 2 Sconset Av Fenestration 73.4.1/28 Self JP</li><li>Kevin Murphy "
+  "15840 2 Sconset Av Hardscape 73.4.1/28 Self JP</li></ol></li><li>INCOMPLETE "
+  "APPLICATIONS/PENDING REVIEW<ol><li>G &amp; G Bloise 15564 42 Monohansett Rd Shed w/ attached "
+  "chicken coop 79/55 Self</li><li>Doherty Ack LLC 15615 2 Mariner Wy Deck expansion/hardscape "
+  "55.1.4/72 Studio Viburnum</li><li>Cohen, Helen 15538 12 Appleton Rd House color change 67/477 "
+  "Aiden Bourke AC</li><li>Dorothy Hertz 15705 1 Friendship Ln Fence/gate 66/247 Self "
+  "CT</li></ol></li><li>OTHER BUSINESS Approve Minutes December 1, 2026 Amended Minutes Approval "
+  "of Amended Previously Approved Minutes: November 17, 2026 Commissioners: Pohl, MacLeod, Camp, "
+  "Oliver, Patten; Alternates: Paul<ol><li>No HDC Meeting Tuesday December 22, 2026, and Tuesday "
+  "December 29, 2026 Future Discussion Topics • Discussion on distinguishing between solid and "
+  "veneer brick on chimneys and foundations. currently proposed. *VI. COMMISSIONER Q&amp;A WITH "
+  "PRESERVATION PLANNER is the segment of the meeting when Commissioners seek answers to "
+  "questions arising from their review of historic reference material, posted for "
+  "Commissioners&rsquo; review prior to the respective meeting, related to contributing "
+  "structures or infill structures on that meeting&rsquo;s agenda. Applications having such "
+  "reference are indicated as highlighted on the agenda. Old Historic District &lsquo;Sconset Old "
+  "Historic District Madaket ADDITIONAL FUTURE ACTION ITEMS - NOT TO BE ACTED ON DURING CURRENT "
+  "MEETING7<ol><li>Next HDC Meeting January 5, 2027- Old Business.</li><li>Classification of "
+  "street trees &amp; vegetation mapping.</li><li>Review policy of move/demo hearings in relation "
+  "to new dwellings and historic dwellings.</li><li>Hardscaping</li><li>Discussion of salvaging "
+  "demos and options for house moves.</li><li>Value of written submission and submission "
+  "deadlines.</li><li>Discussion on presentation of applications limited to prior approval or "
+  "existing; prior submitted and</li><li>3D "
+  "Renderings</li><li>Walkthroughs</li><li>Consents</li></ol></li></ol></li></ol>",
  "mlcHlcQwMEM":
   "<p>Tuesday, December 8, 2026 at 5:00 PM.</p><ol><li>Announcements:<ol><li>Chair Reviews Virtual "
   "Meeting Statement</li><li>This Meeting is Being Both Audio &amp; Video "
@@ -26884,6 +27127,290 @@ CIVIC_AGENDAS = {
   "discuss strategy with respect to collective bargaining or litigation if an open meeting may have "
   "a detrimental effect on the bargaining or litigating position of the public body and the chair "
   "so declares &ndash; LIUNA</li></ol></li></ol>",
+ "eqWGPcMC_vg":
+  "<p>Wednesday, December 9, 2026 at 5:30 PM.</p><ol><li>CALL TO ORDER</li><li>SELECT BOARD "
+  "ACCEPTANCE OF AGENDA</li><li>ANNOUNCEMENTS<ol><li>The Select Board Meeting is Being Audio and "
+  "Video Recorded.</li><li>Finance Committee Public Hearing Regarding 2027 Annual Town Meeting "
+  "Citizen Warrant Article Submissions to be Held on Thursday, December 10, 2026 at 4:00 PM in "
+  "Room A of the Meeting Trailer, 131 Pleasant Street and by Remote Participation via Zoom. "
+  "Citizen Warrant Articles can be Viewed at "
+  "https://www.nantucket-ma.gov/DocumentCenter/View/58484/Citizen-Warrant-Articles-for-the-2027-Annual-Town-Meeting-PDF.</li><li>At "
+  "its October 13, 2026 Executive Session Meeting, the Select Board Voted to Approve a Memorandum "
+  "of Understanding with the Nantucket Islands Land Bank Commission Regarding 1 Shadbush "
+  "Road.</li><li>Select Board Announcements/Comments.</li></ol></li><li>UPDATE ON PUBLIC COMMENT "
+  "QUESTIONS FROM PRIOR SELECT BOARD MEETINGS (see "
+  "https://nantucket-ma.gov/3788/2026-Public-Comment-Questions-Responses)</li><li>PUBLIC "
+  "COMMENT*</li><li>NEW BUSINESS**</li><li>APPROVAL OF MINUTES, WARRANTS AND PENDING "
+  "CONTRACTS<ol><li>Approval of Minutes of December 2, 2026 at 5:30 PM; December 3, 2026 at 9:00 "
+  "AM.</li><li>Approval of Payroll Warrants for December 6, 2026.</li><li>Approval of Treasury "
+  "Warrants for December 9, 2026.</li></ol></li><li>CITIZEN/DEPARTMENTAL/COMMITTEE "
+  "REQUESTS/REPORTS<ol><li>Sign Advisory Council/Historic District Commission: Request to Add "
+  "Alternate Seat to Sign Advisory Council.</li><li>Housing Department: Request for Refund of "
+  "Sewer Connection Permit Fee Paid for Covenant Lot Located at 11A Equator Drive (Lot 112 on "
+  "Land Court Plan No. 35397-S).</li></ol></li><li>TOWN MANAGER&rsquo;S REPORT<ol><li>Review of "
+  "New Department of Public Works Facility Cost Update.</li><li>Update on New Our Island Home "
+  "Project.</li></ol></li><li>SELECT BOARD REPORTS/COMMENT<ol><li>Committee "
+  "Reports.</li></ol></li><li>ADJOURNMENT</li></ol>",
+ "9IJPb8_kuZE":
+  "<p>Thursday, December 10, 2026 at 1:00 PM.</p><ol><li>CALL TO ORDER:</li><li>APPROVAL OF THE "
+  "AGENDA:</li><li>PUBLIC COMMENT for items not listed on the agenda:</li><li>APPROVAL OF "
+  "MINUTES:<ol><li>NOVEMBER 19, 2026</li></ol></li><li>OLD BUSINESS (VOTES MAY BE "
+  "TAKEN):<ol><li>2026-0044 7 Orange Street LLC 7 Orange Street Cohen Continued to January 14, "
+  "2027 The Applicant seeks relief by Variance pursuant to Nantucket Zoning By-law &sect; "
+  "139-17(A). to permit a maximum building and structure height of up to thirty-two (32) feet. "
+  "Locus is situated at 7 Orange Street and shown on Assessor&rsquo;s Map 42.3.1 as Parcel 149.1 "
+  "and as Lot 30 on Land Court Plan 2023-9. Evidence of Owner&rsquo;s title is registered in Plan "
+  "Book 2069 Page 220 at the Nantucket County Registry of Deeds. The site is zoned Residential "
+  "Old Historic (ROH).</li><li>2026-0046 Michael James Warren &amp; Lynn Karen Taliento 12 "
+  "Madequecham Valley Road Reade The Applicants seek Variance relief pursuant to Nantucket Zoning "
+  "By-law Section 139-32 from the front yard setback requirement of 35 feet to relocate the "
+  "existing single-family dwelling approximately 61 feet from the top of the eroding coastal bank "
+  "to the south, and to construct a secondary dwelling with a 4.1&plusmn; foot setback. Locus is "
+  "situated at 12 Madequecham Valley Road, shown on Assessor&rsquo;s Map 89 as Parcel 12 and as "
+  "Lot 8 on Land Court Plan 14990-F. Evidence of Owner&rsquo;s title is registered as Certificate "
+  "of Title No. 28679 at the Nantucket Registry District of Land Court. The site is zoned Limited "
+  "Use General-3 (LUG-3).</li></ol></li><li>OTHER (VOTES MAY BE TAKEN)<ol><li>ZBA regular "
+  "meeting, Thursday, January 14, 2027, at 1 PM in person and via "
+  "Zoom</li></ol></li><li>ADJOURNMENT (VOTES WILL BE TAKEN)</li></ol>",
+   "wCiOCugdu4A":
+      "<p>Monday, December 14, 2026 at 11:00 AM.</p><ol><li>CALL TO ORDER</li><li>ANNOUNCEMENTS<ol><li>The "
+      "Select Board Meeting is Being Audio and Video Recorded.</li></ol></li><li>LICENSING &ndash; "
+      "DEPARTMENTAL REQUESTS<ol><li>Request for Renewal of Annual Licensing Categories Including Common "
+      "Victualler; Local Entertainment; Rental Car Agencies; Motor Vehicle Sales Class I, II and III; "
+      "Mobile Food Units; Automatic Amusement Devices; Local Flower/Produce Vendors.</li><li>Request for "
+      "Renewal of Annual Liquor Licenses.</li><li>Request for Determination of Seasonal Population Increase "
+      "under Authority Contained in M.G.L. Ch. 138, s.17, as Amended; Review of Current Off-Premise License "
+      "Quota.</li></ol></li><li>LICENSING AND PETITIONS - PUBLIC HEARINGS<ol><li>Public Hearing to Consider "
+      "Application for Change of Class from Annual to Seasonal All-Alcoholic Beverages Restaurant License "
+      "for One Main Street, LLC dba The Club Car, Matthew Sullivan, Manager, for Premises Located at 1 Main "
+      "Street; Request for Determination that the Premises Licensed to Sell Alcoholic Beverages is Not "
+      "Detrimental to the Spiritual Activities of a Church Pursuant to Section 16C of MGL Chapter "
+      "138.</li><li>Public Hearing to Consider Application for Change of Class from Annual to Seasonal "
+      "All-Alcoholic Beverages Restaurant License for 38 Main, LLC dba Or, The Whale, Emily Berger, "
+      "Manager, for Premises Located at 38 Main Street; Request for Determination that the Premises "
+      "Licensed to Sell Alcoholic Beverages is Not Detrimental to the Spiritual Activities of a Church "
+      "Pursuant to Section 16C of MGL Chapter 138.</li><li>Public Hearing to Consider Application for "
+      "Change of Class from Annual to Seasonal All-Alcoholic Beverages Restaurant License for Broad Street "
+      "ACK Opco LLC dba Billie&rsquo;s on Broad, Anna Worgess-Smith, Manager, for Premises Located at 20 "
+      "Broad Street; Request for Determination that the Premises Licensed to Sell Alcoholic Beverages is "
+      "Not Detrimental to the Spiritual Activities of a Church Pursuant to Section 16C of MGL Chapter "
+      "138.</li><li>Public Hearing to Consider Application for Change of Class from Seasonal to Annual "
+      "All-Alcoholic Beverages Restaurant License for Nice Party, LLC dba Bloom Bar &amp; Cafe, Dylan "
+      "Cavaliere, Manager, for Premises Located at 9 South Water Street; Request for Determination that the "
+      "Premises Licensed to Sell Alcoholic Beverages is Not Detrimental to the Spiritual Activities of a "
+      "Church Pursuant to Section 16C of MGL Chapter 138.</li><li>Public Hearing to Consider Application "
+      "for Alteration of Premises to Add Counter Service for Sale of Baked Goods and Coffee for Annual "
+      "All-Alcoholic Beverages Restaurant License for Overlook Restaurant Nantucket, LLC dba Nantucket "
+      "Fairgrounds, Ryan Murray, Manager, for Premises Located at 27 Fairgrounds Road.</li><li>Public "
+      "Hearing to Consider Utility Petition from Nantucket Electric Company/ National Grid, Plan #30352439 "
+      "to Install Approximately 1,056&rsquo; of 2-3&rdquo; Conduit Starting at Existing Vault Located Near "
+      "the Base of Pole 45 on Hummock Pond Road, Down Somerset Lane and Ending at Existing Junction MT1 on "
+      "Somerset Lane (Continued from March 16, 2026; April 27, 2026; May 18, 2026; September 28, 2026; "
+      "November 16, 2026).</li><li>Public Hearing to Consider Utility Petition from Nantucket Electric "
+      "Company/ National Grid, Plan #31106075 to Install 2-3&rdquo; Conduit from Existing Junction MT1 on "
+      "Somerset Lane for Approximately 475&rsquo; and Ends at the Property Line of 31 Somerset Lane; and, "
+      "to Install 2-3&rdquo; Conduit Approximately 45&rsquo; Across Somerset Lane Between Property Lines of "
+      "35 and 40 Somerset Lane (Continued from March 16, 2026; April 27, 2026; May 18, 2026; September 28, "
+      "2026; November 16, 2026).</li></ol></li><li>ADJOURNMENT</li></ol>",
+   "hOCx4h4BVxU":
+      "<p>Monday, December 14, 2026 at 4:00 PM.</p><ol><li>Call to order:</li><li>Approval of the "
+      "agenda:</li><li>Public Comment: for items not listed on the agenda</li><li>Minutes:<ol><li>November "
+      "16, 2026</li><li>April 30, 2026</li><li>January 5, 2026</li></ol></li><li>Approval Not Required "
+      "(ANRs) - Plans:<ol><li>Charles J. &amp; Anderson Winstead Gardner &ndash; 21 Fairgrounds Road SEE "
+      "PUBLIC HEARING</li><li>Jessica L. Lambert, Trustee of the CALLMOMNDAD-ONEMORETIME Realty Trust &amp; "
+      "CALLMOMNDADAGAIN Realty Trust &ndash; 37 &amp; 41A Cliff Road</li><li>Verizon New England Inc. "
+      "&ndash; 37 Main Street, Siasconset</li><li>Donald W. Holdgate, Jr. &amp; Veron Annmarie Holdgate "
+      "&ndash; 42 Old South Road</li><li>Nantucket Woodland Limited Partnership &ndash; 13 &amp; 13A "
+      "Woodland Drive</li></ol></li><li>Secondary Dwellings:<ol><li>Warren, Michael James Etal &ndash; 12 "
+      "Madequecham Valley Road, REQUEST TO WITHDRAW WITHOUT PREJUDICE</li><li>Christopher H. Wofford "
+      "&ndash; 20 Madequecham Valley Road SEE PUBLIC HEARING</li><li>Warren and Mary Kay Peacock &ndash; 6 "
+      "Fargo Way</li><li>Jessica L. Lambert, Trustee of the CALLMOMNDAD-ONEMORETIME Realty Trust &amp; "
+      "CALLMOMNDADAGAIN Realty Trust &ndash; 37 &amp; 41A Cliff Road</li><li>HFR 19R ACK, LLC &ndash; 19R "
+      "Hooper Farm Road</li></ol></li><li>Previous Plans:<ol><li>17 North Water Street &ndash; Follow up "
+      "per condition #5</li><li>Marylin Lane Subdivision &ndash; Endorse Plans</li><li>60, 62 &amp; 64 "
+      "Sankaty Road &ndash; Review and Approval of Performance Surety for Required "
+      "Improvements</li></ol></li><li>Public Hearings:<ol><li>Diane Archer &ndash; 1 Weetamo Road, action "
+      "deadline 03-14-2027, REQUEST TO WITHDRAW WITHOUT PREJUDICE</li><li>Callen Miller, Inc. &ndash; 1 "
+      "Cherry Street, action deadline, 03-14-2027, CONTINUED TO JANUARY 11, 2027</li><li>9 Gingy Lane LLC, "
+      "Ladybird Realty LLC &amp; 15 Gingy Lane LLC &ndash; 9, 13, and 15 Gingy Lane, action deadline "
+      "03-04-2027 CONTINUED TO JANUARY 11, 2027</li><li>Forrest Avenue LLC &ndash; 6 Forrest Avenue, action "
+      "deadline 03-14-2027, CONTINUED TO JANUARY 11, 2027</li><li>NIR Retail LLC &ndash; 34 Main Street, "
+      "action deadline 03-14-2027, CONTINUED TO JANUARY 11, 2027</li><li>Charles J. Gardner, Jr., &amp; "
+      "Anderson Winstead Gardner &ndash; 21 Fairgrounds Road, action deadline 03-14-2027</li><li>Dorothy "
+      "Hertz &ndash; 1 Friendship Lane, action deadline 03-14-2027</li><li>Scout Island Club, LLC &ndash; "
+      "&ldquo;Hensdale Club&rdquo; &ndash; 60, 62 &amp; 64 Old South Road, action deadline "
+      "01-17-2027</li><li>Matt G. &amp; Ruby Fee &ndash; 2 &amp; 6 Rugged Road and a portion of 56 "
+      "Fairgrounds Road, action deadline 01-17-2027</li><li>Matt G. &amp; Ruby Fee &ndash; 2 Rugged Road "
+      "&amp; 58 Fairgrounds Road, action deadline 01-17-2027</li><li>Jeanne M. McClure &amp; Timothy F. "
+      "McClure, Trustees &ndash; 3 Toombs Court, action deadline 03-14-2027</li><li>Christopher H. Wofford "
+      "&ndash; 20 Madequecham Valley Road, action deadline 01-31-2026</li><li>Three Sea Street LLC &amp; "
+      "Matthew S. Parker, Trustee of Sea Street Realty Trust &ndash; 3, 5 &amp; 7 Sea Street, action "
+      "deadline 03-14-2027</li></ol></li><li>Other Business:<ol><li>Planning Board Special Meeting &ndash; "
+      "Thursday, December 17, 2026, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; "
+      "Thursday, January 7, 2027, at 4:00PM Hybrid</li><li>Planning Board Regular Meeting &ndash; Monday, "
+      "January 11, 2027, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; Thursday, January "
+      "21, 2027, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; Thursday, January 28, "
+      "2027, at 4:00PM Hybrid</li><li>Planning Board Special Meeting &ndash; Thursday, February 4, 2027, at "
+      "4:00PM Hybrid</li><li>Planning Board Regular Meeting &ndash; Monday, February 8, 2027, at 4:00PM "
+      "Hybrid</li></ol></li><li>Adjournment:</li></ol>",
+ "Yv5WyLdl0N8":
+  "<p>Thursday, December 10, 2026 at 4:00 PM.</p><ol><li>Call to Order</li><li>Approval of "
+  "Agenda</li><li>Approval of October 27, 2026 Meeting Minutes</li><li>Public "
+  "Comment</li><li>Discussion on December 3,2026 Solid Waste and Public Works Facility "
+  "Tour</li><li>Public Hearing on 2027 Annual Town Meeting Citizen Warrant "
+  "Articles</li><li>Discussion of 2027 Annual Town Meeting Citizen Warrant "
+  "Articles</li><li>Committee Reports</li><li>Other Business</li><li>Date of Next Meeting &ndash; "
+  "Tuesday, January 5, 2027 @ 4:00 PM (hybrid)</li><li>Adjournment</li></ol>",
+ "iT3I23ZQ9gQ":
+  "<p>Thursday, December 17, 2026, at 4:00 PM.</p><ol><li>Call to order:</li><li>Approval of the "
+  "agenda:</li><li>Public Comment: for items not listed on the agenda</li><li>Zoning Articles "
+  "Proposed by Citizens for the Nantucket 2026 Annual Town Meeting:<ol><li>Zoning Bylaw "
+  "Amendment: Rear Lot Subdivision (Rayport)&ndash; to amend Section 139-8F &ldquo;Rear Lot "
+  "Subdivision&rdquo; by expanding the purpose; clarifying further subdivision restrictions; "
+  "identifying and applying new terminology &ldquo;Base lot yield&rdquo;; altering the submission "
+  "process for a dimensioned lotting plan; requiring an &ldquo;Attainable Housing&rdquo; "
+  "restriction on any lot crated beyond what could be created through an Approval Required Plan "
+  "without waivers, or an Approval Not Required Plan; and identifying and clarifying monitoring "
+  "and administration of restrictions. *Note: The public hearing will be formally opened for "
+  "procedural purposes only* CONTINUE TO JANUARY 7, 2027</li><li>Zoning Map Amendment: R-10 to CN "
+  "&ndash; 27 Fairgrounds Road (Devine)&ndash; to place property located at 27 Fairgrounds Road "
+  "currently in the Residential-10 (R-10) district into the Commercial Neighborhood (CN) "
+  "district.</li><li>Zoning Bylaw Amendment: Storage Containers (Mahoney) &ndash; to amend "
+  "Section 139-7A &ldquo;Use Chart&rdquo; by changing from &ldquo;N&rdquo; to &ldquo;SP&rdquo; "
+  "for &ldquo;Storage Containers&rdquo; in the Commercial Mid Island (CMI) "
+  "district.</li></ol></li><li>Other Business:<ol><li>Planning Board Special Meeting &ndash; "
+  "Thursday, January 7, 2027, at 4:00PM Hybrid, Trailer</li><li>Planning Board Regular Meeting "
+  "&ndash; Monday, January 11, 2027, at 4:00PM Hybrid, 4FG</li><li>Planning Board Special Meeting "
+  "&ndash; Thursday, January 21, 2027, at 4:00PM Hybrid, Trailer</li><li>Planning Board Special "
+  "Meeting &ndash; Thursday, January 28, 2027, at 4:00PM Hybrid, Trailer</li><li>Planning Board "
+  "Special Meeting &ndash; Thursday, February 4, 2027, at 4:00PM Hybrid, Trailer</li><li>Planning "
+  "Board Regular Meeting &ndash; Monday, February 8, 2027, at 4:00PM Hybrid, "
+  "4FG</li></ol></li><li>Adjournment:</li></ol>",
+ "hFHPHq8rQ8g":
+  "<p>Thursday, December 17, 2026, at 5:00 PM.</p><ol><li>Call To Order</li><li>Acceptance of the "
+  "Agenda</li><li>Announcements<ol><li>The Nantucket Conservation Commission Meeting is being "
+  "audio and Video Recorded.</li></ol></li><li>Update on Public Comment Questions from Prior "
+  "Meetings</li><li>Public Comment</li><li>Public Hearing<ol><li>Notice of Intent- No Waiver "
+  "Required<ol><li>*Three Sea Street Realty Trust- 3, 5, 7 Sea Street (42.4.2-54.2, 52.2 &amp; "
+  "52.3) SE48-4013 (Madden)</li><li>*Zibelli- 8 Long Pond Drive (59-25) SE48-4012 "
+  "(Madden)</li><li>*Colon-Osorio- 189 Eel Point Road (33-22) SE48-4014 "
+  "(Santos)</li></ol></li><li>Notice of Intent- Waiver Required<ol><li>Nantucket Islands Land "
+  "Bank- Falmouth Avenue Relocation (82-30) NAN-144 (Phelps) (cont 02/04)</li><li>Ven Den Born- "
+  "145 Wauwinet Road (11-7) SE48-3990 (Rits)</li></ol></li><li>Amended Orders of Conditions- No "
+  "Waiver Required (none)</li><li>Amended Orders of Conditions- Waiver Required "
+  "(none)</li><li>Public Meeting</li><li>Orders of Conditions/ Amended Orders of Conditions- No "
+  "Waiver Required<ol><li>Three Sea Street Realty Trust- 3, 5, 7 Sea Street (42.4.2-54.2, 52.2 "
+  "&amp; 52.3) SE48-4013 (Madden)</li><li>Zibelli- 8 Long Pond Drive (59-25) SE48-4012 "
+  "(Madden)</li><li>Colon-Osorio- 198 Eel Point Road (33-22) SE48-4014 "
+  "(Santos)</li></ol></li><li>Orders of Conditions/ Amended Orders of Conditions- Waiver "
+  "Required<ol><li>Ven Den Born- 145 Wauwinet Road (11-7) SE48-3990 "
+  "(Rits)</li></ol></li><li>Request for Determination of Applicability- Delineation Only "
+  "(none)</li><li>Request for Determination of Applicability- Work Requested</li><li>Minor "
+  "Modifications<ol><li>Kaschuluk- 27 North Liberty Street (41-453) SE48-3595 "
+  "(Gasbarro)</li><li>Burbage- 47 Quidnet Road (21-143) SE48-3855 (Madden)</li><li>Colon Osorio "
+  "&amp; Margolies- 77 Hummock Pond Road (56-311) SE48-360 (Santos)</li><li>Sayle 99 Washington "
+  "LLC- 103 Washington Street (55.1.4-37) SE48-3826 (Santos)</li><li>Nantucket Islands Land Bank- "
+  "Consue Springs (various) SE48-3799 (Phelps)</li></ol></li><li>Certificate of "
+  "Compliance<ol><li>Wofford- 20 Madequecham Valley Road (89-16) SE48-3810 (Rits)</li><li>The "
+  "Ceylon Elves, LLC- 3 Wyers Way (41-380) SE48-3876 (Gasbarro)</li><li>The Ceylon Elves, LLC- 3B "
+  "Wyers Way (41-380.1) SE48-3877 (Gasbarro)</li><li>Guy T. &amp; Diane M. Maddalone Qualified "
+  "Personal Residence Trust- 14 Western Avenue (87-71) SE48-2937 (Madden)</li><li>Eel Point Road "
+  "Nominee Trust- 189 Eel Point Road (3-20) SE48-3161 (Santos)</li><li>46 Shimmo Pond Road "
+  "Nominee Trust- 46 Shimmo Pond Road (43-77) SE48-3693 (Gasbarro)</li></ol></li><li>Extension "
+  "Requests<ol><li>Buckland- 113 Hummock Pond Road (56-59) SE48-3330 "
+  "(Bracken)</li></ol></li><li>Other Business<ol><li>Approval of Minutes "
+  "12/03/2026</li><li>Monitoring Reports</li><li>Committee Reports- CRAC, CPC, NP &amp; EDC, "
+  "Harbor Plan, etc</li><li>Enforcement Actions/Potential Enforcement Actions - 21R Madaket Road "
+  "- 16 Meadow Lane - Discussion on potential avenue for Baxter Road Geotube Repair and "
+  "Maintenance (cont 01/28)</li><li>Commissioner Comments</li><li>Staff "
+  "Reports</li></ol></li></ol></li></ol>",
+ "T_F_APxJA2g":
+  "<p>Wednesday, December 16, 2026 at 5:30 PM. The County Commissioners and the Select Board are "
+  "posted for the same sitting and share one broadcast; their agendas follow, the county&rsquo;s "
+  "first.</p><p>County Commissioners</p><ol><li>CALL TO ORDER</li><li>ANNOUNCEMENTS<ol><li>The "
+  "County Commission Meeting is Being Audio and Video Recorded.</li></ol></li><li>PUBLIC "
+  "COMMENT*</li><li>NEW BUSINESS**</li><li>APPROVAL OF MINUTES AND WARRANTS<ol><li>Approval of "
+  "Minutes of November 18, 2026 at 5:30 PM.</li><li>Approval of Payroll and Treasury Warrants for "
+  "December, 2026.</li></ol></li><li>PUBLIC HEARINGS<ol><li>Public Hearing to Consider the Taking "
+  "of Permanent Easements and Layout of Egan Lane as a Public Way as Shown on Plan Entitled "
+  "&ldquo;Easement Acquisition Plan of Land in Nantucket, MA, Egan Lane,&rdquo; Dated June 19, "
+  "2025, Prepared by Nantucket Engineering &amp; Survey, PC, and Filed with the Town Clerk on "
+  "March 19, 2026, and Plan Entitled &ldquo;Layout Plan of Egan Lane a/k/a Common Driveway "
+  "Easements in Nantucket, MA,&rdquo; Dated July 15, 2026, Prepared by Nantucket Engineering "
+  "&amp; Survey, PC, and Filed with the Town Clerk on August 12, 2026, Pursuant to MGL Chapters "
+  "79 and 82, as Amended and Article 1 of Nantucket County Charter.</li></ol></li><li>OFFICIAL "
+  "BUSINESS<ol><li>Request for Acceptance of Voluntary Easements for Somerset Needs Area Sewer "
+  "Extension &amp; Roadway Improvement Project for Purposes of Multi-Use Path Construction as "
+  "Shown on Plan of Land Entitled &ldquo;Exhibit to Multi-Use Path Easement &amp; Temporary "
+  "Construction Easement in Nantucket, MA,&rdquo; Dated December 3, 2026 and Prepared by "
+  "Nantucket Engineering &amp; Survey, PC:<ol><li>Permanent and Temporary Easements over 29 "
+  "Somerset Lane;</li><li>Permanent and Temporary Easements over 31 Somerset "
+  "Lane;</li><li>Permanent and Temporary Easements over 33 Somerset Lane;</li><li>Permanent and "
+  "Temporary Easements over 35 Somerset Lane;</li><li>Permanent and Temporary Easements over 37 "
+  "Somerset Lane.</li></ol></li><li>Request for Acceptance of Voluntary Easements for Newtown "
+  "Road Reconstruction Project for Purposes of Multi-Use Path Construction and Pedestrian "
+  "Right-of-Way as Shown on Plan of Land Entitled &ldquo;Exhibit A Bike Path &amp; Roadway "
+  "Improvement Easements, Newtown Road Improvement Project #16 &amp; #18 Newtown Road in "
+  "Nantucket, Massachusetts,&rdquo; Dated November 19, 2026 and Prepared by Nantucket Surveyors "
+  "LLC:<ol><li>Permanent Easement PE-1 and Temporary Easement TE-1 over 16 Newtown "
+  "Road;</li><li>Permanent Easement PE-2 and Temporary Easement TE-2 over 18 Newtown "
+  "Road.</li></ol></li><li>Request for Approval and Execution of Assent to Petition for "
+  "Withdrawal of Land Shown as Lots 9 and 10 on Land Court Plan No. 10932-D, also Known as 21 "
+  "Sherburne Turnpike (Assessor&rsquo;s Map 30, Parcel 173) and Shady Lane (Assessor&rsquo;s Map "
+  "30, Parcel 173.2), from Massachusetts Land Court Registration System Pursuant o MGL c. 185 "
+  "§52.</li><li>Request for Approval and Execution of Assent to Petition for Withdrawal of Land "
+  "Shown as Lot 15 on Land Court Plan No. 8755-F, also Known as 28 Easy Street (Assessor&rsquo;s "
+  "Map 42.4.2, Parcel 67), from Massachusetts Land Court Registration System Pursuant to MGL C. "
+  "185 § 52.</li><li>Clay Street Development LLC: Request for Acceptance of Deed and Grant of "
+  "Access Easement Agreement for Clay Street.</li></ol></li><li>COMMISSIONERS "
+  "REPORTS/COMMENTS</li><li>ADJOURNMENT</li></ol><p>Select Board</p><ol><li>CALL TO "
+  "ORDER</li><li>SELECT BOARD ACCEPTANCE OF AGENDA</li><li>ANNOUNCEMENTS<ol><li>The Select Board "
+  "Meeting is Being Audio and Video Recorded.</li><li>Town Adds 17 Units to Subsidized Housing "
+  "Inventory List. The Executive Office of Housing and Livable Communities (EOHLC) has Approved "
+  "the Addition of 17 Units to Town&rsquo;s Subsidized Housing Inventory (SHI). With These "
+  "New Units, he Town&rsquo;s SHI Now Stands at 8.55%, a Step Closer to Our Goal of "
+  "10%.</li><li>Verizon Postpones Disconnection of ISDN PRI and Engineered Centrex Business Phone "
+  "Services in Massachusetts. Verizon has Postponed the Previously Scheduled October 28, 2026 "
+  "Disconnection of Integrated Services Digital Network Primary Rate Interface (ISDN PRI) and "
+  "Engineered Centrex Services in Massachusetts. Services will Continue Until Further Notice. "
+  "Verizon Will Give 90 Days&rsquo; Advance Notice Before Any Future Disconnection "
+  "Date.</li><li>Information Session on Redesigned Department of Public Works Facility and "
+  "Nantucket Hunting Association Shooting and Archery Range. Monday, January 4, 2027 at 5:00 PM "
+  "at PSF Community Room, 4 Fairgrounds Road and Remote Participation via Zoom "
+  "Webinar.</li><li>Winter Holiday. No Select Board Meetings on Wednesday, December 23, 2026 and "
+  "Wednesday, December 30, 2026; Town Offices Closed on Friday, December 25, 2026 and Friday, "
+  "January 1, 2027. Next Select Board Meeting on Wednesday, January 6, 2027.</li><li>Select Board "
+  "Announcements/Comments.</li></ol></li><li>UPDATE ON PUBLIC COMMENT QUESTIONS FROM PRIOR SELECT "
+  "BOARD MEETINGS</li><li>PUBLIC COMMENT*</li><li>NEW BUSINESS**</li><li>APPROVAL OF MINUTES, "
+  "WARRANTS AND PENDING CONTRACTS<ol><li>Approval of Minutes of December 7, 2026 at 5:00 PM; "
+  "December 9, 2026 at 5:30 PM.</li><li>Approval of Treasury Warrants for December 16, "
+  "2026.</li><li>Approval of Pending Contracts for December 16, 2026 - as Set Forth on the "
+  "Spreadsheet Identified as Exhibit 1, Which Exhibit is Incorporated Herein by "
+  "Reference.</li></ol></li><li>REAL ESTATE<ol><li>Request for Acceptance of Quitclaim Deed for "
+  "Portion of 1 Hatch Circle Shown as Lot 233 on Land Court Plan No. 28933-19 for Public Way, "
+  "Drainage and Municipal Purposes, Pursuant to Vote on Article 104 of 2020 Annual Town "
+  "Meeting.</li></ol></li><li>TOWN MANAGER&rsquo;S REPORT<ol><li>FY 2028 General Fund Budget "
+  "Presentation.</li><li>Overview of Debt Service and Projections.</li><li>Continued Review of "
+  "Town-sponsored 2027 Annual Town Meeting Warrant Articles.</li></ol></li><li>SELECT BOARD "
+  "REPORTS/COMMENT<ol><li>Committee Reports.</li></ol></li><li>ADJOURNMENT</li></ol>",
+ "WG5uRZHmAwo":
+  "<p>Tuesday, December 22, 2026 at 4:00 PM.</p><ol><li>Call to Order</li><li>Establishment of "
+  "Quorum</li><li>Acceptance of Agenda</li><li>Announcements<ol><li>This Board of Health meeting "
+  "is being audio and video recorded.</li></ol></li><li>Update on Public Comment Questions from "
+  "Previous Board of Health Meetings</li><li>Public Comment*</li><li>New "
+  "Business**</li><li>Director&rsquo;s Report***<ol><li>Measles vaccination recommendations for "
+  "travel to areas with measles outbreaks</li><li>AGS ECHO Alpha-Gal Syndrome course for "
+  "healthcare providers</li></ol></li><li>PFAS<ol><li>Announcement of Nantucket Land &amp; Water "
+  "Council&rsquo;s PFAS Well Testing Reimbursement Program</li><li>Environmental Contamination "
+  "Administrator Update</li></ol></li><li>Variance Requests<ol><li>83 Squam Road&mdash;Variance "
+  "request from Board of Health Regulation Chapter 327-2 requiring a soil absorption system to be "
+  "located more than 100 feet from a wetland.</li></ol></li><li>Other Action Items<ol><li>29 "
+  "South Cambridge St- Release of ACO (Administrative Consent Order) Funds</li><li>72 Arkansas "
+  "Ave &ndash; Septic Loan Request for property location in Madaket Harbor "
+  "Watershed</li></ol></li><li>Discussion Items<ol><li>Progress Update: Somerset Sewer Needs Area "
+  "Information Gathering</li><li>New Biobot Analytics Terms &amp; "
+  "Conditions</li></ol></li><li>Date and Time of Next Meeting<ol><li>January 21, 2027, at 4:00 "
+  "pm</li></ol></li><li>Adjournment</li></ol>"
 }
 
 
@@ -27981,19 +28508,6 @@ CIVIC_DESCRIPTIONS = {
   "takes the middle course without needing a vote, on the shared view that a canvas tent put up "
   "every spring was never a terminal. Also adopted: minutes to be circulated within ten days, "
   "after a commissioner asked for seven.",
- "o-5hRIFqtYA":
-  "A subcommittee meeting held in the middle of a supply problem. The fuel terminal in East "
-  "Boston is down with a contamination issue, so trucks are running to Albany and back; one of "
-  "the temporary storage trucks is out of service, cutting capacity by 7,000 gallons; and the "
-  "inventory line came within about a hundred gallons of the level at which the airport starts "
-  "pulling alarms. Eight ferry reservations went unused in June, one of them lost to a broken "
-  "trailer axle, and a reservation that goes unused cannot be made up. No hazardous materials "
-  "boat ran on the Fourth of July at all. The other subject is what one commissioner calls the "
-  "freeloaders. Fifty letters went to operators who almost never buy fuel here, and the result is "
-  "reported plainly as disappointing: one recipient came back 21 times and bought nothing. A few "
-  "moved, one of them from 16 percent of visits to 66. The conclusion is that persuasion has now "
-  "been tried, and that the answer belongs in the rates and charges this winter, where fees can "
-  "be waived for those who do fuel up.",
  "jjit3yjqolQ":
   "A new chair, a new commissioner and, for the first time, penalties. The public hearing on the "
   "idling rules draws no comment from anyone, and the amendment passes: shut down within 15 "
@@ -28020,12 +28534,6 @@ CIVIC_DESCRIPTIONS = {
   "draws the sharpest response: the commission has already decided it will not build housing, and "
   "directs that no more be spent studying it. The year closes with fuel revenue up $4.9 million "
   "and operating spending up 2.1 percent.",
- "Jii4LYbNkbQ":
-  "The fuel subcommittee cannot meet. Acting airport manager Preston Harimon opens at the "
-  "appointed hour, asks everyone present to state their name for the record &mdash; one "
-  "commissioner, three staff, the airport&rsquo;s consulting engineer and a reporter &mdash; and "
-  "then says what the roll call has already made plain: there is no quorum, so the meeting has to "
-  "be rescheduled. It is adjourned inside of two minutes.",
  "GKSxXmhuBC0":
   "A resident of Squam Road opens the meeting by telling the commission this was the worst summer "
   "for aircraft noise in the 17 years he has lived there: flights from half past five in the "
@@ -33057,22 +33565,6 @@ CIVIC_DESCRIPTIONS = {
   "confer a use at one town meeting and withdraw it at the next. Toward the end the committee "
   "debates whether its job is simply to move a motion on each article or to attach a comment "
   "explaining itself.",
- "jrNhcn_YyRI":
-  "The subcommittee settles on an expression of interest rather than a formal request for "
-  "proposals, so that suppliers can put forward their own way of getting fuel to the island "
-  "instead of being told to use the Steamship Authority reservations the airport already holds. "
-  "Jet A runs at about 3 million gallons a year, and members expect existing demand alone to "
-  "carry it past that over the next three years; four million is the figure discussed if more "
-  "storage is built and the transportation problem eases, and a minimum fuel purchase that waived "
-  "fees would push it higher still. Three leased trucks are to be kept through the winter, empty "
-  "but operational, for $21,000 against the $42,000 of sending them away and bringing them back, "
-  "and members ask that the agreement preserve the right to return them if the airport changes "
-  "suppliers before next summer. The base fleet of one 7,000-gallon and two 5,000-gallon trucks "
-  "is reviewed separately and a year-round addition is floated. Through September 7 the airport "
-  "had requested 288 Steamship reservations, been granted 275 and used 253, and for next July and "
-  "August it weighs asking 19 or 20 where it held 17. The fuel farm engineering task order is "
-  "already signed and approved and is not what is holding the work up, and the MEPA hardship "
-  "waiver goes in with sign-off expected in January.",
  "dNyUHzwdMDU":
   "A special meeting given over entirely to revising the town wetlands protection regulations, "
   "Chapter 390. Two new definitions are approved unanimously and sent to town counsel for review. "
@@ -33470,11 +33962,324 @@ CIVIC_DESCRIPTIONS = {
   "conditions attached to a decision on Grove Lane have gone months without compliance or reply, "
   "which the chair undertakes to escalate.",
  "MM5bXver-p0":
-  "Video description coming soon.",
+  "The fourth presentation of the island&rsquo;s travel demand forecast model, given jointly to "
+  "the commission and the Select Board, tests growth scenarios out to 2050 against vehicle miles "
+  "traveled, vehicle hours of delay and a travel time index, the measure state transportation "
+  "departments treat as failing above 1.5. The average island trip today runs about 3.3 miles. "
+  "Four strategies are compared. Village neighborhoods would put some commercial use, and bicycle "
+  "and pedestrian improvements, within walking distance in each district, so that errands need "
+  "not be driven. The others add a lane at the Milestone Rotary, build the Ticcoma Way and "
+  "Milestone Road connector roadways, and raise transit frequency paid for by downtown parking "
+  "fees. None of them is sufficient alone. Demand management barely moves the miles traveled, "
+  "because trips get shorter rather than fewer, and the capacity measures improve some "
+  "intersections by 10 to 15 percent while others move by one or two; the consultant&rsquo;s "
+  "conclusion is that the strategies have to be combined. Much of the discussion is about where "
+  "commercial growth can go, since housing growth is expected across many districts while "
+  "commerce is confined to a few, and whether the island could sustain a second full-sized "
+  "market. Members also ask which connector does more work, and hear that the Milestone Road "
+  "connector would need state support. The Select Board adjourns, and the commission then votes "
+  "unanimously to approve Adjustment 1 to the federal 2027 to 2031 Transportation Improvement "
+  "Program, which changes project S13421 in the 2027 highway program from the purchase of a "
+  "replacement bus under thirty feet to construction of a new NRTA maintenance facility.",
  "0mbkyLmetBk":
-  "Video description coming soon.",
+  "This summary skips many topics because of the quantity discussed; some principal topics "
+  "include: a complete rewrite of Chapter 124, the signs, satellite dishes and rooflines bylaw, "
+  "which staff have drafted as a chapter of the commission&rsquo;s own rather than a section of "
+  "the general bylaw and which is bound for town meeting. Commissioners work through what counts "
+  "as a contributing building or structure, who decides whether a property lies within the "
+  "district, the demolition provisions and their penalties, and a request that the rule reach "
+  "only as far as it has to. Several ask to see the drafts in a form they can compare, and to "
+  "settle the changes among themselves before anything is presented, with the warrant deadline "
+  "days away. A returning addition and alteration at 100 Baxter Road takes the longest of the old "
+  "business. The revisions drop the forward connection, move the additions forward and back, and "
+  "rework the east elevation and the windows that face the neighbor. Commissioners press for a "
+  "hipped roof and a lower eave line to set the additions apart from the main mass, and for trim "
+  "and a small roof over the front door in place of the full porch some had hoped for; the "
+  "application is held for minor revisions. A new dwelling at 2 Wammasquid Place is approved four "
+  "to one, after a motion to hold for revisions fails and several competing motions follow. Its "
+  "revisions raise the ridge, cut the dormers from three to two, pull back the additive mass and "
+  "add deciduous and evergreen planting, with the shingles left to weather silver, and the debate "
+  "turns on the eave line, the roof pitch and how far the massing should be broken up on a small "
+  "lot.",
+ "GHAYPksUyH4": HDC_SUMMARY_PREFIX + (
+  "a private club campus at 60, 62 and 64 Old South Road, the renovation and re-siting of a "
+  "house at 57 Hulbert Avenue, and an addition to a 1795 building at 15 North Water Street. Old "
+  "South Road took by far the longest, a little over an hour. Fourteen applications held from "
+  "the December 1 agenda at the applicant&rsquo;s request return alongside ten new ones, between "
+  "them covering a club house, wellness and racquet pavilions, a spa, retail and a greenhouse, "
+  "model dorms and cottages, a horse barn, a gate house, tennis and padel courts and putting "
+  "greens. The presentation is led by the landscape: the existing entrance off Old South Road is "
+  "unchanged, the trees and an existing shop along the road stay, and the club&rsquo;s own "
+  "entrance sits well back from it. Antique curbing marks the entry aprons, the internal roads "
+  "are gravel with some reinforced grass parking, and the hardscape is a dark Caledonian "
+  "granite. On one building a commissioner registers that the chimney design is atypical, while "
+  "allowing that it stands some two hundred feet back behind successive buildings. Hulbert "
+  "Avenue followed, about forty minutes. The house would move further back from the harbor, a "
+  "clay tennis court would go, a guest house garage would be built, and a historic determination "
+  "is sought so that the low floor level need not be raised to current flood requirements. "
+  "Commissioners press on the south elevation, Hulbert Avenue being a thoroughfare for "
+  "sightseers: the addition on the right is asked to pick up the main gable&rsquo;s detailing, "
+  "the shutters are questioned, and the dormers above the former garage are asked to be pulled "
+  "back toward the main mass so the roofline is not broken close to the gable. An abutter asks "
+  "that the house&rsquo;s telescoping effect be kept. North Water Street, a building of 1795 "
+  "substantially restored two years ago, is heard as an addition and a hardscape application "
+  "together. The meeting also corrects an administrative error on the scope of work at 95 "
+  "Hummock Pond Road, from a garage demolition revision to a new garage, and reaffirms its "
+  "earlier vote."),
  "mlcHlcQwMEM":
-  "Video description coming soon.",
+  "Exhibit 1 carries a three-year extension for the ride-hail operator at an unchanged $1.25 per "
+  "pickup, a terminal user agreement for a public charter whose aircraft is too large for the "
+  "commuter apron and will load off the general aviation ramp after its passengers check in and "
+  "are screened inside, a one-year legal engagement at a 5 to 8 percent increase, a three-year "
+  "flight information display agreement with a 30-day exit, twelve portable radios on the "
+  "town&rsquo;s trunked system, and an amendment carrying the PFAS investigation through May "
+  "2027. The flight tracking contract is cut from three years to six months so staff can price "
+  "other providers first. A replacement for a 1981 loader draws the longest exchange: it comes "
+  "off a state contract, which skipped a competitive bid, and a commissioner who runs similar "
+  "machines puts an equivalent at $100,000 below the roughly $400,000 quoted. Staff agree to come "
+  "back with warranty and service detail. Terminal optimization design now covers baggage "
+  "handling, ticket counter and kiosk placement, and the TSA queue, which would move onto a "
+  "covered courtyard in summer. An inbound baggage carousel returns as a bid alternate at about "
+  "$1 million, and its late appearance prompts one commissioner to ask what else was left out, "
+  "another to question a $40 to $50 million terminal without a federal commitment, against $300 "
+  "million of capital projects, the runways, the PFAS discharge and a fuel farm that would earn "
+  "money back. Four fuel suppliers attended the site tour for the fuel farm expression of "
+  "interest, and responses are due December 16; summer inventory stayed above the minimum safe "
+  "line this year and sales approached three million gallons. The town&rsquo;s energy coordinator "
+  "and a mainland solar developer present off-island net metering, which buys credits from two "
+  "projects in National Grid territory at 90 percent of their value, with no system on airport "
+  "land and none of the land lease or rare species obstacles that stopped a twenty-acre array "
+  "here; commissioners ask for the memorandum of understanding, the cancellation terms and the "
+  "underlying rates first. Of fifteen FY28 capital projects, twelve reached the Capital Program "
+  "Committee on December 1, while a geothermal PFAS water treatment system, the ARFF building "
+  "roof and air conditioning at $700,000 and terminal HVAC at $3.75 million missed the submission "
+  "deadline. The 1999 underground fuel tanks become uninsurable at thirty years, so staff want "
+  "their $12 million replacement moved up to FY29. Rates and charges slip to January, which moves "
+  "the public hearing to February.",
+ "eqWGPcMC_vg":
+  "Fifty-one minutes of Select Board business, after which the Nantucket Regional Transit "
+  "Authority advisory board convenes in the same room and the recording runs on. Most of the "
+  "evening is a cost update on the proposed Department of Public Works facility. Two firms "
+  "estimated the revised sixty percent design plans blind and came in 1.7 percent apart, and the "
+  "reconciled total is $53 million &mdash; $33.3 million for the primary building, $13.1 million "
+  "for site work and utilities, $3.3 million for Industry and Shadbush Road improvements, $1.3 "
+  "million for the salt shed &mdash; plus $3.6 million for design, owner&rsquo;s project "
+  "management and closeout, and a 5.67 percent contingency. Rooftop solar is dropped now that "
+  "incentives have fallen away, which makes all-electric systems the better life cycle choice; "
+  "geothermal was set aside over the risk of pipes reaching groundwater. The building has been "
+  "cut by fifty-seven percent but the site only by twenty, because the vehicles still have to be "
+  "stored. The Historic District Commission approved the primary building, salt shed and "
+  "hardscaping without revisions; a public information meeting follows in January, then the "
+  "environmental filing. Much of the discussion is whether bidding will be competitive, and "
+  "whether housing for a contractor&rsquo;s crew can be mentioned in a bid without the state "
+  "objecting.<br><br>Earlier the board hears that the state has added seventeen affordable units "
+  "to the island&rsquo;s subsidized housing inventory, approves an alternate seat on the Sign "
+  "Advisory Council after a meeting was lost for want of a quorum, and refunds a sewer connection "
+  "permit fee paid for the covenant lot at 11A Equator Drive. One member asks that the "
+  "board&rsquo;s financial policies be reaffirmed, including a general fund debt service target "
+  "of no more than twelve percent, and that departmental budget reviews be run on the model of "
+  "the capital program, warning that debt obligations and shrinking excess levy capacity are "
+  "narrowing the town&rsquo;s choices. Work at Our Island Home began eight days earlier, with "
+  "pre-construction surveys of two neighboring Sherburne Commons cottages recorded against a "
+  "later dispute about vibration.<br><br>The transit authority then ends the second airport-route "
+  "bus it had been deviating for students since September, the schools now running their own "
+  "service; hears that the Greenhound building renovation needs Historic District Commission "
+  "approval for a roof, a door and windows before work can start, its funding already in place; "
+  "and is told ridership is up ten percent, at 344,000 rides from July through November against a "
+  "550,000 estimate for the year. The maintenance facility design contract is expected to be "
+  "awarded the following week.",
+ "9IJPb8_kuZE":
+  "Twenty-two minutes, and one of the two hearings carried over from November is actually heard. "
+  "The height variance at 7 Orange Street is continued again, to January 14th, with staff expecting "
+  "to ask the applicant for a longer extension of the action deadline. The setback case at 12 "
+  "Madequecham Valley Road is then taken up and granted. The application has changed since the "
+  "board last saw it: the secondary dwelling that drew most of the objection, which would have "
+  "stood about four feet from the front lot line, has been dropped, leaving only the relocation of "
+  "the existing house away from the eroding coastal bank and toward the layout of Madequecham "
+  "Valley Road, which is unconstructed at that point and, the board is told, never going to be "
+  "built &mdash; a distinction members test against the road people actually drive. Nobody speaks "
+  "against it, the public hearing is closed, and the relief is granted on the practical difficulty "
+  "standard, the motion resting on the soil conditions, shape and topography of the land and on the "
+  "continuing erosion, and conditioned on the plans attached as exhibit A and on a certificate of "
+  "appropriateness from the Historic District Commission before work begins. The November 19th "
+  "minutes are approved, nobody speaks in public comment, and the next regular meeting is set for "
+  "January 14th.",
+   "wCiOCugdu4A":
+    "A short licensing and petitions sitting, held entirely by remote participation, with three "
+    "members present at the start and a fourth joining during the public hearings.<br><br>The "
+    "board first renews the annual business licensing categories &mdash; common victualler, local "
+    "entertainment, rental car agencies, motor vehicle sales, mobile food units, automatic "
+    "amusement devices and local flower and produce vendors &mdash; as a consent item. Staff "
+    "explain that renewal only opens the process: each licensee must still complete its own "
+    "category&rsquo;s state and local requirements before a license is issued. One member "
+    "discloses holding such a license and votes, the board being reduced to three. It then renews "
+    "roughly 56 annual liquor licenses of about 110 on the island, the seasonal half being "
+    "renewed each March. Two are not renewed and will expire on December 31: one licensee has "
+    "surrendered its license, and another failed to renew by the statutory November 30 deadline "
+    "after a change of manager and beneficial interest left unresolved for two and a half years. "
+    "That business must stop serving and remove its alcohol by midnight on the 31st and reapply "
+    "as a new license, which could reach the January meeting if it files by Christmas. The "
+    "seasonal population is set at 45,000.<br><br>Six public hearings follow, each closed and "
+    "decided unanimously. Three restaurants move from an annual to a seasonal all-alcoholic "
+    "license &mdash; The Club Car at 1 Main Street, Or, The Whale at 38 Main Street and "
+    "Billie&rsquo;s on Broad at 20 Broad Street &mdash; each with the finding that the premises "
+    "is not detrimental to the spiritual activities of a church. Bloom Bar &amp; Cafe at 9 South "
+    "Water Street moves the other way, from seasonal to annual, having opened this year and "
+    "wanting to trade through the off season; staff set out the rule that a licensee closed right "
+    "through from January 1 to April 1 pays the seasonal fee for a first year and is returned to "
+    "a seasonal license if the closure becomes habitual. Nantucket Fairgrounds at 27 Fairgrounds "
+    "Road is allowed to add counter service for baked goods and coffee to its licensed premises. "
+    "The two National Grid conduit petitions on Hummock Pond Road and Somerset Lane, continued "
+    "five times since March, are closed with no action: the company has still produced no updated "
+    "plans and needs further survey work on the proposed equipment relocation.",
+   "hOCx4h4BVxU":
+    "The board approves minutes for November 16, April 30 and January 5, 2026, then works through "
+    "a long consent run: five plans requiring no approval, five secondary dwelling applications "
+    "&mdash; one of them withdrawn without prejudice &mdash; a follow-up on a condition at 17 "
+    "North Water Street, endorsement of the Marylin Lane subdivision plans, and a performance "
+    "surety for the required improvements at 60, 62 and 64 Sankaty Road. The chair recuses from "
+    "the 21 Fairgrounds Road application, both as a plan and at its hearing, and hands the gavel "
+    "over for it. Of the public hearings, one is withdrawn without prejudice and four are "
+    "continued to January 11, 2027.<br><br>Two related applications on Rugged Road and "
+    "Fairgrounds Road are taken together. The applicant&rsquo;s representative is not present at "
+    "first, so the item is held and returned to later, and the board decides it needs two motions "
+    "rather than the single vote it had been discussed as. Much of the conversation is about how "
+    "an apartment on an otherwise residential lot is treated as a commercial use, and whether the "
+    "home-occupation rules are where the bylaw will have to change next.<br><br>The longest "
+    "hearing is on 3, 5 and 7 Sea Street, where a single special permit is sought to ratify the "
+    "existing lodging house at 5 and 7 &mdash; a pre-existing non-conforming use predating the "
+    "rule that now allows a lodging house by special permit within a quarter mile of the downtown "
+    "district &mdash; and to add a new lodging house on the rear lot at 3, the three to be run as "
+    "one integrated commercial development. Abutters object to a full waiver of the parking "
+    "requirement, describing blocked driveways, worsening traffic and police with no time to "
+    "respond, and ask the board to restrict summer construction. The board notes that the June 15 "
+    "to September 15 window often imposed in such decisions is a condition rather than a bylaw, "
+    "and so can be set at another date, and that the island has perhaps three or four hundred "
+    "fewer hotel rooms downtown than it had thirty years ago. The hearing is continued to January "
+    "11.<br><br>Staff close with the schedule. The first public hearing on citizen warrant "
+    "articles is set for Thursday, December 17, covering two articles, with the rest continued to "
+    "January 7, when most of the board&rsquo;s own sponsored articles will be heard; the "
+    "remaining special meeting dates are to be held as placeholders until it is clear how much "
+    "that meeting gets through.",
+ "Yv5WyLdl0N8":
+  "A public hearing on the ten citizen warrant articles filed for the 2027 Annual Town Meeting. "
+  "The chair sets the format: each petitioner introduces an article in three to five minutes, the "
+  "committee asks clarifying questions, the public may ask questions, and no deliberations or "
+  "votes are taken &mdash; those come in January.<br><br>Six of the ten are presented. One would "
+  "ask the Legislature for a town council and town manager form of government; its petitioner "
+  "argues the study committee&rsquo;s report and the proposed charters should be reproduced in "
+  "the warrant so that voters can read them before voting. One seeks open access to town "
+  "financial data, asking the town&rsquo;s accounting software vendor to build program-activity "
+  "reporting and the town manager to supply an itemized quote. Three concern the Somerset sewer: "
+  "one would make connections optional, with a hookup required when a septic system fails or a "
+  "property changes hands; one addresses the pumps required of connecting properties; and one "
+  "would reallocate Somerset sewer funding, its petitioner offering the roughly $16 million cost "
+  "of dredging Miacomet Pond as an alternative use and acknowledging that the article is also a "
+  "way to slow the sewer line down. The sixth is a home rule petition concerning the Nantucket "
+  "Planning &amp; Economic Development Commission; a member asks the petitioner to return in "
+  "January with a succinct statement of the problem and the remedy rather than a page reference "
+  "to a report.<br><br>Four petitioners are absent and their articles are not taken up. Counsel "
+  "notes that zoning articles require a two-thirds vote and must first be referred to the "
+  "Planning Board for hearing and report, which has not yet happened, so one of them will not be "
+  "discussed until the board has weighed in. Written comments on any article may be emailed to "
+  "the committee&rsquo;s financial analyst. The committee also thanks staff for the December 3 "
+  "tour of the solid waste and public works facility, and hears that the Contract Review "
+  "Committee has concluded its deliberations and allocated the funding available to it. The next "
+  "meeting is set for Tuesday, January 5, 2027.",
+ "T_F_APxJA2g":
+  "The County Commissioners and the Select Board are posted for the same sitting and share one "
+  "broadcast, the county&rsquo;s business first. A deed and access easement for Clay Street comes "
+  "off the agenda, the applicant saying it was voted in November 2023 and the confusion never "
+  "explained. A public hearing is opened and closed on the taking by eminent domain of easements "
+  "over the shared driveway at Egan Lane and its layout as a 30-foot public way, no damages "
+  "awarded. The commissioners accept voluntary easements for two multi-use path projects &mdash; "
+  "five of the six private lots needed on Somerset Lane, the sixth possibly to be taken, and both "
+  "on Newtown Road &mdash; and assent to Land Court withdrawal petitions for 21 Sherburne "
+  "Turnpike and 28 Easy Street.<br><br>The Select Board hears that the state has added 17 units "
+  "to the town&rsquo;s subsidized housing inventory, taking it to 8.55% against the 10% goal, and "
+  "recognizes two police dispatchers for a state 911 life saving award. It grants a noise bylaw "
+  "waiver so the Tom Nevers bike path contractor can begin half an hour early, hears that the "
+  "three road and path projects were bid back to back and came in well under the borrowing town "
+  "meeting approved, and accepts a quitclaim deed for a corner lot at 1 Hatch Circle. Public "
+  "comment raises a camera contract, fire water supply, employee time records, dead street "
+  "lights, the capital campaign for Our Island Home and crossings at the rotary.<br><br>The bulk "
+  "of the meeting is the FY2028 general fund budget presentation. The recommended budget is $180 "
+  "million, up 5% on FY2027, with property taxes supplying about 80% of general fund revenue and "
+  "excess levy capacity projected at zero: the town is taxing to the maximum Proposition 2&#189; "
+  "allows. Balancing it took roughly $3 million in savings &mdash; 15 vacant positions left "
+  "unfilled, trimming across 17 departments, consolidations and deferred expense increase "
+  "requests. Debt service rises to $20.14 million and the school budget to $48.4 million. A "
+  "ten-year forecast opens a $3.27 million gap in FY2029 widening to $39.35 million by FY2036, "
+  "and the administration recommends serious consideration of an operating override.<br><br>The "
+  "board does not take that up. Members say the proceeds of the existing Our Island Home and "
+  "solid waste overrides should stay with those purposes or be left as unused levy capacity, "
+  "question the use of free cash for operating costs, and ask for a budget that lives within "
+  "Proposition 2&#189; first, every transfer, department and position examined. Staff reply that "
+  "fixed costs are outside the town&rsquo;s control and that direction is needed on where to "
+  "reduce. A debt service overview follows, and the town manager closes with the week&rsquo;s "
+  "changes to the draft 2027 Town Meeting warrant.",
+ "hFHPHq8rQ8g":
+  "Thirty-three minutes, and the business is almost all issuance. Two hearings are continued as "
+  "the agenda is accepted &mdash; the Land Bank&rsquo;s Falmouth Avenue relocation to February "
+  "4th, 2027, and 145 Wauwinet Road to January 7th &mdash; leaving three notices of intent, none "
+  "of them opposed. At 3, 5 and 7 Sea Street two partially connected structures behind No. 3 are "
+  "to come down and be replaced by a single building raised to flood-zone standards, with walkway "
+  "connections to the two adjoining properties and subsurface infiltration under the driveway to "
+  "meet redevelopment stormwater standards; groundwater was found in only one of three test pits, "
+  "and any dewatering is to be coordinated with the commission and the DPW. At 8 Long Pond Drive "
+  "an addition, a second-story deck and a stone patio with pergola add some 350 square feet "
+  "between the 50- and 75-foot buffers and nothing inside fifty feet, offset by native replanting "
+  "of two lawn areas within the 25-foot buffer in excess of the required ratio; the chair having "
+  "flagged that the filing omitted the waiver those plantings need, it is requested from the "
+  "floor on long-term net benefit. The chair recuses from 189 Eel Point Road, the removal of a "
+  "dwelling and the abandonment of its utilities, and hands the gavel over for it.<br><br>The "
+  "resulting orders carry the commission&rsquo;s usual conditions on lighting, fertilizer, native "
+  "species and photographic monitoring, and the Long Pond Drive order is amended on the spot to "
+  "record the waiver and the finding. Five minor modifications and six certificates of compliance "
+  "follow, each taken in two or three votes so that members can recuse one at a time; two of the "
+  "certificates carry continuing pool conditions read into the record, among them no draining or "
+  "discharge within the commission&rsquo;s jurisdiction and no chemical treatment between "
+  "November 1st and May 1st. An extension for 113 Hummock Pond Road is granted and the minutes of "
+  "December 3rd approved.<br><br>In other business the chair reports that restoration planting "
+  "carried out under an earlier enforcement order looks much better than it did, with more "
+  "growing season needed. The Harbor Plan Update Committee reports that the state approved the "
+  "plan the previous evening, after a process meant to take two years and running closer to four; "
+  "it goes next to the Select Board for an implementation committee, where members press that "
+  "enough of those who drafted it should sit on it and that it be reviewed at five years rather "
+  "than ten. Staff raise a new enforcement matter at 77 Hummock Pond Road, and the items at 21R "
+  "Madaket Road and 16 Meadow Lane are continued to January 7th, 2027.",
+ "iT3I23ZQ9gQ":
+  "A special meeting held as the first public hearing on the citizens&rsquo; zoning articles. The "
+  "hearing on the rear lot subdivision article is opened for procedural purposes only and "
+  "continued to January 7, 2027, the petitioner being unable to attend.<br><br>The zoning map "
+  "amendment at 27 Fairgrounds Road, which would move the property from Residential-10 into "
+  "Commercial Neighborhood, is continued to January 21, 2027 at the applicant&rsquo;s request. "
+  "The applicant explains that a zoning enforcement letter about the parking lot arrived over the "
+  "summer, that the restaurant has stood on the site since 1946 and runs everything it does under "
+  "special permit, and that counsel advised seeking the district which now accommodates larger "
+  "restaurants. The board asks for a voluntary schedule of use restrictions, drafted by that "
+  "counsel and enforceable by the Select Board if town meeting adopts the change, and staff set "
+  "out how such restrictions have been handled before. Two points are pressed: that the island is "
+  "losing commercial property to housing, so a rezoning ought not leave the site free to become "
+  "purely residential; and that the maximum build-out under Commercial Neighborhood, with the "
+  "approved rear lot subdivision, is significantly higher than R-10 allows today. Staff explain "
+  "that an apartment on a lot already in commercial use is allowed by right up to four units, and "
+  "that it is the residential-only case which needs a special permit.<br><br>The storage "
+  "container article &mdash; amending the Use Chart from &ldquo;N&rdquo; to &ldquo;SP&rdquo; for "
+  "storage containers in the Commercial Mid Island district &mdash; is heard in full. The "
+  "petitioner&rsquo;s representative says containers have been permitted by special permit on "
+  "nearby lots for years while the strip in question is not allowed them at all, and that the lot "
+  "has already been flagged for one. The board discusses stacking, screening, color and duration, "
+  "noting that a trailer tied to an active construction site is allowed by right for up to "
+  "eighteen months, that every application is taken on its own merits and must meet the "
+  "underlying district&rsquo;s setbacks, and that conditions can be attached where a location "
+  "calls for them. The hearing is closed and the article given a positive "
+  "recommendation.<br><br>Staff close with the schedule: a draft for the January 7 special "
+  "meeting will be posted as a packet item; the warrant closes around January 20; and the "
+  "sponsored articles go before the Select Board on January 6, leaving only a small window for "
+  "substantive changes.",
+ "WG5uRZHmAwo":
+  "Video description coming soon."
 }
 
 
@@ -45950,28 +46755,130 @@ NMF_2025 = [
     credits=["Featuring: Vivian Stancil &amp; Turner Stancil","Director/Editor: Riley Hooper","Producer: Caitlin Mae Burke","Cinematographer: Ora DeKornfeld","Underwater Cinematographer: Laura DiFiglio","AC/Gaffer: Nina Ham","Underwater AC: Steve Fitzpatrick","Sound: Cindy Takehara","Hair and makeup: Betsy Marshall","PA: Kaitlyn Jeffers","Colorist: Noah Todd","Original score: Zubin Hensler","&mdash; Piano: Jake Sherman","&mdash; Vocals: Sara Lucas","Sound design &amp; mix: Calvin Pia/One Thousand Birds","Assistant Editor: Jonathan Johnson"])),
 ]
 
-# Featured videos use the Nantucket Life card -- thumbnail, title, the YouTube
+# Featured videos use the Nantucket Life card -- thumbnail, title, the
 # description and a "Click Here to Watch" link out -- rather than an embedded
-# player, so they match the rest of the site's video listings. Descriptions are
-# the first paragraph of the YouTube text, which is where the sponsor and
-# thank-you boilerplate starts.
+# player, so they match the rest of the site's video listings.
+#
+# EVERY TITLE AND DESCRIPTION HERE IS FRANK'S OWN COPY, not YouTube's, so do
+# not refresh this list from the channel as a batch. Most of the card titles
+# are the site's own wording and do NOT match the channel's -- "NMF 2025
+# Highlight Reel" is "This is NEW Moon Fest - Nantucket Empowering Women
+# (2025)" there, "New Moon Wild Woman" is "Wild Woman - ...", "Safe Place
+# Spanish" is "A Safe Place PSA (ESPANOL)", and the two Taylon poems are
+# "CAVE WOMAN by Taylon The Poet" and "ROE V. WADE by Taylon The Poet".
+# Expect all of those as title mismatches in any sweep, the way the Sports
+# Spotlights are. Every id was resolved against the channel before it went in.
+#
+# TWO EARLIER CARDS WERE REPLACED, NOT EDITED, on 2026-12-15. "Show Us What
+# You Got" was CWHZPs2DYXA and is now iwlZkhcj7EY -- the same film posted
+# twice on the channel, found by its identical 183s runtime and thumbnails one
+# bit of a 256-bit dHash apart. "More than Cookies" was 8H5-0YZWyN8 and is now
+# OvL5PWLz_TA, which is a genuinely DIFFERENT video (thumbnails 111 bits
+# apart) carrying the old card's description, which Frank re-sent for it.
+# Neither retired id is used anywhere else on the site.
+#
+# The Safe Place card is bilingual, Spanish first, and the two halves are one
+# paragraph split by the <br><br> the multi-block descriptions already use.
+# The Spanish carries lang="es" so a screen reader switches voice for it --
+# the whole point of the card is that it reaches Spanish speakers, and an
+# English synthesiser reading it aloud would defeat that. Accented letters go
+# in LITERALLY here, as they do in the film panels (Cláudio, Gagné-Frégeau);
+# it is the PUNCTUATION that is written as entities on this site.
 NMF_FEATURED = [
-    ("8H5-0YZWyN8", "More than Cookies",
-     "This video premiered at the 2026 New Moon Fest. It spotlights the girls behind "
-     "the Nantucket Girl Scouts troop."),
-    ("CWHZPs2DYXA", "Show Us What You Got",
-     "This video premiered at the 2025 New Moon Fest. It features women from around "
-     "Nantucket sharing what makes them feel strong."),
+    ("A2BhU26yDT4", "NMF 2025 Highlight Reel",
+     "At NEW Moon Fest, the need to feel safe is holy. Together, in community, "
+     "women gather, move, weep, laugh, and lift their voices in reclamation. "
+     "This is only the beginning&hellip;."),
+    ("vMYzblfYuXQ", "Amplifying Women&rsquo;s Voices",
+     "By shining its light on women writers and filmmakers, NEW Moon Fest "
+     "illuminates a movement that honors the richness and diversity of "
+     "women&rsquo;s voices. Because stories shared are the seeds that make "
+     "a more inclusive, equitable, and enlightened world."),
+    ("N8jh2ARCPu4", "New Moon Empowerment Promo",
+     "Empowerment begins within. Like the moon, your light is there, even when "
+     "it can&rsquo;t be seen. Trust yourself."),
+    ("4nLCbPRhZiM", "New Moon Wild Woman",
+     "NEW Moon Fest celebrates your power to return to your wild self, no "
+     "matter how far you&rsquo;ve strayed. Stand in your power and walk "
+     "bravely, knowing she will always guide you home."),
+    ("_ca24YicjrQ", "NMF Become a Founder",
+     "Original Legacy Member discusses the way a palpable sense of connection, "
+     "curiosity, and camaraderie converge with talent and spirit at NEW Moon "
+     "Fest. Recounting the audience&rsquo;s laughter and tears, she observes "
+     "that no one left the event unchanged, noting that if you experience it "
+     "once, you&rsquo;ll carry it in your heart."),
+    ("9NJMJfEg4NI", "Safe Place Spanish",
+     '<span lang="es">Una sobreviviente de violencia doméstica y defensora '
+     'bilingüe de A Safe Place explica las diversas formas que puede adoptar '
+     'el abuso y cómo A Safe Place puede acompañarte en el camino de '
+     'regreso a ti misma.</span><br><br>'
+     "A survivor of domestic abuse and bilingual advocate for A Safe Place "
+     "shares the many forms abuse can take and how A Safe Place can walk "
+     "beside you on the journey back to yourself."),
+    ("uAvvYjTA19E", "NMF Girl Power",
+     "She&rsquo;s the only girl on her high school football team, and "
+     "she&rsquo;s proud of what she&rsquo;s achieved- &ldquo;greatness&rdquo;. "
+     "Her message: trust yourself, and you can do it too."),
+    ("-wzZ1Q9g5YI", "NMF Happy Place",
+     "NEW Moon Fest and Happy Place share a mission: to raise consciousness "
+     "through deep connection, meaningful conversation, and safe spaces to "
+     "witness. Breathe, open your heart, and remember: you are amazing, "
+     "inspiring, and perfect."),
+    ("iwlZkhcj7EY", "Show Us What You Got",
+     "In community, women of all ages recall the moments they stood in their "
+     "power, letting their words and bodies speak of joy and strength."),
+    ("Mpy-aFUhsmY", "NMF Cave Woman Taylon Poem",
+     "Rest in the dark. Rise in your magic. Change your path&hellip;. "
+     "New Moon Fest"),
+    ("QtUTt8OCDR8", "NMF Roe vs Wade Taylon Poem",
+     "Don&rsquo;t think we won&rsquo;t&hellip;. New Moon Fest"),
+    ("yDdauKVkcZw",
+     "Love Your Mother - NEW Moon Fest - Nantucket Empowering Women (2024)",
+     "On an island built by women, girls grow up knowing that their voices "
+     "matter, able to see the world with compassion, and recognizing the raw "
+     "beauty of the island&rsquo;s feminine force."),
+    ("OvL5PWLz_TA", "More than Cookies (2026)",
+     "This video premiered at the 2026 New Moon Fest. It spotlights the girls "
+     "behind the Nantucket Girl Scouts troop."),
 ]
 
+
 def nmf_featured_videos_section():
+    """Featured Videos, behind the subtitle Frank asked for on 2026-12-15.
+
+    The shape is the one the other six New Moon sections use -- eyebrow, then
+    one `pastsel__year dl-group nmf-sub` collapsible holding everything -- so
+    it reads like its neighbours and needed no new CSS or JavaScript.
+
+    Two things come free with those exact classes, and both would break if a
+    bare <details> were used instead. `dl-group` is what site.js listens on to
+    re-run clampDescriptions() when the section opens: a description has no
+    measurable height inside a closed <details>, so without it no card would
+    ever get its "Click to See More". And `nmf-sub` drops the top and bottom
+    borders the pastsel rows carry and aligns the summary marker.
+
+    The eyebrow is an <h2>, not the <span> three of those six use, because
+    every card title here is an <h3> -- the same reason Our Team's and Notable
+    Nantucket Women's are. That makes it match .section__head h2, the SUBTITLE
+    rule, so .nmf-featured joins the margin-top:0 list beside those two, and
+    the tight margin-bottom list with the other collapsible-subtitle sections.
+
+    The thumbnails stay loading="lazy", which now means they are not fetched
+    at all until the reader opens the section -- thirteen fewer requests on a
+    page load, and correct either way.
+    """
     cards = "\n".join(nl_episode(v, t, d) for v, t, d in NMF_FEATURED)
     return f"""<section class="section nmf-featured">
   <div class="wrap">
     <div class="section__head" data-reveal>
-      <span class="eyebrow"><span class="dot"></span>Featured Videos</span>
+      <h2 class="eyebrow"><span class="dot"></span>Featured Videos</h2>
     </div>
+    <details class="pastsel__year dl-group nmf-sub" data-reveal>
+      <summary>Watch Now</summary>
+      <div class="dl-group__body">
 {cards}
+      </div>
+    </details>
   </div>
 </section>"""
 
@@ -46104,36 +47011,370 @@ def nmf_aux_sponsors():
 {nxt}
     </div>"""
 
-# The section that closes the page. Until 2026-11-12 it carried the 35-logo
-# sponsor flyer; Frank asked that day for the six-disc TOP sponsor banner in
-# its place -- the same banner that stood higher up the page until he took it
-# off on 2026-11-07. The PNG he sent ("2026 Top Sponsors_2.png") is
-# byte-identical to image-originals/2026-top-sponsors.png, so the artwork was
-# already encoded and NMF_SPONSOR_LINKS' six measured discs still land on it;
-# nothing was re-measured, only re-checked by drawing the circles back on.
+# =====================================================================
+# 2026 SPONSORS -- the tiered sponsor wall
 #
-# It keeps this section's own heading and the .sponsor-flyer wrapper, which is
-# a layout class (centre, small top margin, rounded full-width image) and not
-# a statement about which artwork is inside -- the banner wants exactly the
-# same treatment the flyer wanted.
+# Frank rebuilt this section on 2026-12-15. Everything that stood in it
+# came out -- the six-disc top-sponsor banner, the "With Gratitude to the
+# Sponsors Who Power this Movement" subtitle and the additional-support
+# slideshow -- leaving the "2026 Sponsors" title over two subsections,
+# Business Sponsors and Individual Donors.
 #
-# The flyer is NOT deleted: NMF_FLYER_ART, NMF_FLYER_LINKS and
-# nmf_flyer_links() are kept unrendered above, so putting it back is one line
-# here and none of its 35 boxes has to be measured again.
+# NOTHING WAS DELETED to do it. nmf_sponsor_links(), nmf_flyer_links() and
+# nmf_aux_sponsors() are all still defined above and are simply no longer
+# called, the way the *_intro_section() functions are kept; so is
+# assets/2026-top-sponsors.webp, which the banner needs. Putting any of
+# them back is one line in this function.
+#
+# THE URLS ARE NOT NEW. All 35 are lifted from NMF_FLYER_LINKS above, where
+# each was probed and read one by one -- same sponsors, same sites -- so
+# none was re-confirmed here and none should be re-typed. Frank's 35 names
+# matched that list exactly, one for one.
+#
+# THE LOGOS ARE FRANK'S OWN FILES, from ~/My Drive/Website/NMF/Sponsor
+# Logos. He attached 36 of them over two messages on 2026-12-15; every
+# attachment was matched back to that folder by downscaled-pixel distance
+# (0.00-0.17 against a next-best of 12 or more), so the folder is the
+# source and the assets are encoded from it first-generation rather than
+# from the attachments. Copies are in image-originals/nmf-sponsor-logos/.
+#
+# TWO MEASURED THINGS DECIDE HOW A LOGO IS DRESSED, and neither was
+# eyeballed.
+#
+#   SHAPE. The card is a circle when the logo's TRIMMED bounding box is
+#   within 1.4:1 of square, a rounded rectangle otherwise -- 12 circles and
+#   23 rectangles. Trimmed, because several of these sit on a much larger
+#   transparent canvas (Optimize HR is 3847x923 inside its file) and the
+#   untrimmed ratio describes the canvas, not the mark. A rectangle's width
+#   is the stored factor below, min(max(ratio,1.5),2.6) -- so a wide
+#   lockup gets a wider card instead of shrinking to fit a fixed one, and
+#   the bound stops Sheltair's 9.83:1 from taking the whole row.
+#
+#   HOW BIG THE LOGO IS DRAWN INSIDE A CIRCLE. Not the inscribed SQUARE,
+#   which is only correct at ratio 1:1 and shrinks every other logo for no
+#   reason. It is the largest box of that logo's own ratio that fits the
+#   circle -- lh = 1/sqrt(1+ratio^2), lw = ratio*lh -- so Harborside's
+#   portrait lockup is drawn 0.789 of the card tall where the square rule
+#   gave it 0.68, and Lemon Press 0.753 wide against 0.68.
+#
+#   FIVE LOGOS ARE THE DISC THEMSELVES and take the whole card, lw = lh =
+#   1: Frank asked on 2026-12-15 for their own border to meet the card's,
+#   and a circle inscribed in a circle needs no inset at all. Four of them
+#   measure a solid ring of ink around 0.99 of their bounding box -- probe
+#   at a SINGLE radius and you will miss Nantucket Looms, whose ring is
+#   thin enough that 0.95 falls inside it. Cisco Brewers measures only 42%,
+#   because its boundary is a ring of LETTERS rather than a drawn rule.
+#   It was flush at 1 and 1 until Frank asked on 2026-12-15 for it to come
+#   in slightly; it sits at .94 now. That also takes its letter tips back
+#   inside the card -- at 1 they reached 1.011 of the radius, the only one
+#   of the five whose ink crossed its own circle by more than half a pixel.
+#
+#   HARBORSIDE ADVISORS IS IN FRANK'S SIX AND IS NOT FLUSH, because it
+#   cannot be: it is a ring with the mast breaking out of the top and the
+#   HARBORSIDE / Advisors wordmark sitting BELOW the ring, 247x317 trimmed.
+#   Scale it until the ring meets the card and the wordmark is outside the
+#   white entirely. It gets the inscribed-rectangle rule above instead,
+#   which is as close as the geometry goes.
+#
+#   CARD COLOUR. Three logos are white ink on transparency and would
+#   disappear on a white card. They were found by flood-filling the
+#   near-white pixels inwards from the border: white that the fill REACHES
+#   is exposed ink, white it cannot reach is fill enclosed by coloured ink
+#   and is perfectly safe. That distinction is the whole test, and a plain
+#   "how white is this logo" count gets it wrong in BOTH directions -- the
+#   SCA seal, the Inquirer seal, the White Elephant roundel and Pixel
+#   Perfect are 27-73% near-white and need nothing, because every one of
+#   those whites is enclosed. The three that fail measure 1355-3682 opaque
+#   white pixels with essentially all of them exposed.
+#
+# Copper Rose and ACK Gift Bags take their card colour out of Frank's own
+# "Logos_no trans" exports in that folder, read off the corners: the
+# brand's own backdrop rather than one invented here. Donna Elle has no
+# such export, so #2A4463 is a choice -- a deep slate in their own blue.
+# Its white lettering reads at 9.97:1 and the slate "dP" mark at 2.90:1.
+#
+# A dark card cannot also contrast with the page: this page's sky is
+# #02162A under a nebula reaching #09467C, so #2A4463 is 1.83:1 against it.
+# That is why every card carries a ring and a shadow -- on the 32 white
+# cards they are decoration, on these three they are what makes the card an
+# object rather than a hole. Do not take the ring off.
+#
+# (slug, name, url, original-legacy, shape, rect width factor,
+#  logo width, logo height as fractions of the card height, asset w, h)
+# The width factor is read only for a rectangle, the two fractions only for
+# a circle.
+NMF_SPONSOR_TIERS = [
+ ("new", "NEW Moon", [
+  ("siasconset-casino", "Siasconset Casino",
+   "https://www.sconsetcasino.com/",
+   True, "circle", 0, 1.0, 1.0, 439, 440),
+  ("lemon-press", "Lemon Press",
+   "https://www.lemonpressnantucket.com/",
+   True, "circle", 0, 0.753, 0.658, 331, 289),
+ ]),
+ ("blue", "Blue Moon", [
+  ("inquirer-and-mirror", "The Inquirer and Mirror",
+   "https://www.ack.net/",
+   True, "circle", 0, 1.0, 1.0, 380, 378),
+  ("white-elephant", "White Elephant",
+   "https://www.whiteelephantnantucket.com/",
+   False, "circle", 0, 1.0, 1.0, 380, 380),
+ ]),
+ ("full", "Full Moon", [
+  ("n-mag-current", "N Mag/Current",
+   "https://www.n-magazine.com/",
+   True, "circle", 0, 0.777, 0.63, 256, 208),
+  ("cisco-brewers", "Cisco Brewers",
+   "https://www.ciscobrewers.com/",
+   True, "circle", 0, 0.94, 0.94, 307, 310),
+  ("harborside-advisors", "Harborside Advisors",
+   "https://harborsideadv.com/",
+   False, "circle", 0, 0.615, 0.789, 203, 260),
+ ]),
+ ("half", "Half Moon", [
+  ("handy-dallaire", "Handy &amp; Dallaire Events",
+   "https://handydallaireevents.com/",
+   True, "rect", 2.6, 0, 0, 357, 65),
+  ("atlantic-east", "Atlantic East Nantucket Real Estate",
+   "https://nantucketrealestate.com/",
+   True, "rect", 2.6, 0, 0, 357, 84),
+  ("nantucket-wine-food", "Nantucket Wine &amp; Food Festival",
+   "https://nantucketwinefestival.com/",
+   False, "rect", 2.6, 0, 0, 357, 99),
+  ("little-saints", "Little Saints",
+   "https://littlesaints.com/",
+   False, "rect", 1.85, 0, 0, 217, 117),
+  ("nantucket-wellness", "Nantucket Wellness Festival",
+   "https://nantucketwellnessfestival.com/",
+   False, "rect", 2.6, 0, 0, 352, 117),
+  ("a-safe-place", "A Safe Place",
+   "https://asafeplacenantucket.org/",
+   False, "rect", 2.07, 0, 0, 242, 117),
+  ("a-sharpe-point", "A Sharpe Point",
+   "https://www.ackartgallery.com/",
+   False, "circle", 0, 0.73, 0.684, 146, 137),
+  ("nantucket-cultural-district", "Nantucket Cultural District",
+   "https://nantucketculturaldistrict.org/",
+   False, "rect", 1.96, 0, 0, 229, 117),
+ ]),
+ ("crescent", "Crescent Moon", [
+  ("donna-elle", "Donna Elle Design",
+   "https://donnaelle.com/",
+   True, "rect", 2.13, 0, 0, 209, 98),
+  ("charity-grace", "Charity Grace Photography",
+   "https://www.charitygracephotography.com/",
+   True, "circle", 0, 0.624, 0.781, 105, 131),
+  ("bpc-architecture", "BPC Architecture",
+   "https://bpc-architecture.com/",
+   True, "rect", 1.51, 0, 0, 149, 98),
+  ("ack-gift-bags", "ACK Gift Bags &amp; Events",
+   "https://ackgiftbags.com/",
+   False, "circle", 0, 0.707, 0.707, 119, 119),
+  ("copper-rose", "The Copper Rose",
+   "https://thecopperrosenantucket.com/",
+   "Legacy", "rect", 2.42, 0, 0, 238, 98),
+  ("daybreak", "DayBreak Nantucket",
+   "https://daybreaknantucket.com/",
+   False, "rect", 2.6, 0, 0, 291, 98),
+  ("nantucket-dance-theater", "Nantucket Dance Theater",
+   "https://nantucketdancetheater.org/",
+   False, "circle", 0, 0.7, 0.714, 118, 120),
+  ("shorepoint", "Shorepoint Advisory Group",
+   "https://shorepointadvisorygroup.com/",
+   "Legacy", "rect", 2.6, 0, 0, 300, 81),
+  ("bycasendra", "ByCasendra massage and artistry",
+   "https://bycasendra.massagetherapy.com/",
+   False, "rect", 2.6, 0, 0, 300, 45),
+ ]),
+ ("wolf", "Wolf Moon", [
+  ("bigelow", "Bigelow Investment Advisors",
+   "https://www.bigelowadvisors.com/",
+   True, "rect", 2.6, 0, 0, 257, 58),
+  ("commonwealth", "Commonwealth",
+   "https://commonwealthnantucket.com/",
+   True, "rect", 2.6, 0, 0, 257, 56),
+  ("florabundant", "Florabundant",
+   "https://florabundantnantucket.com/",
+   True, "rect", 2.6, 0, 0, 257, 36),
+  ("monarch", "Monarch Face &amp; Body",
+   "https://monarchnantucket.com/",
+   True, "rect", 2.6, 0, 0, 257, 70),
+  ("nalu", "Nalu Nantucket",
+   "https://nalunantucket.com/",
+   True, "rect", 1.51, 0, 0, 127, 84),
+  ("nantucket-looms", "Nantucket Looms",
+   "https://www.nantucketlooms.com/",
+   True, "circle", 0, 1.0, 1.0, 144, 144),
+  ("optimize-hr", "Optimize HR",
+   "https://www.optimizehrllc.com/",
+   True, "rect", 2.6, 0, 0, 257, 62),
+  ("the-palms", "The Palms Bookkeeping Services",
+   "https://thepalmsbookkeepingservices.com/",
+   True, "rect", 2.6, 0, 0, 257, 40),
+  ("pixel-perfect", "Pixel Perfect",
+   "https://pixelperfectnantucket.zenfolio.com/",
+   True, "rect", 2.6, 0, 0, 257, 72),
+  ("sign-here", "Sign Here Nantucket",
+   "https://signherenantucket.com/",
+   True, "rect", 1.75, 0, 0, 147, 84),
+  ("sheltair", "Sheltair",
+   "https://sheltairaviation.com/",
+   True, "rect", 2.6, 0, 0, 257, 26),
+ ]),
+]
+
+# The three measured above. Keyed by slug so the table above stays one
+# shape for all 35.
+NMF_SPONSOR_CARD_BG = {
+    "copper-rose":   "#AB968B",   # the brand's own backdrop, off their flattened export
+    "ack-gift-bags": "#75909F",   # likewise
+    "donna-elle":    "#2A4463",   # no flattened export exists; chosen, see above
+}
+
+# Frank's wording, 2026-12-15, with only the typography normalised: he
+# opened both notes with a closing curly quote, and the site's quotes are
+# entities. The grammar is his and is left alone.
+NMF_LEGACY_NOTE = (
+    "&ldquo;Original Legacy&rdquo; is a title for business donors that made a "
+    "3 year financial commitment at the inception of NEW Moon Fest. Generous "
+    "business that make this commitment anytime may earn the title of "
+    "&ldquo;Legacy&rdquo;.")
+
+NMF_DONOR_NOTE = (
+    "&ldquo;Legacy Original Founder Society&rdquo; is a title for donors who "
+    "made a 5 year financial commitment at the inception of NEW Moon Fest. "
+    "Generous individuals who make this commitment anytime may earn the title "
+    "of &ldquo;Legacy Sponsors&rdquo;.")
+
+# ONE heading over all five tiers. It was two until 2026-12-15, when Frank
+# asked for the text "Star Contributors" to be removed; that heading had
+# carried "Up to $499" alone, so taking it away leaves every tier under
+# "Legacy Original Founder Society". Frank took the asterisk off both the
+# heading and the note under the tiers on 2026-12-18 -- it was a footnote
+# marker pairing the two, and with one heading left there is nothing for
+# it to disambiguate. The structure is still a LIST of
+# groups rather than a single list of tiers, because the renderer counts
+# the type ladder across groups and a second heading may come back.
+#
+# A couple given as a couple is ONE donor entry, not two: the renderer joins
+# a tier's entries with commas, so "Suellen Ward &amp; John Copenhaver" has to
+# stay a single string or the page lists them separately. Both couples on the
+# wall are joined with an ampersand -- that one was spelled with "and" until
+# Frank changed it on 2026-12-18, the day after the Getters went in with "&".
+# The names inside a tier are in his order, not sorted.
+NMF_DONOR_GROUPS = [
+    ("Legacy Original Founder Society", [
+        ("$15,000 &ndash; $19,999", ["Karen Keelan"]),
+        ("$10,000 &ndash; $14,999", ["Lisa Soeder",
+                                     "Lisa &amp; Michael Getter"]),
+        ("$5,000 &ndash; $9,999",   ["Jill Karp", "Stephanie Serra"]),
+        ("$500 &ndash; $4,999",     ["Suellen Ward &amp; John Copenhaver",
+                                     "Judy Greenberg Seinfeld", "Maria Roach",
+                                     "Donna Elle", "Karen Bloomfield",
+                                     "Kathy Stevens"]),
+        ("Up to $499",              ["Margret Thompson"]),
+    ]),
+]
+
+
+def nmf_sponsor_card(sp):
+    """One sponsor: the logo in its card, and the Original Legacy line.
+
+    The <a> has no text of its own, so the logo's alt IS the link's name --
+    the same arrangement the partner tiles use.
+    """
+    slug, name, url, legacy, shape, wf, lw, lh, iw, ih = sp
+    st = []
+    if shape == "rect":
+        st.append("--spon-w:%s" % wf)
+    else:
+        st.extend(["--spon-lw:%s" % lw, "--spon-lh:%s" % lh])
+    if slug in NMF_SPONSOR_CARD_BG:
+        st.append("--spon-bg:%s" % NMF_SPONSOR_CARD_BG[slug])
+    style = ' style="%s"' % ";".join(st) if st else ""
+    # The legacy field is False, True or a caption of its own. True means
+    # "Original Legacy", the 3-year commitment made at the festival's
+    # inception, which is what 21 of the cards carry. A string is printed as
+    # given, which is how "Legacy" -- NMF_LEGACY_NOTE's title for the same
+    # commitment made at any time -- reaches Copper Rose and Shorepoint
+    # (Frank, 2026-12-18). The two titles are different things, so this is a
+    # second caption rather than a second flag.
+    cap = ('\n        <span class="spon-legacy">%s</span>'
+           % ("Original Legacy" if legacy is True else legacy)) if legacy else ""
+    return (
+        '      <li class="spon-item">\n'
+        '        <a class="spon-card spon-card--%s" href="%s" target="_blank"'
+        ' rel="noopener"%s>\n'
+        '          <img src="assets/nmf-sp-%s.webp?v=%s" width="%d" height="%d"'
+        ' alt="%s" loading="lazy" decoding="async">\n'
+        '        </a>%s\n'
+        '      </li>'
+        % (shape, url, style, slug, ASSET_VER, iw, ih, name, cap))
+
+
+def nmf_sponsor_tiers_html():
+    out = []
+    for key, label, sponsors in NMF_SPONSOR_TIERS:
+        cards = "\n".join(nmf_sponsor_card(s) for s in sponsors)
+        out.append(
+            '    <div class="spon-tier spon-tier--%s">\n'
+            '      <h4 class="spon-tier__name">%s</h4>\n'
+            '      <ul class="spon-row">\n%s\n      </ul>\n'
+            '    </div>' % (key, label, cards))
+    return "\n".join(out)
+
+
+def nmf_donor_groups_html():
+    out = []
+    rank = 0
+    for head, tiers in NMF_DONOR_GROUPS:
+        rows = []
+        for amt, names in tiers:
+            rank += 1          # counts every rung, rendered or not
+            if not names:
+                continue
+            rows.append(
+                '        <li class="dtier dtier--%d">\n'
+                '          <p class="dtier__amt">%s</p>\n'
+                '          <p class="dtier__names">%s</p>\n'
+                '        </li>' % (rank, amt, ", ".join(names)))
+        if not rows:
+            continue
+        out.append(
+            '    <h4 class="spon-donors__head">%s</h4>\n'
+            '    <ul class="dtier-list">\n%s\n    </ul>'
+            % (head, "\n".join(rows)))
+    return "\n".join(out)
+
+
+# The eyebrow is an <h2> rather than the usual <span>, so that the two
+# subsection names can be <h3> and the tier names <h4> without skipping a
+# level. That puts it on .section__head h2 -- the SUBTITLE rule -- so
+# .nmf-sponsors2026 joins the margin-top:0 list in styles.css beside
+# .nmf-team and .nmf-women, which are there for exactly this reason.
+#
+# The two notes are italicised in CSS and not wrapped in <em>: <em> gives a
+# screen reader vocal stress for the length of a whole paragraph, which is
+# the same reason book titles on the Book Festival page are <cite>.
 def nmf_sponsors2026_section():
-    return f"""<section class="section nmf-sponsors2026">
+    return """<section class="section nmf-sponsors2026">
   <div class="wrap">
-    <div class="section__head" data-reveal>
-      <span class="eyebrow"><span class="dot"></span>2026 Sponsors</span>
-      <h2>With Gratitude to the Sponsors Who Power this Movement</h2>
+    <div class="section__head section__head--tight" data-reveal>
+      <h2 class="eyebrow"><span class="dot"></span>2026 Sponsors</h2>
     </div>
-    <div class="sponsor-map sponsor-flyer" data-reveal>
-      <img src="assets/2026-top-sponsors.webp?v={ASSET_VER}" alt="Thank you to all our sponsors, especially Lemon Press, SCA, The Inquirer and Mirror, White Elephant Nantucket, Cisco Brewers, N Magazine and Nantucket Current">
-{nmf_sponsor_links()}
+    <div class="spon-sub" data-reveal>
+      <h3 class="spon-sub__head">Business Sponsors</h3>
+      <p class="spon-note">%s</p>
+%s
     </div>
-{nmf_aux_sponsors()}
+    <div class="spon-sub" data-reveal>
+      <h3 class="spon-sub__head">Individual Donors</h3>
+      <p class="spon-note">%s</p>
+%s
+    </div>
   </div>
-</section>"""
+</section>""" % (NMF_LEGACY_NOTE, nmf_sponsor_tiers_html(),
+                 NMF_DONOR_NOTE, nmf_donor_groups_html())
 
 
 # The festival's people, as Frank supplied them on 2026-11-08. A group is
@@ -47596,6 +48837,9 @@ AUCTION_PARTNERS_2026 = [
     ("Wheat",
      "Casual luxury apparel for women and men",
      "https://www.thewheatcollection.com/"),
+    ("White Elephant",
+     "A waterfront hotel on the edge of Nantucket Harbor",
+     "https://www.whiteelephantnantucket.com/"),
     ("Winnetu Oceanside Resort",
      "Oceanside resort in Edgartown on Martha&rsquo;s Vineyard",
      "https://www.winnetu.com/"),
@@ -47831,7 +49075,7 @@ AUCTION_PARTNERS_2025 = [
     ("The Westmoor Club",
      "Private island club: sports, dining, and family programs",
      "https://thewestmoorclub.com/"),
-    ("White Elephant Hotel",
+    ("White Elephant",
      "A waterfront hotel on the edge of Nantucket Harbor",
      "https://www.whiteelephantnantucket.com/"),
     ("Young&rsquo;s Bicycle Shop",
@@ -47869,13 +49113,67 @@ AUCTION_NOTE = (
 # business name, since "Info at ..." would not.
 LINK_PREPOSITION = {"Shop": "at", "Info": "about", "Contact": ""}
 
+def auction_the_order(partners):
+    """File a leading "The" under the next word, without touching anything else.
+
+    The site's convention is label_key()'s -- "The Cranberry Bogs" under C,
+    Frank 2026-10-25 -- and the two auction years had drifted apart: 2025 filed
+    "The Chanticleer" under C while 2026 grouped every "The ..." together under
+    T. Frank asked on 2026-12-17 for the two to agree.
+
+    Only the "The ..." entries move. Every other entry keeps the order it is
+    written in, deliberate hand-filings included: "Nantucket Bookworks" sits
+    under B and "Laurie Richards Pixel Perfect" under P. A blanket sort would
+    undo both, and would also put "Donata Vita" ahead of "D&Ocirc;EN", since
+    casefolding leaves the circumflex sorting after a plain o.
+
+    **Position against the list's sorted spine, not against its neighbours.**
+    Those hand-filings are precisely the entries that break the list's own
+    order, so either naive scan is thrown by one: taking the first entry that
+    sorts after the newcomer stops early at "Nantucket Bookworks", and taking
+    the last that sorts at or before it runs on to "Laurie Richards Pixel
+    Perfect" and drops "The Lynx" into the P region. So the spine -- the
+    longest run of entries that is in label_key order, outliers excluded -- is
+    what the newcomer is measured against, and it lands before the first spine
+    entry that sorts after it.
+    """
+    out = [p for p in partners if not p[0].lower().startswith("the ")]
+    keys = [label_key(p[0]) for p in out]
+    # Longest non-decreasing subsequence of keys: the list's own sorted spine.
+    best = [1] * len(keys)
+    prev = [-1] * len(keys)
+    for i in range(len(keys)):
+        for j in range(i):
+            if keys[j] <= keys[i] and best[j] + 1 > best[i]:
+                best[i], prev[i] = best[j] + 1, j
+    spine = []
+    if keys:
+        i = max(range(len(keys)), key=lambda n: best[n])
+        while i != -1:
+            spine.append(i)
+            i = prev[i]
+        spine.reverse()
+    for partner in partners:
+        if not partner[0].lower().startswith("the "):
+            continue
+        key = label_key(partner[0])
+        at = len(out)
+        for i in spine:
+            if keys[i] > key:
+                at = i
+                break
+        out.insert(at, partner)
+        keys.insert(at, key)
+        spine = [i + 1 if i >= at else i for i in spine]
+    return out
+
 def auction_partner_rows(partners):
     """One row per partner: name, what they sell, and a link out to them.
 
     A partner may carry a fourth field to override the "Shop" link text, for
     one whose page is somewhere to read about them rather than to buy."""
     rows = []
-    for partner in partners:
+    for partner in auction_the_order(partners):
         name, what, url = partner[:3]
         label = partner[3] if len(partner) > 3 else "Shop"
         if not url:
@@ -63161,6 +64459,33 @@ AGENDA_2026_12_01 = (
  "</ol>"
 )
 
+AGENDA_2026_12_15 = (
+ "<p>Tuesday, December 15, 2026 at 6:00 PM &mdash; held as a hybrid meeting in the Large Group "
+ "Instruction Room at Nantucket High School, 10 Surfside Road.</p>"
+ "<ol>"
+ "<li>Call to order</li>"
+ "<li>Welcome and approval of agenda</li>"
+ "<li>Announcement: this meeting is being audio and video recorded</li>"
+ "<li>Public Comment</li>"
+ "<li>Superintendent&rsquo;s Update"
+   "<ol><li>MASS/NSDC Senior Awards</li><li>Additional Updates</li></ol></li>"
+ "<li>Presentations and discussions of issues to the Committee"
+   "<ol><li>Vision Clinic Update - Kelsey Perkins, NHS School Nurse &amp; Sarah Kirk, Central "
+   "Registrar</li><li>Seal of Biliteracy Update - Barbara Cohen, EL Director</li><li>Annual Report "
+   "- Superintendent Elizabeth Hallett</li></ol></li>"
+ "<li>Committee discussions and votes to be taken"
+   "<ol><li>Vote to approve the donation from Island Farm Foundation to the Nantucket Community "
+   "School for $5,000, to be used for ACKVenture Camp scholarships</li><li>Vote to approve the "
+   "November 17, 2026 Meeting Minutes</li><li>Vote to approve Transfers &amp; "
+   "Invoices</li></ol></li>"
+ "<li>Student Council Representative - Natalie Penkova</li>"
+ "<li>Sub-Committee/Work Group Report</li>"
+ "<li>Agenda for the next meeting - January 5, 2027 - Workshop, Superintendent Presentation of "
+ "Evidence</li>"
+ "<li>Adjournment</li>"
+ "</ol>"
+)
+
 # Agendas for the 2025-26 School Committee meetings, pulled as plain text from the
 # town's CivicClerk portal (category 140) and converted to the same nested list the
 # hand-entered 2026-27 agendas use. Where a date had both an executive session and a
@@ -65445,6 +66770,38 @@ NPS_COMMITTEE = {
   "representative raises content filtering that blocks New York Times articles and YouTube videos "
   "set for assignments.",
   None, None, AGENDA_2026_12_01),
+ ("F0BcAXq3nYg", "Dec. 15th, 2026 School Committee",
+  "A mobile vision clinic update takes the longest, about twenty minutes. State screening is "
+  "mandated every year in grades 1 through 5 and once each in middle and high school, and since "
+  "2024 sixty-five students at the high school and the Cyrus Peirce Middle School have failed a "
+  "routine screening, with eighty-seven more at the intermediate and elementary schools &mdash; "
+  "over a hundred students against a single optometrist on the island. A $35,000 gift within a "
+  "larger grant paid for a visiting clinic: of about seventy-five students initially identified, "
+  "sixty were accommodated, fifty-five were seen, and fifty-one were given free pairs of glasses. "
+  "Two providers traded off, a new group came down about every twenty minutes and each "
+  "comprehensive exam ran twenty to thirty minutes, covering pressure, color vision and binocular "
+  "vision. The qualifying factor was a failed district screening. Myopia is the condition most "
+  "often found, and the advice given for slowing it is two hours a day outdoors, a break every "
+  "twenty minutes, less screen time and more distance from a device. A Seal of Biliteracy update "
+  "runs about ten minutes and gives the program&rsquo;s whole history: eight students tested in "
+  "its first year, 2023-24, five earning the seal, in Russian, Portuguese and Spanish; forty-six "
+  "tested the next year and thirty-seven earned it; and in 2025-26, across Bulgarian, Spanish, "
+  "Polish, Russian, Thai, Portuguese, Ukrainian and French, thirty-nine tested and thirty-one "
+  "earned it. Three criteria have to be met, and the state has since raised the English language "
+  "arts MCAS threshold above the partially meets score of 472 and narrowed the window in which a "
+  "student may test. This year&rsquo;s languages so far are Spanish, Bulgarian, French, "
+  "Portuguese and Lithuanian, together with one newly recognized language for which tests are "
+  "only now being written, and which several committee members welcome as long overlooked. The "
+  "superintendent&rsquo;s update opens the meeting with the state superintendents&rsquo; "
+  "association academic excellence award, given to one student in the top five percent of the "
+  "senior class, and a run of holiday events. The annual report draws a suggestion that each "
+  "year&rsquo;s edition carry a short paragraph of that year&rsquo;s notable moments. Votes "
+  "follow on a $5,000 Island Farm Foundation donation to the Nantucket Community School for "
+  "ACKVenture Camp scholarships, the November 17th minutes, and transfers and invoices. The "
+  "student representative is absent, the policy sub-committee holds its proposed changes for a "
+  "later meeting, and the January 5th meeting becomes a workshop for the superintendent&rsquo;s "
+  "presentation of evidence, with the final evaluation on January 19th.",
+  None, None, AGENDA_2026_12_15),
  ],
 }
 
@@ -65916,6 +67273,31 @@ WHALER_WORD = {
   "entertainment listings, a community service update on a food pantry mural and the Stroll "
   "Holiday House Tour, a Wampanoag and Thanksgiving trivia question and a word-on-the-street "
   "segment close the episode."),
+ ("CICqTswGbm4", "Episode 4, Dec. 10th, 2026",
+  "The Thursday after Stroll weekend opens with a recap of it: students taking SATs, working in "
+  "restaurants and retail, performing in concerts and the Nutcracker, volunteering downtown and "
+  "competing all over the island. Announcements cover December Delight this coming weekend, "
+  "where senior attendance and shifts are mandatory and the sale runs from 9:00 to 3:00; a "
+  "dessert cabaret by the Accidentals and Naturals next Wednesday, with tickets at the front "
+  "office; the Festival of Trees at the Whaling Museum through December; a trivia club meeting; "
+  "the Poetry Out Loud competition, open to every high school student, with memorized poems "
+  "performed on December 16th; the return of Teens on Ice from December 11th with free skating "
+  "and pizza; registration for the winter program, open to students at least fifteen years and "
+  "nine months old by the first day of class; a call for Veritas writers and photographers; the "
+  "Smart Pass rule and the requirement that phones stay in an advisory room or a locked pouch; "
+  "yearbook superlative forms and photographs due by Monday, with books on sale at $65; and "
+  "birthday shoutouts. The sports roundup opens the winter season. Boys basketball won all three "
+  "of its twenty-minute scrimmages and plays its first regular season game away on December "
+  "10th. Girls basketball won its road scrimmage and travels for its opener on December 11th, "
+  "its captains aiming to cut turnovers, build chemistry and make use of more depth than the "
+  "team has had. Girls hockey begins under a new head coach with a home opener at the island "
+  "rink on December 12th, and boys hockey travels to the mainland on December 10th. The swim "
+  "team also has a new head coach and competes in a relay carnival on December 12th after a meet "
+  "on December 10th. Indoor track opens with a meet on December 10th and a match against "
+  "Martha&rsquo;s Vineyard on December 15th. Sideline interviews ask winter athletes how the "
+  "first practices have gone and which opponent they most want to beat. A candy-catching game, "
+  "the answer to a trivia question about Santa&rsquo;s reindeer and a note that Friday is the "
+  "halfway point of the second quarter close the episode."),
  ],
 }
 
@@ -67224,7 +68606,94 @@ CPS_PULSE = {
   "and several struck by ships among the known causes. There is no episode next week for the "
   "Thanksgiving holiday."),
  ("YlKRI7i9CTA", "Episode 9, Dec. 4th, 2026",
-  "Video description coming soon."),
+  "The top story is a hunting accident near Almanac Pond Road the previous afternoon. A hunter "
+  "was shot in the shoulder on a group hunting trip and taken by ambulance to Nantucket Cottage "
+  "Hospital at about 3 p.m. in serious condition. The police have released no name, and the "
+  "state&rsquo;s shotgun deer season had opened two days earlier. Former President Joe Biden "
+  "returned to the island over Thanksgiving break on November 22nd, having dinner at the "
+  "Brotherhood of Thieves, signing copies of a memoir published days earlier at Nantucket "
+  "Bookworks and attending the Main Street tree lighting. The 25th Cold Turkey Plunge drew a "
+  "crowd in festive costume into the water at Children&rsquo;s Beach, followed by food and a "
+  "live turkey. A student council meeting on Monday will plan the January snowball dance. The "
+  "sports desk reports that Cyrus Peirce boys and girls basketball begins Monday. It also covers "
+  "the Patriots beating the Chargers 35&ndash;10 before facing the first-place Bills, the "
+  "Celtics fifth in the NBA, the Bruins third and at home to Detroit, and Alabama&rsquo;s loss "
+  "to Auburn, which may keep it out of a college football playoff beginning December 18th. A "
+  "special report gives the standings in the Dominican Republic&rsquo;s winter baseball league "
+  "and an unconfirmed signing rumor. The politics segment covers President Trump&rsquo;s trip to "
+  "China, a summit with Putin and Xi Jinping on nuclear weapons and the war in Ukraine, "
+  "President Zelenskyy&rsquo;s objection that the proposed cease-fire terms penalize Ukraine "
+  "unfairly, and Jensen Huang&rsquo;s reinstatement as chief executive of Nvidia. The movie "
+  "reviewer gives <cite>Home Alone</cite> 4.5 out of five. The entertainment report runs through "
+  "the Christmas Stroll opening today, <cite>Elf Jr.</cite> at the Dreamland, the "
+  "weekend&rsquo;s films, the last day of the Historical Association&rsquo;s Festival of Wreaths "
+  "at the Macy Warehouse and Nantucket Dance Theater&rsquo;s <cite>The Nutcracker</cite> at the "
+  "high school on Sunday. The forecast is for rain tonight and a breezy, cooler weekend. The "
+  "episode closes on a car into the Lemon Press on Tuesday, the Woods Hole ferry running aground "
+  "over the break and going to Fairhaven for hull repairs, and a two-month-old pig loose in "
+  "Polpis."),
+
+ ("3z0u4OxbFhM", "Episode 10, Dec. 11th, 2026",
+  "The top story is Nantucket-branded toilet paper, sold at the Christmas Stroll market the "
+  "previous weekend in wrapped and decorated rolls at $5 each, an estimated 5,000 of them in a few "
+  "hours, with the company expected back for the 2027 Daffodil Festival. The island&rsquo;s drought "
+  "is reported to be worsening and water levels declining, which will mean tighter irrigation "
+  "restrictions on automatic systems over the summer, aimed at saving an estimated 100 million "
+  "gallons. The sports desk congratulates everyone who turned out for Cyrus Peirce boys and girls "
+  "basketball tryouts, and covers the Patriots&rsquo; upset of the Bills, 26&ndash;24 behind their "
+  "backup quarterback, which puts them back in the wild card conversation. In the college "
+  "conference championships Georgia beat Texas 34&ndash;7, Utah took the Big 12 and Miami beat Wake "
+  "Forest 34&ndash;21 for the ACC title, with the college football playoff beginning December 18th. "
+  "A special report explains why major league clubs let their players appear in the Dominican "
+  "Republic&rsquo;s winter league. The entertainment report marks the end of Christmas Stroll, "
+  "thanks the casts of <cite>Elf Jr.</cite> and <cite>The Nutcracker</cite>, and runs through the "
+  "Festival of Trees continuing at the Whaling Museum, its trees decorated by local artists, "
+  "businesses and community members, and a holiday fundraiser for the high school class of 2027 "
+  "with raffles, auctions, local vendors, baked goods, photos with Santa and children&rsquo;s "
+  "activities. The politics segment returns to a possible government shutdown: Senate Democrats "
+  "blocked a Republican funding plan on Wednesday ahead of Friday&rsquo;s deadline, objecting that "
+  "they had not seen all the details, while the House passed a temporary bill 344&ndash;77 that "
+  "would keep the government open through March 19th. The movie reviewer gives <cite>A Boy Called "
+  "Christmas</cite> 3.7 out of five. The forecast is light rain and the upper 40s today, then "
+  "sunshine and winds to 21 miles per hour on Saturday. The episode closes on the plans discussed "
+  "for the Milestone Rotary &mdash; a second lane, Ticcoma Way extended to Lovers Lane and a "
+  "connection to Old South Road &mdash; and on the question of how much more of the island there "
+  "would then be to maintain, and then on a reel of bloopers."),
+ ("Yo3RREp47Ec", "Episode 11, Dec. 18th, 2026",
+  "The top story is Netflix&rsquo;s decision not to make a second season of <cite>The Perfect "
+  "Couple</cite>, the mystery series filmed around Nantucket, which would have been based on Elin "
+  "Hilderbrand&rsquo;s <cite>Swan Song</cite>; Peacock has renewed <cite>The Five-Star "
+  "Weekend</cite> for a second season after its first became a hit. The Steamship Authority is "
+  "having trouble finding a buyer for the MV Governor, a 1954 ferry now used mostly as a backup "
+  "boat: nobody met the $25,000 minimum asking price before the December 8th deadline, a broker "
+  "is to be hired, and the alternatives discussed are selling it for parts or sinking it as an "
+  "artificial reef. The boat was bought in 1997 for $1, and its next major maintenance check, due "
+  "in 2028, could be costly. The authority has also disclosed that the MV Woods Hole suffered "
+  "major damage hitting a channel marker near Hyannis on November 23rd, with extremely low tides "
+  "and operator error both playing a part; repairs are put at about $32,500 and the ferry has "
+  "been out of service since, with the work scheduled for January. The sports desk reports that "
+  "Cyrus Peirce boys and girls basketball played their first regular-season games on Thursday, "
+  "with the scores to come next week, and covers the Celtics beating San Antonio 94&ndash;84 to "
+  "win the Emirates NBA Cup with Jayson Tatum named tournament MVP, the Patriots&rsquo; "
+  "10&ndash;9 home loss to the Vikings before traveling to Kansas City on Monday night, and the "
+  "college football playoff opening tonight with Indiana against BYU. A special report gives the "
+  "standings and recent results in the Dominican Republic&rsquo;s winter baseball league, where "
+  "the Estrellas Orientales lead at 28&ndash;16. Announcements include the school&rsquo;s sixth "
+  "annual holiday elf hunt in the library on Monday morning. The entertainment report marks a "
+  "&ldquo;Doomsday weekend&rdquo; at the Dreamland, with <cite>Dune Part Three</cite> and "
+  "<cite>Avengers: Doomsday</cite> both playing and a screening of <cite>The Polar Express</cite> "
+  "with a visit from Santa, and runs through the Festival of Trees at the Whaling Museum until "
+  "December 31st, Teens on Ice and weekend public skating at the rink, and the fairgrounds&rsquo; "
+  "final Christmas concert on Saturday evening. A storytelling segment closes the month&rsquo;s "
+  "theme with a comic account of Santa Claus, and next month&rsquo;s theme is given as coming of "
+  "age. The forecast is light rain and the low 40s today, a chilly and partly cloudy Saturday and "
+  "sunshine on Sunday. In state news, Massachusetts lawmakers have sent the governor a bill "
+  "banning student cell phone use throughout the school day from next September and limiting "
+  "social media use for children under 14; the island already has a bell-to-bell policy using "
+  "Yondr pouches, and a survey found nine in ten Nantucket teachers noticing fewer phone "
+  "distractions and better classroom learning. The episode closes on rising COVID-19 cases in "
+  "Massachusetts as a new variant spreads, with more than 1,100 positive tests in the last week "
+  "of November, and on this being the last broadcast of 2026."),
  ],
 }
 
@@ -69533,6 +71002,15 @@ WPI_PRESENTATIONS = {
    "into housing, for the Housing Department; a camp alumni database and outreach plan for "
    "the Maria Mitchell Association; and verifying the Fire Department&rsquo;s hydrant "
    "records so crews can find water in an emergency.")],
+ 2026: [("-rZ1oLl7m08", "Nantucket Project Center Presentations &ndash; 2026",
+   "Under the center&rsquo;s new director, five teams present the term&rsquo;s projects: a "
+   "resiliency hub to protect the island&rsquo;s heritage buildings and collections from "
+   "flooding, for the Nantucket Historical Association; ways to raise summer revenue from "
+   "the Our House teen center&rsquo;s building while its term-time programs pause, with a "
+   "youth employment element; compliance with and enforcement of the downtown sidewalk "
+   "regulations, for the town; an updated GIS layer mapping 219 catch basins and other "
+   "stormwater assets, for the town&rsquo;s stormwater division; and a photovoice study of "
+   "residents living with food insecurity, for Nourish Nantucket.")],
 }
 
 WPI_NAME = "Worcester Polytechnic Institute: Nantucket Project"

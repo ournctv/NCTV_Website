@@ -56,6 +56,101 @@ function wireNav(nav){
 /* ---------- footer year ----------
    The footer is built into every page, so only the year can go stale between
    builds. That one word is all JavaScript touches here. */
+/* ---------- fundraiser countdown (home) ----------
+   The title leads with the days left until the campaign closes. build.py
+   writes a number in, and this corrects it for the day the page is actually
+   being read -- the same job refreshFooterYear() does below for the footer.
+
+   The count is measured in NEW YORK time whatever the reader's own clock
+   says: both dates are reduced to a plain calendar date there and compared
+   as UTC midnights, so the answer is a whole number of days and no daylight
+   saving change can shift it.
+
+   Once the deadline arrives the whole block goes -- Frank, 2026-12-14. A
+   build made on or after that date omits it to begin with; this is what
+   retires it on a page that was built earlier and has not been rebuilt
+   since, which is the ordinary case for a site that is not rebuilt daily.
+   It runs before initReveal(), and [data-reveal] starts at opacity:0, so the
+   section is removed before anything has made it visible: no flash of a
+   campaign that has closed.
+
+   Anything unexpected -- a missing span, a bad date, no Intl time zone data
+   -- leaves the built-in number alone rather than showing a wrong one. */
+function initFundraiserDeadline(){
+  const el = document.querySelector(".fundraiser__count[data-countdown-to]");
+  if(!el) return;
+  const target = el.getAttribute("data-countdown-to");
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(target)) return;
+  let today;
+  try{
+    const parts = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",
+      year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    const get = t => parts.find(p => p.type === t).value;
+    today = get("year") + "-" + get("month") + "-" + get("day");
+  }catch(e){ return; }
+  const ms = Date.parse(target + "T00:00:00Z") - Date.parse(today + "T00:00:00Z");
+  if(!isFinite(ms)) return;
+  const days = Math.round(ms / 86400000);
+  if(days <= 0){
+    const section = el.closest(".fundraiser");
+    if(section) section.remove();
+    return;
+  }
+  const text = days + (days === 1 ? " Day" : " Days");
+  if(el.textContent !== text) el.textContent = text;
+}
+
+/* ---------- a news card with a removal date ----------
+   The carousel's own fourteen-day expiry runs at BUILD time, which is enough
+   for an ordinary card: the site is rebuilt most days, so one leaves within a
+   day of its date. It is not enough for a card whose removal day Frank has
+   named, because the day he named can fall while nobody is building -- the
+   holiday-closure card is due off on 1/3/27 and the office is shut until the
+   4th. So a card carrying until= states it in the markup too and this takes
+   it off a page that was built earlier, the same two-sided arrangement
+   initFundraiserDeadline() uses on the campaign block.
+
+   It runs BEFORE initNewsreel(), which reads its slides and copies out of the
+   DOM -- so by the time the reel is wired the card is simply not there and
+   every index, label and peek describes what is really left. Doing it
+   afterwards would mean re-indexing a running reel instead. */
+function initNewsExpiry(){
+  const dated = [...document.querySelectorAll("[data-news-until]")];
+  if(!dated.length) return;
+  let today;
+  try{
+    const parts = new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",
+      year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+    const get = t => parts.find(p => p.type === t).value;
+    today = get("year") + "-" + get("month") + "-" + get("day");
+  }catch(e){ return; }
+  // Both sides compare two UTC midnights built from two date strings, so a
+  // DST boundary inside the span cannot move the answer by a day.
+  const now = Date.parse(today + "T00:00:00Z");
+  if(!isFinite(now)) return;
+  let dropped = false;
+  dated.forEach(el => {
+    const until = el.getAttribute("data-news-until");
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(until)) return;
+    const gone = Date.parse(until + "T00:00:00Z");
+    // Gone ON the day, not after it -- "On 1/3/27 starts, please remove".
+    if(isFinite(gone) && now >= gone){ el.remove(); dropped = true; }
+  });
+  if(!dropped) return;
+  const box = document.querySelector("[data-newsreel]");
+  if(!box) return;
+  const slides = [...box.querySelectorAll(".newsreel__slide")];
+  const copies = [...box.querySelectorAll(".newsreel__copy")];
+  // The "N of M" labels and is-current were baked in by build.py against the
+  // longer list, so both have to be restated or the reel announces positions
+  // that no longer exist and may start on nothing at all.
+  slides.forEach((s, i) => s.setAttribute("aria-label", (i + 1) + " of " + slides.length));
+  if(slides.length && !slides.some(s => s.classList.contains("is-current"))){
+    slides[0].classList.add("is-current");
+    if(copies.length) copies[0].classList.add("is-current");
+  }
+}
+
 function refreshFooterYear(){
   const el = document.getElementById("footer-year");
   if(!el) return;
@@ -65,8 +160,12 @@ function refreshFooterYear(){
 
 /* ---------- latest NCTV news carousel (home) ----------
    One card showing, the rest stacked behind it under visibility:hidden.
-   It turns itself over every seven seconds, and the arrows and dots below
-   it set the card directly. Anything the visitor does restarts the clock,
+   It turns itself over every fifteen seconds -- the interval comes from
+   data-newsreel-ms and the 7000 below is only a fallback for a reel built
+   without it -- and the arrows and the pause button below it set the card
+   and the clock directly. The dot indicators came off on 2026-12-18; each
+   slide still carries its own "N of M" aria-label, so position is still
+   announced. Anything the visitor does restarts the clock,
    so the card they asked for gets its full turn rather than the remainder
    of the one that was already running. */
 function initNewsreel(){
@@ -74,7 +173,6 @@ function initNewsreel(){
   if(!box) return;
   const slides = [...box.querySelectorAll(".newsreel__slide")];
   const copies = [...box.querySelectorAll(".newsreel__copy")];
-  const dots   = [...box.querySelectorAll(".newsreel__dot")];
   if(slides.length < 2) return;
   // The two small cards either side are one <img> each; their src follows the
   // big card. Both files are already in the browser from the track above.
@@ -89,6 +187,11 @@ function initNewsreel(){
   let at = slides.findIndex(s=>s.classList.contains("is-current"));
   if(at < 0) at = 0;
   let timer = null;
+  // Set only by the pause button. It has to be separate from `timer`, because
+  // the hover, focus and tab-visibility handlers below all call start() when
+  // their hold ends -- without this they would quietly undo an explicit pause
+  // the moment the pointer left the section.
+  let paused = false;
 
   function show(i){
     at = (i + slides.length) % slides.length;
@@ -96,18 +199,13 @@ function initNewsreel(){
     copies.forEach((c,n)=>c.classList.toggle("is-current", n===at));
     if(peeks.prev) peeks.prev.src = art[(at - 1 + slides.length) % slides.length];
     if(peeks.next) peeks.next.src = art[(at + 1) % slides.length];
-    dots.forEach((d,n)=>{
-      d.classList.toggle("is-current", n===at);
-      if(n===at) d.setAttribute("aria-current","true");
-      else       d.removeAttribute("aria-current");
-    });
   }
   function stop(){ if(timer){ clearInterval(timer); timer = null; } }
   function start(){
     stop();
     // Nothing moves on its own for a visitor who has asked for less motion;
-    // the arrows and dots are how they get through the cards.
-    if(still) return;
+    // the arrows are how they get through the cards.
+    if(still || paused) return;
     timer = setInterval(()=>show(at + 1), ms);
   }
   function go(i){ show(i); start(); }
@@ -117,7 +215,26 @@ function initNewsreel(){
      .forEach(el=>el.addEventListener("click", ()=>go(at - 1)));
   box.querySelectorAll("[data-newsreel-next]")
      .forEach(el=>el.addEventListener("click", ()=>go(at + 1)));
-  dots.forEach((d,n)=>d.addEventListener("click", ()=>go(n)));
+
+  // Pause / play. The arrows keep working while paused -- stepping through
+  // the cards by hand is not a request to start the clock again, so go()
+  // leaves the flag alone and its start() falls straight through.
+  const toggle = box.querySelector("[data-newsreel-toggle]");
+  if(toggle){
+    // There is nothing to pause when nothing advances on its own.
+    if(still) toggle.hidden = true;
+    else toggle.addEventListener("click", ()=>{
+      paused = !paused;
+      toggle.setAttribute("aria-pressed", paused ? "true" : "false");
+      toggle.setAttribute("aria-label",
+        paused ? "Play the slideshow" : "Pause the slideshow");
+      // Pressing play starts the clock there and then, even though the
+      // pointer is still over the button and the hover hold would otherwise
+      // keep it stopped: an explicit press is the visitor saying what they
+      // want, and a play button that visibly does nothing is worse.
+      if(paused) stop(); else start();
+    });
+  }
 
   // Hold still while someone is reading a card or reaching for a link in it.
   box.addEventListener("mouseenter", stop);
@@ -126,7 +243,7 @@ function initNewsreel(){
   box.addEventListener("focusout", (e)=>{
     if(!box.contains(e.relatedTarget)) start();
   });
-  // A background tab should not spend seven seconds a card getting through
+  // A background tab should not spend fifteen seconds a card getting through
   // the set where no one can see it happening.
   document.addEventListener("visibilitychange", ()=>{
     if(document.hidden) stop(); else start();
@@ -1014,6 +1131,8 @@ document.addEventListener("DOMContentLoaded",()=>{
   const nav = document.getElementById("site-nav");
   if(nav) wireNav(nav);
   refreshFooterYear();
+  initFundraiserDeadline();
+  initNewsExpiry();
   initNewsreel();
   initAuxSponsors();
   initReveal();
