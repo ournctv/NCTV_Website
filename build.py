@@ -67406,6 +67406,18 @@ WHALER_WORD = {
   "first practices have gone and which opponent they most want to beat. A candy-catching game, "
   "the answer to a trivia question about Santa&rsquo;s reindeer and a note that Friday is the "
   "halfway point of the second quarter close the episode."),
+ ("wBfFvxdfgEc", "Episode 5, Dec. 22nd, 2026",
+  "The last episode before Christmas break, handed over to a holiday special shot around the "
+  "school. The question of the day is which member of your friend group would be first off "
+  "Santa&rsquo;s sleigh &mdash; one friend would be too mean to Santa, another would eat all the "
+  "cookies &mdash; after an opening round on who at the school would make the best Grinch. "
+  "Classmates show off hidden talents for the camera, among them a split and a handstand, and "
+  "sing their way through <cite>We Wish You a Merry Christmas</cite>, <cite>Let It Snow</cite> "
+  "and <cite>O Holy Night</cite>. There is a birthday shout-out for a teacher, a turn where the "
+  "crew put the same question to their own interviewer, and a straight-faced debate over whether "
+  "Santa is evil for putting the whole North Pole to work. The episode ends in the "
+  "superintendent&rsquo;s office, where a visit alongside Buddy the Elf closes with a violin "
+  "performance for the Christmas special."),
  ],
 }
 
