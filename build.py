@@ -4149,8 +4149,9 @@ NEWS = [
            "href=\"https://www.youtube.com/watch?v=rRXgq3MO8jI\" target=\"_blank\" rel=\"noopener\">Watch now "
            "here</a>.<br>Fall River Symphony Orchestra Holiday Concert, courtesy of Fall River Community "
            "Media. <a href=\"https://frcmedia.org/on_demand/fall-river-symphony-orchestra/\" target=\"_blank\" "
-           "rel=\"noopener\">Watch now here.</a><br><br>Grab a blanket, make some Irish coffee, and enjoy "
-           "NCTV&rsquo;s festive, peppy, and fun Christmas coverage."),
+           "rel=\"noopener\">Watch now here.</a><br><br>Grab a blanket, make some hot "
+           "chocolate (or Irish coffee), and enjoy NCTV&rsquo;s festive, peppy, and fun "
+           "Christmas coverage."),
  # The 12/22/26 Boys Basketball Spotlight (Frank, 2026-12-22). His copy, with
  # the date prefix dropped because news_section() prints it, and the one
  # straight apostrophe pair and the "--" put into the entities NEWS uses.

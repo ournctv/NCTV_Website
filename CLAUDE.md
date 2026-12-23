@@ -1804,8 +1804,12 @@ saturation lift keeps the green green while it brightens. A glow would have
 been the other option and is not available: `.fundraiser__track` is
 `overflow:hidden`, so a `box-shadow` on the fill is clipped.
 
-**The eight rays flash in unison.** They used to twinkle on eight staggered
-offsets, which is gone — a stagger reads as shimmer, and he asked for a flash.
+**All five rays flash in unison.** They used to twinkle on eight staggered
+offsets, which is gone &mdash; a stagger reads as shimmer, and he asked for a
+flash. **There were eight rays when that stagger was written**; the three
+left-pointing ones came off later the same day, and the flash never cared how
+many there are, since it animates the `.fundraiser__spark` wrapper rather than
+the individual `<i>` children.
 
 **It is opacity only, with no scale pulse.** The larger burst had one. At the
 present size it would push the lowest ray from 6.5px below the bar to 8.6px,
