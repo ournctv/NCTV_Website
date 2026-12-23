@@ -3868,7 +3868,9 @@ NEWS_SIGNUP_URL = "https://lp.constantcontactpages.com/sl/l4e6hud/ournctvnewslet
 # shown a day fewer than a reader on Nantucket at the same moment.
 # THE CAMPAIGN IS OVER AND IT SUCCEEDED, so this title is a flat string and
 # no longer a countdown. Frank, 2026-12-23: "Goal Achieved! NCTV's Equipment
-# Fundraising Campaign Is a Success".
+# Fundraising Campaign Is a Success" -- then trimmed by him TWICE the same day,
+# dropping "NCTV's" and then "Campaign", which is why the literal below is
+# shorter than that quote. The quote is the history; the literal is the title.
 #
 # Three things went when the countdown did, and they went together on purpose:
 #
@@ -3887,8 +3889,7 @@ NEWS_SIGNUP_URL = "https://lp.constantcontactpages.com/sl/l4e6hud/ournctvnewslet
 # 1/3/27, which is AFTER the date the block used to delete itself on. So the
 # block now stays until he says otherwise, and taking it down is a request,
 # not a date.
-FUNDRAISER_TITLE = ("Goal Achieved! Equipment Fundraising Campaign "
-                    "Is a Success")
+FUNDRAISER_TITLE = "Goal Achieved! Equipment Fundraising Is a Success"
 # Three paragraphs now, so this is a tuple and fundraiser_section() prints one
 # <p class="fundraiser__summary"> each. Frank's copy, 2026-12-23, word for word
 # -- including the capitalised FREE and THANK YOU, which are his emphasis, and

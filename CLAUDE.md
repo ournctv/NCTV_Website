@@ -1660,10 +1660,14 @@ two UTC midnights so a DST boundary could not shift the count by a day.
 
 **Why it went.** The campaign hit its goal, and Frank replaced the title with
 *"Goal Achieved! NCTV's Equipment Fundraising Campaign Is a Success"* &mdash;
-trimmed later the same day, at his request, to **"Goal Achieved! Equipment
-Fundraising Campaign Is a Success"**, which is what `FUNDRAISER_TITLE` holds
-now. A
-success notice has the opposite need from a countdown: his own copy tells
+then trimmed it **twice more the same day**, at his own request: first dropping
+`NCTV's`, then `Campaign`. What `FUNDRAISER_TITLE` holds now is **"Goal
+Achieved! Equipment Fundraising Is a Success"**, and the longer wordings
+survive only as quotations in this file and in `DECISIONS.md`, where they are
+history rather than the current title. The shorter it got the better it set:
+it is one line from 768px up, and three clean lines at 375px with no overflow.
+
+A success notice has the opposite need from a countdown: his own copy tells
 people the cameras can be booked **from 1/3/27**, which is after the date the
 block used to delete itself on. Left alone, the thank-you would have vanished
 two days before the thing it promises.
