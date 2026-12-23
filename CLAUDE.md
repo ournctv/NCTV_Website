@@ -1273,6 +1273,17 @@ holiday-closure card of 2026-12-20 carries all four.
   next day with a newer date would displace it and the pin would quietly stop
   doing the thing it was set for. `news_live()` sorts pinned cards to the front
   with a **stable** sort, so everything unpinned keeps the list's own order.
+- **`until=` is for the closure card and nothing else.** Frank's standing rule,
+  2026-12-23: *"Please keep all polaroid updates on their two week timeline
+  except for the NCTV closure polaroid update; that has a special removal
+  date."* So **the fourteen-day rule is the answer for an ordinary card**, even
+  one whose subject plainly finishes sooner. The Christmas programming card of
+  12/23/26 advertises broadcasts that end on 12/27 and still carries no `until=`
+  &mdash; it was offered one and he declined it. Do not add the field to a card
+  because its content has expired; that judgement is his, and the default is the
+  timeline. There is exactly **one** card with `until=` today, and it is
+  `news-holiday-closure.webp`.
+
 - **`until="MM/DD/YY"` is the day the card comes off, and it BEATS `pin`.**
   Without it a pinned card never expires at all &mdash; that is what pinning
   means &mdash; so **a pin with no `until` is a card nobody will remember to
@@ -1292,6 +1303,56 @@ holiday-closure card of 2026-12-20 carries all four.
   shut* to a basketball broadcast. Frank asked for it off. The paragraph's own
   links are untouched, and with no `<a>` around it the picture also loses the
   hover lift and the pointer cursor, which is the honest signal.
+
+### A card's copy is ONE paragraph, so a list is `<br>` lines
+
+The 12/23/26 Christmas programming card is the first whose copy Frank supplied
+as a bulleted list -- seven programmes in broadcast order, each with its own
+link. It is rendered as `<br>`-separated lines inside the single paragraph, and
+that is deliberate rather than lazy.
+
+`news_section()` emits `'<p>' + lead + item["body"] + '</p>'`. A `<ul>` in there
+is closed **out** of the paragraph by the parser, which would put the list
+outside the `<p>` the CSS targets: `.newsreel__copy` styles `p` alone, so the
+list would fall back to browser defaults -- left-aligned bullets with an indent,
+inside a block that is `text-align:center`. Centred text with a left-aligned
+bulleted list in the middle of it is the worst of both. Lines keep the broadcast
+order, which is the part that carries meaning, and keep the centring.
+
+**The order is Frank's and is not alphabetical or chronological** -- it is the
+order the programmes air. Do not re-sort it.
+
+**The gap under the reel was cut by 75% on 2026-12-23.** Frank: *"Can you
+reduce the white space between the bottom of the most recent polaroid update
+(about the Christmas programming) and the FEATURED video section? Please reduce
+it by 75%"*. `.section.home-news` now sets its own `padding-bottom` instead of
+inheriting the generic `.section` value, and `ASSET_VER` was bumped with it
+because `styles.css` changed. Measured at the Christmas card: **80px to 19px**
+at 1024px wide, **~50px to 12px** at 375px. The floor is 18px rather than a
+literal quarter of 56px because the old clamp was already pinned to its minimum
+on a phone, where a 14px floor over-cut to 84%.
+
+**One card sets the copy height for all of them.** Every `.newsreel__copy` sits
+in the same grid cell (`grid-area:1/1`), so the cell is as tall as the tallest
+copy. This card needs 592px at desktop width where the next longest needs 407px,
+so the whole reel's copy area grew by 185px and the short cards carry that as
+white space under their text. **That is a different gap from the section
+padding above, and much the larger one**: measured across the nine live cards
+after the 75% cut, the Christmas card's gap to the Featured section is 19px
+while the shortest cards' is 462px. Shrinking `.home-news` padding further will
+not touch that, because the space is inside the grid cell; the only things that
+would are a shorter long card or a stage whose height follows the current
+slide, and a height that changes as the reel rotates is why it was not built
+that way.
+
+**Frank was offered that change on 2026-12-23 and declined it: _"Leave it."_**
+So the uneven gap is accepted, not outstanding. The reel keeps one cell sized to
+the tallest copy, and a short card sits well above the Featured section. **Do
+not re-propose sizing the stage to the current slide**, and do not reach for it
+as a side effect of some other newsreel work &mdash; the measurements that
+make it look like a defect are above, and he has seen them. On a 375px phone it is 1,257px against the Colby
+card's 1,183px, so the same change costs 74px there. That is the price of a long
+card, and it is worth knowing before adding another one.
 
 **`until=` is enforced in two places, and both are needed** &mdash; the same
 arrangement the fundraiser block uses, for the same reason. `news_live()` drops
@@ -1534,45 +1595,235 @@ the `aria-valuenow` or the `aria-valuetext`, all of which are derived. **Read
 both figures from `build.py`**; the raised total has moved three times already
 and a number written here goes stale the next time Frank banks a cheque.
 
-**The Stripe address is read out of `NAV`, never written a second time.** It was
-already the Donate nav item, and `FUNDRAISER_DONATE_URL` picks it back out with
-a `next(...)` over that list. A hand-typed second copy is what briefly put the
-donate link on all 36 pages.
+### The block stopped asking for money on 2026-12-23
 
-### It removes itself on 1 January 2027, in two places
+Frank took off the two paragraphs that began *"To donate with a credit card"*
+and ended with the postal address. The campaign has met its goal, so the block
+thanks people rather than soliciting them. `FUNDRAISER_DONATE_URL` and
+`FUNDRAISER_PAYEE` went with the markup, and so did `.fundraiser__give`,
+`.fundraiser__address`, and `.fundraiser__give a` where it was a fourth member
+of the two shared link selectors up by `.newsreel__signup`. **None of it was
+left as dead styling** &mdash; a selector naming a class no page emits survives
+for years and then misleads whoever greps for it.
 
-Frank: *"On January 1st, please automatically remove the entire fundraising
-section."* **Both halves are needed and neither is redundant.**
+**The Donate item in the nav bar is untouched** and still live on all 36 pages.
+This removal was the fundraiser's own copy of the ask, not the site's.
 
-- **The build.** `fundraiser_section()` returns `""` when
-  `fundraiser_days_left() <= 0`, so a build on or after the deadline emits
-  nothing — no markup, no image reference, no donor names.
-- **The browser.** `initFundraiserDeadline()` in `site.js` removes the section
-  from a page that was *built earlier*, which is the ordinary case for a site
-  nobody rebuilds daily. Without it the campaign would sit there at "0 Days
-  Left" until the next deploy.
+Two things to carry if a later campaign brings the ask back:
 
-**The countdown works the same way round.** A static site cannot know the day it
-is read on, so `build.py` writes a number into
+- **The Stripe address was read out of `NAV`, never written a second time.**
+  `FUNDRAISER_DONATE_URL` picked it back out with a `next(...)` over that list,
+  which also raised rather than emitting a dead string if the nav item ever
+  went. A hand-typed second copy is what briefly put the donate link on all 36
+  pages. Rebuild it that way.
+- **The postal address is 9 Bayberry Court, no A.**
+
+**It also exposed a latent layout bug, which is the part worth remembering.**
+`.fundraiser__img` had a 560px basis tuned on 2026-12-14 so the copy beside it
+finished level with the picture &mdash; and the copy ended in the postal
+address. Take 180px of text out and two things broke at once:
+
+- **In the row**, above 1041px, the copy came up about 140px short of the photo
+  and all of it fell into one hole between the last paragraph and the progress
+  bar. Fixed with `align-items:center` on `.fundraiser__top`, in a
+  `min-width:1041px` query. **It must stay scoped there**: the same rule is
+  shared with the stacked layout, where the cross axis is horizontal and
+  `center` would centre the copy *across* the card instead of down it.
+- **Stacked**, at 1040px and below, `.fundraiser__intro` kept `flex:1 1 380px`
+  &mdash; and once the direction turns to column **that 380px is a height**. It
+  had been harmless since the day it was written only because the copy was long
+  enough to fill it. With three paragraphs it is about 200px, and the other 180
+  showed as a hole. Fixed with `flex:0 0 auto` in the stacked query, beside the
+  same reset `.fundraiser__img` already had.
+
+The general lesson: **a flex basis tuned against one column's content is a
+measurement that silently expires when the content changes**, and in a
+container that changes direction it stops even meaning the same axis.
+
+### It used to remove itself on 1 January 2027. The campaign succeeded first
+
+**All of that machinery is gone as of 2026-12-23 and this section is the record
+of it**, because the arrangement was deliberate and a future reader finding its
+remains should know it was retired rather than lost.
+
+What it was: Frank, 2026-12-14, *"On January 1st, please automatically remove
+the entire fundraising section."* It ran on two halves, both needed. The build
+half had `fundraiser_section()` return `""` once `fundraiser_days_left() <= 0`,
+so a build on or after the deadline emitted nothing. The browser half had
+`initFundraiserDeadline()` in `site.js` strip the block out of a page that had
+been *built earlier*, which is the ordinary case on a site nobody rebuilds
+daily — without it the page would have sat at "0 Days Left" until the next
+deploy. The title itself was a countdown: `build.py` wrote a number into
 `<span class="fundraiser__count" data-countdown-to="2027-01-01">` and the
-browser corrects it on load — the arrangement `refreshFooterYear()` has used
-since 2026-10-28. Both sides count in **New York time**, whatever the reader's
-own clock says: `zoneinfo` on the build side, `Intl.DateTimeFormat` with
-`timeZone:"America/New_York"` in the browser. The browser then compares two
-**UTC midnights** built from those two date strings, so a DST boundary inside
-the span cannot shift the count by a day. Singular is handled — "1 Day", not
-"1 Days".
+browser corrected it on load, both sides counting in New York time, comparing
+two UTC midnights so a DST boundary could not shift the count by a day.
 
-Two ordering facts:
+**Why it went.** The campaign hit its goal, and Frank replaced the title with
+*"Goal Achieved! NCTV's Equipment Fundraising Campaign Is a Success"* &mdash;
+trimmed later the same day, at his request, to **"Goal Achieved! Equipment
+Fundraising Campaign Is a Success"**, which is what `FUNDRAISER_TITLE` holds
+now. A
+success notice has the opposite need from a countdown: his own copy tells
+people the cameras can be booked **from 1/3/27**, which is after the date the
+block used to delete itself on. Left alone, the thank-you would have vanished
+two days before the thing it promises.
 
-- **It runs before `initReveal()`**, and the block — a
-  `<div class="fundraiser" data-reveal>`, not a `<section>` — starts at
-  `opacity:0`. Remove it first and a closed campaign never flashes up on screen.
-  `initFundraiserDeadline()` finds it with `closest(".fundraiser")` from the
-  count span, so the class is what both halves agree on.
-- **The build-time path has a UTC fallback** if `zoneinfo` has no tz database.
-  That is safe precisely because the browser corrects the number anyway; the
-  build's figure only has to be right for a reader with JavaScript off.
+**So the block now stays until Frank says otherwise. Taking it down is a
+request, not a date** — there is no longer anything that will do it on its own,
+and nobody should assume there is.
+
+**What came out, and why it was all one removal:** `FUNDRAISER_DEADLINE`,
+`fundraiser_days_left()`, `fundraiser_title_html()`, `FUNDRAISER_TITLE_TAIL`,
+the `zoneinfo` import that existed only for that New-York-midnight sum, and
+`fundraiser_section()`'s early return. `FUNDRAISER_TITLE` is a flat string in
+their place.
+
+**`site.js` was not touched, and does not need to be.**
+`initFundraiserDeadline()` opens by looking up
+`.fundraiser__count[data-countdown-to]` and returns at once when it is absent.
+The title no longer emits that span, so the browser half is disarmed by the
+`build.py` change alone. The function is left in place rather than deleted:
+it is inert, and it is the thing to restore first if a future campaign wants a
+countdown again.
+
+### The goal burst
+
+Frank, 2026-12-23: *"put some activity marks or sparks at the end of the
+progress bar to show that it reached its destination."*
+
+**It is drawn only when `raised >= goal`**, off the same two integers as the
+fill, so it cannot congratulate a campaign that is still short and it stops
+being drawn if the goal is ever raised above the total. It is `aria-hidden`:
+the sentence under the bar and the track's `aria-valuetext` already say the
+goal was reached, and a screen reader should not also hear a row of decorative
+stars.
+
+**It sits outside the bar, and it did not start there.** The first version was
+small and white inside the fill's rounded cap; Frank asked the same day to
+*"make the sparks bigger and be placed outside the progress bar"*. Moving it
+out flipped two of its three decisions, which is why they are written down:
+
+- **It cannot live inside `.fundraiser__track`.** The track is
+  `overflow:hidden` — that is what gives the fill its rounded cap — and it
+  sliced the burst in half. Hence `.fundraiser__bar`, a wrapper that is the
+  flex child instead, with the burst positioned against it. **This held in both
+  versions** and is the reason the wrapper exists at all.
+- **The rays are green again now that they are outside.** Inside the cap they
+  had to be white: `#2C8A43` on `#71C26D` is too close to read and came out
+  looking like a smudge on the bar. Out on the page's `--fog` the reverse is
+  true and white would vanish, so they are `--green-deep`. **The colour follows
+  the backdrop, not taste** — move the burst again and it changes again.
+- **The resting opacity is the visible value, not zero.** The stylesheet's
+  global `prefers-reduced-motion` block ends `animation:none !important`, so a
+  burst hidden in its base rule and revealed by keyframes would be **invisible
+  to a reader who asks for less motion**, and to one with JavaScript off. The
+  base is visible and the keyframes start from 0 with `both`, which holds that
+  first frame through the delay. This is also why the pop animates **opacity
+  and scale on the parent `<span>`**, not on the rays: each ray already carries
+  its own `rotate()+translateY()`, and an animation touching transform would
+  throw that away and stack all eight in the middle.
+
+**It went through a larger version and came back, and the shape you see is the
+earlier one.** Asked to make it *"even bigger and more prominent ... above and
+below the end of the bar itself"*, it grew to a 32&times;52 taller-than-wide fan
+reaching 15px above and below the bar. Frank then asked for **the previous
+shape and size back, keeping only the flash that had arrived with it**. So the
+geometry is the earlier one restored and the animation is not &mdash; that
+mixture is deliberate, not an oversight, and the stylesheet says so where
+someone might otherwise "tidy" it.
+
+Two findings from the larger attempt are worth keeping, because they decide
+what is possible if the question comes round again:
+
+- **The burst can grow up and down almost freely; sideways it cannot.** The row
+  is only as tall as the 22px track and the burst is absolutely positioned, so
+  vertical growth moves nothing. Sideways it is boxed in between the bar and
+  the `$3,900` label, whose flex gap closes to 10px on a phone, so every pixel
+  of width comes straight out of the bar.
+- **A taller fan collides with the sentence below.** At 15px of reach the
+  lowest ray crossed the `$3,900 raised` line on a phone, which is why
+  `.fundraiser__raised` briefly carried a 20px top margin instead of 10.
+
+**It is half a ring now, and it sits on the bar's end.** Frank, 2026-12-23:
+*"delete the 3, left-most sparks of the burst and move it flush with the end of
+the progress bar."* It was eight rays evenly round a circle, centred 20px clear
+of the bar.
+
+**Five rays**, fanning from straight up, through right, to straight down, so it
+reads as sparks thrown *off* the end rather than a ring sitting beside it. They
+keep their original numbering and turns &mdash; 6, 7 and 8 were simply deleted
+&mdash; so the remaining four gaps are still `.125turn` apart and the shape is
+a true half of what it was. Long on the cardinals, short on the diagonals;
+with five that falls out as long/short/long/short/long, symmetric about the
+horizontal.
+
+**Which three were the left-most was settled by measuring the rendered page**,
+not by reading the rotations. The fan is written in turns and it is easy to
+count the wrong way round; the measurement named 6, 7 and 8, and deleting any
+other three would have left a shape that still pointed back over the bar.
+
+**The count is load-bearing.** The long/short split is `nth-child` odd/even and
+nothing else, so adding or removing one `<i>` in `build.py` silently reshuffles
+which rays are long. The number lives in two places that must agree: the
+`"<i></i>" * 5` in `fundraiser_section()` and the five `nth-child` rules here.
+
+**Flush is an equality, not a position.** `.fundraiser__spark`'s `right` equals
+`.fundraiser__bar`'s `padding-right` &mdash; both 24px &mdash; and because an
+absolutely positioned child is placed against its containing block's *padding*
+box, that equality puts the zero-sized burst box precisely on the track's right
+edge, where the fill's rounded cap reaches furthest. **Change either number
+alone and the burst drifts off the end.**
+
+**The strip came down from 42px to 24px with the move**, and the bar got the
+other 18px of its length back &mdash; worth having on a phone, where the track
+went from 157px to 175px. 24 is measured: with the centre on the bar's edge
+rather than 20px clear of it, the furthest thing to the right is the upper
+scattered dot at 19px, leaving 5px before the flex gap starts. Checked at 1280,
+1024 and 375; flush at all three, clearing the `$3,900` label by 17&ndash;21px
+and the sentence below by 6px.
+
+### The flash
+
+Frank: *"make them flash along with the progress bar."* **One cycle drives
+both** — same 1.8s duration, same 3.13s delay, same easing on
+`.fundraiser__fill` and on `.fundraiser__spark`, so they are in lockstep rather
+than merely both moving. Sampled over a full cycle, the bar's brightness and
+the burst's opacity peak and trough together.
+
+It starts after the pop finishes, so the sequence is **fill, pop, then the
+steady pulse** — three stages that do not overlap.
+
+**The bar's flash is `brightness` AND `saturate`, not brightness alone.**
+Brightness on its own walks `#71C26D` toward white and the peak reads as the
+bar *fading* rather than lighting up, which is the opposite of a flash. The
+saturation lift keeps the green green while it brightens. A glow would have
+been the other option and is not available: `.fundraiser__track` is
+`overflow:hidden`, so a `box-shadow` on the fill is clipped.
+
+**The eight rays flash in unison.** They used to twinkle on eight staggered
+offsets, which is gone — a stagger reads as shimmer, and he asked for a flash.
+
+**It is opacity only, with no scale pulse.** The larger burst had one. At the
+present size it would push the lowest ray from 6.5px below the bar to 8.6px,
+against the 10px that separates the bar from the `$3,900 raised` sentence —
+about a pixel of clearance on a phone. Flashing without moving also matches the
+bar, which brightens without changing size, and it keeps *"the previous shape
+and size"* literally true at every moment rather than only at rest. **Put a
+scale back and `.fundraiser__raised`'s margin has to grow with it.**
+
+**On the rate.** 1.8s is about 0.55 flashes a second, far under the three-a-
+second threshold at which flashing content becomes a seizure risk, and it is a
+brightness swing rather than on/off over a small area. The global
+`prefers-reduced-motion` block at the foot of the stylesheet ends
+`animation:none !important`, which stops both halves outright — that is the
+real accommodation, and it leaves the rays at their resting opacity and the bar
+at its normal green, since the filter exists only inside the keyframes.
+
+**The timing is the point of it.** The fill takes `.18s` of delay plus `1.15s`
+of travel, so the burst waits `1.33s` and only then pops — it reads as a
+consequence of the bar landing rather than as decoration that was always there.
+Each ray then breathes on its own offset, which is what stops it looking like a
+frozen asterisk.
 
 ### The lettering, and which of the two headings tilts
 

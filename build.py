@@ -7,10 +7,6 @@ See CLAUDE.md for conventions.
 import datetime
 import os
 import re
-try:                    # for the fundraiser countdown's build-time number
-    from zoneinfo import ZoneInfo
-except ImportError:     # no tz database: the browser corrects it anyway
-    ZoneInfo = None
 
 # Write pages next to this script, wherever the project folder happens to live.
 OUT = os.path.dirname(os.path.abspath(__file__)) or "."
@@ -19,7 +15,7 @@ BANNER_VIDEO = "1241589049:76cd5a88fc"  # home hero; Vimeo id:hash
 FEATURED_ID = "9BnRkR2W9Zc"  # home "Featured Video" section
 # Bump this whenever styles.css or site.js changes — it forces browsers to
 # fetch the fresh files instead of serving a cached (stale) copy.
-ASSET_VER = "483"
+ASSET_VER = "489"
 
 # The address the finished site will answer to. Everything absolute on the
 # site comes from this one string: the canonical link in every <head>, the
@@ -3870,58 +3866,76 @@ NEWS_SIGNUP_URL = "https://lp.constantcontactpages.com/sl/l4e6hud/ournctvnewslet
 # It counts in NEW YORK time, never the reader's own -- someone reading in
 # London after 7pm Eastern is already on the next calendar day, and would be
 # shown a day fewer than a reader on Nantucket at the same moment.
-FUNDRAISER_DEADLINE = datetime.date(2027, 1, 1)
-FUNDRAISER_TITLE_TAIL = "Left for NCTV&rsquo;s Equipment Fundraising Campaign!"
-
-
-def fundraiser_days_left():
-    """Whole calendar days from today in New York to the deadline."""
-    if ZoneInfo is None:
-        today = datetime.datetime.now(datetime.timezone.utc).date()
-    else:
-        today = datetime.datetime.now(ZoneInfo("America/New_York")).date()
-    return max(0, (FUNDRAISER_DEADLINE - today).days)
-
-
-def fundraiser_title_html():
-    """The h2's contents: the count in its own span, then Frank's wording.
-
-    The span is what the browser rewrites, so the rest of the sentence is
-    never touched by the script. It carries the deadline as a data attribute
-    rather than the date being repeated in site.js -- one place to change it.
-    """
-    n = fundraiser_days_left()
-    return (f'<span class="fundraiser__count" '
-            f'data-countdown-to="{FUNDRAISER_DEADLINE.isoformat()}">'
-            f'{n} {"Day" if n == 1 else "Days"}</span> {FUNDRAISER_TITLE_TAIL}')
+# THE CAMPAIGN IS OVER AND IT SUCCEEDED, so this title is a flat string and
+# no longer a countdown. Frank, 2026-12-23: "Goal Achieved! NCTV's Equipment
+# Fundraising Campaign Is a Success".
+#
+# Three things went when the countdown did, and they went together on purpose:
+#
+#   * FUNDRAISER_DEADLINE, fundraiser_days_left() and fundraiser_title_html().
+#     Nothing else called them. The zoneinfo import at the top of this file
+#     existed only for that New-York-midnight calculation and went too.
+#   * The <span class="fundraiser__count" data-countdown-to="..."> the title
+#     used to carry. initFundraiserDeadline() in site.js looks that span up
+#     and returns at once when it is absent, so the browser side is disabled
+#     by this change alone -- there is no second edit to remember.
+#   * fundraiser_section()'s early return on a passed deadline.
+#
+# That last one is the point. It used to drop the whole block on 1 January
+# 2027 so the page would not sit at "0 Days Left". A success notice has the
+# opposite need: Frank's own copy tells people the cameras can be booked from
+# 1/3/27, which is AFTER the date the block used to delete itself on. So the
+# block now stays until he says otherwise, and taking it down is a request,
+# not a date.
+FUNDRAISER_TITLE = ("Goal Achieved! Equipment Fundraising Campaign "
+                    "Is a Success")
+# Three paragraphs now, so this is a tuple and fundraiser_section() prints one
+# <p class="fundraiser__summary"> each. Frank's copy, 2026-12-23, word for word
+# -- including the capitalised FREE and THANK YOU, which are his emphasis, and
+# the full stop that follows the closing quote in the last line, which is how
+# he wrote it. The curly quotes around his quoted phrase are the entities the
+# rest of the site uses.
+#
+# The opening sentence is his SECOND version, sent the same day: it read "NCTV
+# will update our member equipment..." and became "Because of Nantucket's
+# generosity, NCTV has updated...". Future tense to past, because by then the
+# cameras were bought. Both were his wording; this is the one that stands.
 FUNDRAISER_SUMMARY = (
- "NCTV plans to update our member equipment with cutting-edge, Insta360 gimbal cameras. "
- "They will be available for FREE to rent and will make filmmaking more accessible. Please "
- "help NCTV cover this expense."
+ "Because of Nantucket&rsquo;s generosity, NCTV has updated our member equipment with "
+ "cutting-edge, Insta360 gimbal cameras. "
+ "They will be available for FREE to rent for Nantucketers starting 1/3/27.",
+
+ "THANK YOU, Nantucket, for reaching our fundraising goal! These "
+ "cameras will make filmmaking more accessible to Nantucketers.",
+
+ "Check out the names below of the people that donated. If you see them, please give "
+ "them a fist bump and say &ldquo;NCTV appreciates you!&rdquo;.",
 )
 FUNDRAISER_IMG = "fundraiser-equipment.webp"
 FUNDRAISER_IMG_W, FUNDRAISER_IMG_H = 1120, 756
 FUNDRAISER_ALT = ("A large Canon XA11 camcorder labelled OLD beside a much smaller handheld gimbal "
                   "camera labelled NEW, both on a table against a green screen.")
-# The credit-card link is NCTV's own Stripe Checkout page -- its title reads
-# "Nantucket Community Television, Inc." and it is in live mode, checked
-# 2026-12-14 before it went in.
+# THE TWO DONATION PARAGRAPHS CAME OFF ON 2026-12-23, at Frank's request, and
+# FUNDRAISER_DONATE_URL and FUNDRAISER_PAYEE went with them -- nothing else
+# read either one. The campaign has met its goal, so the block is a thank-you
+# and no longer asks for money.
 #
-# It is READ OUT OF `NAV`, not written down a second time: the Donate item in
-# the nav bar is the same address, and NAV is defined far above this line, so
-# unlike NMF_SUBMIT_URL_LITERAL there is no ordering reason to keep a copy.
-# One address, one literal -- change the nav item and this follows it. The
-# lookup is by label and raises if the item ever goes, which is the right
-# failure: a fundraiser whose Donate button has silently become a dead string
-# is worse than a build that stops.
-FUNDRAISER_DONATE_URL = next(
-    i["href"] for i in NAV if i.get("label") == "Donate" and i.get("ext"))
-# The postal address went in as "9A Bayberry Court", which disagreed with the
-# footer, the OG alt text and the classes listing. Raised with Frank on
-# 2026-12-14 and he corrected it to 9, so all four now agree -- the site had it
-# right. Do not reintroduce the A.
-FUNDRAISER_PAYEE = ["Nantucket Community Television", "9 Bayberry Court", "Nantucket, MA 02554"]
-FUNDRAISER_RAISED = 3735
+# Two things that were true of them are worth keeping, in case a later campaign
+# brings the ask back:
+#
+#   * The credit-card link was NOT a literal here. It was read out of `NAV` --
+#     `next(i["href"] for i in NAV if i.get("label") == "Donate" and i.get("ext"))`
+#     -- so one address served the nav item and the fundraiser both, and the
+#     lookup raised rather than emitting a dead string if the nav item ever
+#     went. Rebuild it that way, not as a second copy of the URL.
+#   * The postal address is **9 Bayberry Court, no A**. It went in as "9A",
+#     which disagreed with the footer, the OG alt text and the classes
+#     listing; Frank corrected it on 2026-12-14 and the site had it right all
+#     along. Do not reintroduce the A.
+#
+# The Donate item in the nav bar is untouched and still live on all 36 pages:
+# this removal was the fundraiser's own copy of the ask, not the site's.
+FUNDRAISER_RAISED = 3900   # goal met, 2026-12-23
 FUNDRAISER_GOAL = 3900
 FUNDRAISER_DONORS_HEAD = "Thank you to those that have contributed!"
 # Frank's order, which is not alphabetical -- left as supplied.
@@ -3941,6 +3955,17 @@ FUNDRAISER_DONORS = [
  "Marsha Egan",
  "John Eboli",
  "Mark Lucas and Sarah Holton-Roth",
+ # Added 2026-12-23 at Frank's request. He named three -- Jackie Vagnone,
+ # Jana Duarte and Heather Ring -- but "Heather Ring" was already seventh in
+ # this list and is NOT repeated here: a thank-you roll that prints one
+ # person twice reads as a mistake by NCTV, not as a second donation.
+ #
+ # SETTLED, same day. Asked whether she had given a second time, Frank:
+ # "One entry is right." So the single entry at position 7 is correct and
+ # this is not an open question -- do not raise it again, and do not add a
+ # second "Heather Ring" on the strength of the original three-name list.
+ "Jackie Vagnone",
+ "Jana Duarte",
 ]
 
 # The festival's FilmFreeway page. NMF_SUBMIT_URL further down the file holds
@@ -4085,6 +4110,46 @@ AWARD_PRESS_RELEASE = (
 )
 
 NEWS = [
+ # The 12/23/26 Christmas programming card (Frank, 2026-12-23). His copy word
+ # for word, with the date prefix dropped because news_section() prints it from
+ # date=, the apostrophes and ampersands put into the entities NEWS uses, and his
+ # seven bullets rendered as <br> lines: body goes inside a <p>, so a <ul> would
+ # be closed out of it by the parser, and .newsreel__copy styles p alone. The
+ # broadcast order is his and must not be re-sorted. nolink=True at his request:
+ # "Please do not make the graphic link to anything." Without it the picture
+ # would take the first href in the copy, which is the 2018 Stroll programme.
+ # FIRST in the literal because news-dates-descending reads the LITERAL order and
+ # 12/23 is newer than 12/22; the pinned closure notice still renders on top.
+ dict(img="news-christmas-programming.webp", date="12/23/26",
+      nolink=True,
+      alt="A polaroid reading Join Us For An NCTV Christmas in green script, over a white ground scattered "
+          "with green and blue snowflakes, hanging baubles marked with the NCTV play button, and two "
+          "decorated Christmas trees with presents beneath them. Caption: Local Christmas programming at "
+          "7pm on TV channels 8 and 1072",
+      # "every day", two words, corrected from "everyday" on 2026-12-23 at
+      # Frank's request. This is the adverb -- it happens on each of those
+      # days -- and the one word is the adjective. The EIGHT other "everyday"s
+      # in this file are all the adjective ("everyday moments", "everyday
+      # life", "everyday waves") and are correct: do not sweep them.
+      body="At 7pm every day from Christmas Eve thru Sunday (12/27), NCTV&rsquo;s two TV channels (HD 1072 "
+           "&amp; Civic 8) will air our best Nantucket-themed Christmas programs PLUS a holiday caper from "
+           "the Cape &amp; a holiday concert from Fall River. Here is the broadcast order of the "
+           "programs:<br><br>Bobbin&rsquo; Around Town: Christmas Stroll 2018. <a "
+           "href=\"https://www.youtube.com/watch?v=h31P79RYaBg\" target=\"_blank\" rel=\"noopener\">Watch now "
+           "here</a>.<br>Nantucket Life: The Festival of Trees. <a "
+           "href=\"https://www.youtube.com/watch?v=a4JxbAWBsWA&amp;t=10s\" target=\"_blank\" "
+           "rel=\"noopener\">Watch now here</a>.<br>Bobbin&rsquo; Around Town: Christmas Stroll 2023. <a "
+           "href=\"https://www.youtube.com/watch?v=Bl9_erpUlzs&amp;t=1s\" target=\"_blank\" rel=\"noopener\">Watch "
+           "now here</a>.<br>The Christmas Tree Caper, courtesy of Sandwich TV. <a "
+           "href=\"https://www.youtube.com/watch?v=dUI1euN-GI8&amp;t=1s\" target=\"_blank\" rel=\"noopener\">Watch "
+           "now here</a>.<br>Bobbin&rsquo; Around Town: Tree Lighting and Stroll 2024. <a "
+           "href=\"https://www.youtube.com/watch?v=zLrV26xnImw\" target=\"_blank\" rel=\"noopener\">Watch now "
+           "here</a>.<br>Nantucket Life: Christmas Stroll. <a "
+           "href=\"https://www.youtube.com/watch?v=rRXgq3MO8jI\" target=\"_blank\" rel=\"noopener\">Watch now "
+           "here</a>.<br>Fall River Symphony Orchestra Holiday Concert, courtesy of Fall River Community "
+           "Media. <a href=\"https://frcmedia.org/on_demand/fall-river-symphony-orchestra/\" target=\"_blank\" "
+           "rel=\"noopener\">Watch now here.</a><br><br>Grab a blanket, make some Irish coffee, and enjoy "
+           "NCTV&rsquo;s festive, peppy, and fun Christmas coverage."),
  # The 12/22/26 Boys Basketball Spotlight (Frank, 2026-12-22). His copy, with
  # the date prefix dropped because news_section() prints it, and the one
  # straight apostrophe pair and the "--" put into the entities NEWS uses.
@@ -4489,13 +4554,6 @@ def news_live(today=None):
 
 
 def fundraiser_section():
-    # Past the deadline the campaign is over and the whole block goes, rather
-    # than standing there at "0 Days Left" (Frank, 2026-12-14). A build made
-    # on or after 1 January 2027 simply does not emit it; a page built before
-    # then has it taken out in the browser by initFundraiserDeadline(), which
-    # is what makes the removal automatic on a site nobody rebuilds daily.
-    if fundraiser_days_left() <= 0:
-        return ""
     """The equipment fundraiser: photo left, title and summary right, a
     progress bar under both, then the donor roll.
 
@@ -4508,6 +4566,39 @@ def fundraiser_section():
     """
     raised, goal = FUNDRAISER_RAISED, FUNDRAISER_GOAL
     pct = min(100.0, round(100 * raised / goal, 2)) if goal else 0.0
+    # The burst at the end of the bar is drawn ONLY once the goal is met
+    # (Frank, 2026-12-23: "put some activity marks or sparks at the end of the
+    # progress bar to show that it reached its destination"). Keying it off the
+    # same two numbers as the fill means it cannot congratulate a campaign that
+    # is still short, and it will simply stop being drawn if the goal is ever
+    # raised above the total. aria-hidden, because the sentence under the bar
+    # and the track's own aria-valuetext already say the goal was reached --
+    # a screen reader should not hear a row of decorative stars as well.
+    met = goal and raised >= goal
+    # FIVE rays, and they are the right-hand five of what was a ring of eight.
+    # Frank, 2026-12-23: "delete the 3, left-most sparks of the burst and move
+    # it flush with the end of the progress bar". The three that went pointed
+    # left, down-left and up-left -- identified by measuring each ray's centre
+    # in the rendered page rather than by reading the rotations, since the fan
+    # is written as turns and it is easy to count the wrong way round.
+    #
+    # What is left fans from straight up, through right, to straight down, so
+    # it reads as sparks thrown OFF the end of the bar rather than a ring
+    # sitting beside it -- which is what makes the flush position work.
+    #
+    # The count must stay ODD-indexed the way it is: the CSS gives nth-child
+    # odd the long rays and even the short ones, and with five that is
+    # long/short/long/short/long, symmetric about the horizontal. Dropping or
+    # adding one here silently reshuffles which rays are long.
+    #
+    # The two trailing dots are drawn by CSS pseudo-elements, not listed here;
+    # both were already on the right-hand side and neither was affected.
+    spark = ('\n            <span class="fundraiser__spark" aria-hidden="true">'
+             + "<i></i>" * 5 + '</span>' if met else "")
+    # The track clips its contents (overflow:hidden gives the fill its rounded
+    # cap), so the burst cannot live inside it -- it would be cut in half down
+    # the middle. It gets a wrapper that is the flex child instead, and sits
+    # over the track's right-hand end.
     # Five colours, cycling, so no two chips side by side ever share one.
     # (It was a grid until 2026-12-14, where the cycle length also had to be
     # coprime with the column count or the colours locked into vertical
@@ -4515,31 +4606,30 @@ def fundraiser_section():
     # gone -- five is simply the size of the palette.)
     # The class carries only the index; the colours, the emoji and the tilt all
     # live in CSS, so restyling the roll never means rebuilding the page.
+    summary = ("\n" + " " * 12).join(
+        f'<p class="fundraiser__summary">{para}</p>' for para in FUNDRAISER_SUMMARY)
     names = "\n".join(
         f'          <li class="fundraiser__donor fundraiser__donor--c{i % 5 + 1}">{n}</li>'
         for i, n in enumerate(FUNDRAISER_DONORS))
     return f"""      <div class="fundraiser" data-reveal>
-        <h2 class="fundraiser__title">{fundraiser_title_html()}</h2>
+        <h2 class="fundraiser__title">{FUNDRAISER_TITLE}</h2>
         <div class="fundraiser__top">
           <img class="fundraiser__img" src="assets/{FUNDRAISER_IMG}?v={ASSET_VER}"
                width="{FUNDRAISER_IMG_W}" height="{FUNDRAISER_IMG_H}" loading="lazy"
                decoding="async" alt="{FUNDRAISER_ALT}">
           <div class="fundraiser__intro">
-            <p class="fundraiser__summary">{FUNDRAISER_SUMMARY}</p>
-            <p class="fundraiser__give">To donate with a credit card,
-              <a href="{FUNDRAISER_DONATE_URL}" target="_blank" rel="noopener">click
-              here</a>. To donate via check or a Donor Advised Fund, please address
-              the donation to:</p>
-            <p class="fundraiser__address">{("<br>" + chr(10) + "              ").join(FUNDRAISER_PAYEE)}</p>
+            {summary}
           </div>
         </div>
         <div class="fundraiser__progress">
           <span class="fundraiser__end">$0</span>
-          <div class="fundraiser__track" role="progressbar" aria-valuemin="0"
-               aria-valuemax="{goal}" aria-valuenow="{raised}"
-               aria-label="Fundraising progress"
-               aria-valuetext="${raised:,} raised of a ${goal:,} goal">
-            <div class="fundraiser__fill" style="width:{pct}%"></div>
+          <div class="fundraiser__bar">
+            <div class="fundraiser__track" role="progressbar" aria-valuemin="0"
+                 aria-valuemax="{goal}" aria-valuenow="{raised}"
+                 aria-label="Fundraising progress"
+                 aria-valuetext="${raised:,} raised of a ${goal:,} goal">
+              <div class="fundraiser__fill" style="width:{pct}%"></div>
+            </div>{spark}
           </div>
           <span class="fundraiser__end">${goal:,}</span>
         </div>
@@ -5463,7 +5553,7 @@ CIVIC_BOARDS = {
    ("PHNa9pkgGfg", "Sep. 17th, 2026 Nantucket Board of Health", 9),
    ("H2eZEov95CM", "Oct. 15th, 2026 Nantucket Board of Health", 10),
    ("VbVDQ1ScJkc", "Nov. 19th, 2026 Nantucket Board of Health", 11),
-   ("WG5uRZHmAwo", "Dec. 22nd, 2026 Nantucket Board of Health (Special Meeting)", 12),
+   ("56O5qpUCxPE", "Dec. 22nd, 2026 Nantucket Board of Health (Special Meeting)", 12),
   ],
  },
  "Conservation Commission": {
@@ -27393,7 +27483,7 @@ CIVIC_AGENDAS = {
   "Presentation.</li><li>Overview of Debt Service and Projections.</li><li>Continued Review of "
   "Town-sponsored 2027 Annual Town Meeting Warrant Articles.</li></ol></li><li>SELECT BOARD "
   "REPORTS/COMMENT<ol><li>Committee Reports.</li></ol></li><li>ADJOURNMENT</li></ol>",
- "WG5uRZHmAwo":
+ "56O5qpUCxPE":
   "<p>Tuesday, December 22, 2026 at 4:00 PM.</p><ol><li>Call to Order</li><li>Establishment of "
   "Quorum</li><li>Acceptance of Agenda</li><li>Announcements<ol><li>This Board of Health meeting "
   "is being audio and video recorded.</li></ol></li><li>Update on Public Comment Questions from "
@@ -34278,8 +34368,24 @@ CIVIC_DESCRIPTIONS = {
   "meeting will be posted as a packet item; the warrant closes around January 20; and the "
   "sponsored articles go before the Select Board on January 6, leaving only a small window for "
   "substantive changes.",
- "WG5uRZHmAwo":
-  "Video description coming soon."
+ "56O5qpUCxPE":
+  "Postponed from the 17th, after a mistake with the Zoom link left that meeting out of "
+  "compliance with the open meeting law &mdash; the health director opens by apologizing for it. "
+  "The business is a contract the town decides to give up. Biobot Analytics, whose wastewater "
+  "testing has tracked respiratory viruses and high-risk substances here, has sent terms that "
+  "would hand the company ownership of the samples, the data and the results, free to publish "
+  "them anywhere, while limiting the town to internal public health use. The board is polled one "
+  "by one and backs cancelling: $3,363.34 a month, just over $40,000 a year, for information "
+  "that has turned out, in the department&rsquo;s own phrase, nice to have rather than need to "
+  "have &mdash; no decision at the hospital or in the department has actually turned on it. What "
+  "it did buy is kept, a year of baseline substance data showing the island&rsquo;s work on "
+  "opioids has largely held. Elsewhere: measles stands at 9,210 cases nationally with a town "
+  "response plan still in its early stages, and children travelling to outbreak areas can be "
+  "vaccinated from six months; the Land and Water Council will reimburse the full cost of PFAS "
+  "well testing, one household each, with thirteen new samples returning nine non-detects and "
+  "four below the state standard; 83 Squam Road wins its leaching field inside the wetland "
+  "buffer in exchange for best available treatment; and the Somerset sewer survey opens on 331 "
+  "properties, five years before anyone must connect."
 }
 
 
